@@ -4,168 +4,122 @@
 
 @layer base {
   :root {
-    --surface: #f8f9ff;
-    --surface-dim: #cbdbf5;
-    --surface-bright: #f8f9ff;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #eff4ff;
-    --surface-container: #e5eeff;
-    --surface-container-high: #dce9ff;
-    --surface-container-highest: #d3e4fe;
-    --on-surface: #0b1c30;
-    --on-surface-variant: #44474d;
-    --inverse-surface: #213145;
-    --inverse-on-surface: #eaf1ff;
-    --outline: #74777e;
-    --outline-variant: #c4c6cd;
-    --surface-tint: #4d6079;
-    --primary: #000c1e;
-    --on-primary: #ffffff;
-    --primary-container: #0f233a;
-    --on-primary-container: #788ba6;
-    --inverse-primary: #b5c8e6;
-    --secondary: #3755c3;
-    --on-secondary: #ffffff;
-    --secondary-container: #708cfd;
-    --on-secondary-container: #00217a;
-    --tertiary: #000f08;
-    --on-tertiary: #ffffff;
-    --tertiary-container: #00281b;
-    --on-tertiary-container: #3a9976;
-    --error: #ba1a1a;
-    --on-error: #ffffff;
-    --error-container: #ffdad6;
-    --on-error-container: #93000a;
-    --background: #f8f9ff;
-    --on-background: #0b1c30;
-    --surface-variant: #d3e4fe;
+    /* MINDX LEARN 2026 — Surfaces & Neutrals */
+    --mindx-canvas: #fafbfc;
+    --mindx-white: #ffffff;
+    --mindx-panel: #f6f7f9;
+    --mindx-media: #f3f4f6;
+    --mindx-ink: #181c24;
+    --mindx-ink-secondary: #525866;
+    --mindx-ink-muted: #6b7280;
+    --mindx-border: #e5e7eb;
+    --mindx-border-hover: #d1d5db;
+    --mindx-divider: #eceef2;
 
-    --mindx-navy: #0f233a;
-    --mindx-blue: #1e40af;
-    --mindx-border: #cbd5e1;
+    /* MINDX LEARN 2026 — Brand & Role Interactive Accents */
+    --mindx-red: #b83227;
+    --mindx-red-hover: #9e2a21;
+    --mindx-red-soft: #fdf2f1;
+    --mindx-red-border: #f5cfcb;
+
+    --mindx-blue: #3b62d6;
+    --mindx-blue-hover: #2f50b5;
+    --mindx-blue-soft: #eef3fe;
+    --mindx-blue-border: #cbd9fa;
+
+    --mindx-charcoal: #1f2430;
+    --mindx-charcoal-hover: #11151c;
+    --mindx-charcoal-soft: #f3f4f6;
+
+    /* MINDX LEARN 2026 — Curriculum Roadmap Pastels (Basic -> Advanced -> Intensive) */
+    --mindx-basic-bg: #ebf3fd;
+    --mindx-basic-text: #2e5a88;
+    --mindx-basic-border: #d6e6fb;
+
+    --mindx-advanced-bg: #fdf3d7;
+    --mindx-advanced-text: #8a5e14;
+    --mindx-advanced-border: #f6e3ad;
+
+    --mindx-intensive-bg: #efeafd;
+    --mindx-intensive-text: #5b38b5;
+    --mindx-intensive-border: #ddd3fa;
+
+    /* MINDX LEARN 2026 — Semantic Status */
+    --mindx-success-bg: #ecfdf3;
+    --mindx-success-text: #0f6b43;
+    --mindx-success-border: #bfead2;
+
+    --mindx-warning-bg: #fef7e6;
+    --mindx-warning-text: #8f5b0a;
+    --mindx-warning-border: #f6df9f;
+
+    --mindx-error-bg: #fef2f2;
+    --mindx-error-text: #b42318;
+    --mindx-error-border: #f8c9c5;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--surface);
-    color: var(--on-surface);
-    font-family: var(--font-public-sans), 'Public Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--mindx-canvas);
+    color: var(--mindx-ink);
+    font-family: var(--font-be-vietnam-pro), 'Be Vietnam Pro', system-ui, -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
   }
 
-  h1, h2, h3, h4, th {
-    color: #0b1c30;
+  :where(h1, h2, h3, h4) {
+    color: var(--mindx-ink);
     letter-spacing: -0.015em;
+  }
+
+  /* Crisp light table baseline (zero-specificity so utility overrides always win) */
+  :where(table thead) {
+    background-color: var(--mindx-panel);
+    border-bottom: 1px solid var(--mindx-border);
+    color: var(--mindx-ink-secondary);
+  }
+
+  :where(table thead th) {
+    color: var(--mindx-ink-secondary);
+    font-weight: 700;
+  }
+
+  /* Subtle input / select / textarea focus rings (zero-specificity baseline) */
+  :where(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
+    border-color: var(--mindx-border);
+    color: var(--mindx-ink);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  :where(
+      input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+      select:focus,
+      textarea:focus
+    ) {
+    outline: none;
+    border-color: var(--mindx-blue);
+    box-shadow: 0 0 0 3px rgba(59, 98, 214, 0.14);
+  }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--mindx-blue);
+    outline-offset: 2px;
   }
 }
 
-/* MindX Learn High-Contrast Educational System Structural Overrides */
 @layer utilities {
-  /* Replace soft rounded-3xl / rounded-2xl cards & blurry shadows with crisp 1.5px #CBD5E1 borders & Level-1 radii */
-  .rounded-3xl {
-    border-radius: 0.5rem !important;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  .rounded-2xl {
-    border-radius: 0.5rem !important;
-  }
-
-  .rounded-xl {
-    border-radius: 0.375rem !important;
-  }
-
-  .shadow-\[0_14px_40px_rgba\(8\,112\,184\,0\.06\)\],
-  .shadow-\[0_20px_50px_rgba\(8\,112\,184\,0\.07\)\],
-  .shadow-\[0_8px_30px_rgba\(15\,23\,42\,0\.04\)\],
-  .shadow-\[0_14px_40px_rgba\(8\,112\,184\,0\.05\)\],
-  .shadow-\[0_2px_20px_rgba\(15\,23\,42\,0\.03\)\],
-  .shadow-md,
-  .shadow-lg,
-  .shadow-sm,
-  .shadow-2xs {
-    box-shadow: none !important;
-  }
-
-  .bg-white.rounded-3xl,
-  .bg-white.rounded-2xl {
-    border-width: 1.5px !important;
-    border-color: #cbd5e1 !important;
-  }
-
-  /* Map legacy interactive blues & slates to High-Contrast Academic Palette */
-  .bg-\[\#1d63ed\] {
-    background-color: #1e40af !important;
-  }
-
-  .hover\:bg-\[\#154ec2\]:hover,
-  .hover\:bg-blue-700:hover {
-    background-color: #0f233a !important;
-  }
-
-  .bg-\[\#0f172a\] {
-    background-color: #0f233a !important;
-  }
-
-  .hover\:bg-slate-800:hover {
-    background-color: #1e40af !important;
-  }
-
-  .text-\[\#1d63ed\] {
-    color: #1e40af !important;
-  }
-
-  .border-\[\#1d63ed\] {
-    border-color: #1e40af !important;
-  }
-
-  .text-slate-900,
-  .text-slate-800 {
-    color: #0b1c30 !important;
-  }
-
-  .text-slate-600,
-  .text-slate-500 {
-    color: #44474d !important;
-  }
-
-  /* Crisp structural borders on cards and inputs */
-  .border-slate-100,
-  .border-slate-200\/80,
-  .border-slate-200\/70,
-  .border-slate-200\/60 {
-    border-color: #cbd5e1 !important;
-  }
-
-  /* High-contrast table headers */
-  table thead {
-    background-color: #f1f5f9 !important;
-    border-bottom: 2px solid #0f233a !important;
-    color: #0b1c30 !important;
-  }
-
-  table thead th {
-    color: #0b1c30 !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.04em !important;
-  }
-
-  /* Crisp inputs & selects */
-  input:not([type='checkbox']):not([type='radio']):not([type='file']),
-  select,
-  textarea {
-    border-radius: 0.25rem !important;
-    border-width: 1.5px !important;
-    border-color: #cbd5e1 !important;
-    color: #0b1c30 !important;
-    box-shadow: none !important;
-  }
-
-  input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
-  select:focus,
-  textarea:focus {
-    border-color: #1e40af !important;
-    outline: 1px solid #1e40af !important;
-    box-shadow: none !important;
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -176,16 +130,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #eff4ff;
+  background: #f6f7f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 2px;
+  background: #d1d5db;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0f233a;
+  background: #9ca3af;
 }
 
 /* Antigravity Dark IDE Code Block & Syntax Highlighting */
@@ -283,6 +237,21 @@
 }
 
 /* Animations */
+@keyframes mindxEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mindx-enter {
+  animation: mindxEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -297,6 +266,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mindx-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   ::before,
   ::after {

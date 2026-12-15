@@ -1,144 +1,136 @@
 ---
-name: MindX Learn High-Contrast Educational System
+name: MINDX LEARN 2026 Design System
+version: '2026.1'
+sourceOfTruth: DESIGN.md
 colors:
-  surface: '#f8f9ff'
-  surface-dim: '#cbdbf5'
-  surface-bright: '#f8f9ff'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#eff4ff'
-  surface-container: '#e5eeff'
-  surface-container-high: '#dce9ff'
-  surface-container-highest: '#d3e4fe'
-  on-surface: '#0b1c30'
-  on-surface-variant: '#44474d'
-  inverse-surface: '#213145'
-  inverse-on-surface: '#eaf1ff'
-  outline: '#74777e'
-  outline-variant: '#c4c6cd'
-  surface-tint: '#4d6079'
-  primary: '#000c1e'
-  on-primary: '#ffffff'
-  primary-container: '#0f233a'
-  on-primary-container: '#788ba6'
-  inverse-primary: '#b5c8e6'
-  secondary: '#3755c3'
-  on-secondary: '#ffffff'
-  secondary-container: '#708cfd'
-  on-secondary-container: '#00217a'
-  tertiary: '#000f08'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#00281b'
-  on-tertiary-container: '#3a9976'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#d3e4ff'
-  primary-fixed-dim: '#b5c8e6'
-  on-primary-fixed: '#071c33'
-  on-primary-fixed-variant: '#354861'
-  secondary-fixed: '#dde1ff'
-  secondary-fixed-dim: '#b8c4ff'
-  on-secondary-fixed: '#001453'
-  on-secondary-fixed-variant: '#173bab'
-  tertiary-fixed: '#97f5cc'
-  tertiary-fixed-dim: '#7bd8b1'
-  on-tertiary-fixed: '#002115'
-  on-tertiary-fixed-variant: '#00513a'
-  background: '#f8f9ff'
-  on-background: '#0b1c30'
-  surface-variant: '#d3e4fe'
+  canvas: '#FAFBFC'
+  surface: '#FFFFFF'
+  surface-panel: '#F6F7F9'
+  surface-media: '#F3F4F6'
+  ink-primary: '#181C24'
+  ink-secondary: '#525866'
+  ink-muted: '#6B7280'
+  border-hairline: '#E5E7EB'
+  border-hover: '#D1D5DB'
+  divider-subtle: '#ECEEF2'
+  brand-red: '#B83227'
+  brand-red-hover: '#9E2A21'
+  brand-red-soft: '#FDF2F1'
+  brand-red-border: '#F5CFCB'
+  teaching-blue: '#3B62D6'
+  teaching-blue-hover: '#2F50B5'
+  teaching-blue-soft: '#EEF3FE'
+  teaching-blue-border: '#CBD9FA'
+  system-charcoal: '#1F2430'
+  system-charcoal-hover: '#11151C'
+  system-charcoal-soft: '#F3F4F6'
+  roadmap-basic-bg: '#EBF3FD'
+  roadmap-basic-text: '#2E5A88'
+  roadmap-basic-border: '#D6E6FB'
+  roadmap-advanced-bg: '#FDF3D7'
+  roadmap-advanced-text: '#8A5E14'
+  roadmap-advanced-border: '#F6E3AD'
+  roadmap-intensive-bg: '#EFEAFD'
+  roadmap-intensive-text: '#5B38B5'
+  roadmap-intensive-border: '#DDD3FA'
+  status-success-bg: '#ECFDF3'
+  status-success-text: '#0F6B43'
+  status-success-border: '#BFEAD2'
+  status-warning-bg: '#FEF7E6'
+  status-warning-text: '#8F5B0A'
+  status-warning-border: '#F6DF9F'
+  status-error-bg: '#FEF2F2'
+  status-error-text: '#B42318'
+  status-error-border: '#F8C9C5'
+  ide-bg: '#0d1117'
+  ide-header: '#161b24'
+  ide-border: '#262f3d'
+  ide-gutter: '#0b0f16'
+  ide-text: '#e6edf3'
 typography:
-  headline-xl:
-    fontFamily: Public Sans
-    fontSize: 40px
+  fontFamily:
+    sans: "Be Vietnam Pro, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    mono: "'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  hero-display:
+    fontFamily: Be Vietnam Pro
+    fontSize: 44px
     fontWeight: '800'
-    lineHeight: 48px
-    letterSpacing: -0.02em
-  headline-xl-mobile:
-    fontFamily: Public Sans
+    lineHeight: '1.14'
+    letterSpacing: -0.025em
+  hero-display-mobile:
+    fontFamily: Be Vietnam Pro
+    fontSize: 36px
+    fontWeight: '800'
+    lineHeight: '1.16'
+    letterSpacing: -0.025em
+  headline-lg:
+    fontFamily: Be Vietnam Pro
     fontSize: 30px
     fontWeight: '800'
-    lineHeight: 38px
+    lineHeight: '1.22'
     letterSpacing: -0.02em
-  headline-lg:
-    fontFamily: Public Sans
-    fontSize: 32px
-    fontWeight: '700'
-    lineHeight: 40px
-    letterSpacing: -0.015em
-  headline-lg-mobile:
-    fontFamily: Public Sans
-    fontSize: 24px
-    fontWeight: '700'
-    lineHeight: 32px
-    letterSpacing: -0.01em
   headline-md:
-    fontFamily: Public Sans
-    fontSize: 24px
+    fontFamily: Be Vietnam Pro
+    fontSize: 22px
     fontWeight: '700'
-    lineHeight: 32px
-    letterSpacing: -0.01em
+    lineHeight: '1.3'
+    letterSpacing: -0.015em
   headline-sm:
-    fontFamily: Public Sans
-    fontSize: 20px
+    fontFamily: Be Vietnam Pro
+    fontSize: 18px
     fontWeight: '700'
-    lineHeight: 28px
-    letterSpacing: 0em
+    lineHeight: '1.35'
+    letterSpacing: -0.01em
   title-md:
-    fontFamily: Public Sans
+    fontFamily: Be Vietnam Pro
     fontSize: 16px
     fontWeight: '700'
-    lineHeight: 24px
+    lineHeight: '1.4'
     letterSpacing: 0em
   body-lg:
-    fontFamily: Public Sans
-    fontSize: 18px
+    fontFamily: Be Vietnam Pro
+    fontSize: 16px
     fontWeight: '400'
-    lineHeight: 28px
+    lineHeight: '1.6'
     letterSpacing: 0em
   body-md:
-    fontFamily: Public Sans
-    fontSize: 15px
+    fontFamily: Be Vietnam Pro
+    fontSize: 14px
     fontWeight: '400'
-    lineHeight: 24px
+    lineHeight: '1.55'
     letterSpacing: 0em
   body-sm:
-    fontFamily: Public Sans
+    fontFamily: Be Vietnam Pro
     fontSize: 13px
     fontWeight: '400'
-    lineHeight: 20px
-    letterSpacing: 0.01em
-  label-lg:
-    fontFamily: Public Sans
-    fontSize: 14px
-    fontWeight: '700'
-    lineHeight: 20px
-    letterSpacing: 0.02em
+    lineHeight: '1.5'
+    letterSpacing: 0em
   label-md:
-    fontFamily: Public Sans
+    fontFamily: Be Vietnam Pro
     fontSize: 12px
     fontWeight: '700'
-    lineHeight: 16px
-    letterSpacing: 0.04em
+    lineHeight: '1.35'
+    letterSpacing: 0.06em
   label-sm:
-    fontFamily: Public Sans
+    fontFamily: Be Vietnam Pro
     fontSize: 11px
-    fontWeight: '700'
-    lineHeight: 14px
-    letterSpacing: 0.05em
+    fontWeight: '600'
+    lineHeight: '1.3'
+    letterSpacing: 0.02em
 rounded:
-  sm: 0.125rem
-  DEFAULT: 0.25rem
-  md: 0.375rem
-  lg: 0.5rem
+  sm: 0.375rem
+  md: 0.5rem
+  lg: 0.75rem
   xl: 0.75rem
+  2xl: 1rem
+  3xl: 1.5rem
   full: 9999px
+layout:
+  containerMaxWidth: 1160px
+  horizontalPaddingDesktop: 2rem
+  horizontalPaddingTablet: 1.5rem
+  horizontalPaddingMobile: 1rem
 spacing:
-  gutter: 1.5rem
-  gutter-sm: 1rem
-  margin: 2rem
-  margin-sm: 1rem
   space-xs: 0.25rem
   space-sm: 0.5rem
   space-md: 1rem
@@ -146,41 +138,55 @@ spacing:
   space-xl: 2.5rem
 ---
 
-## Brand & Style
+# MINDX LEARN 2026 — Master Design System
 
-This design system establishes an authoritative, highly legible, and rigorous digital environment engineered specifically for structured learning, technical problem solving, and academic management. The visual tone is decisive, direct, and distraction-free—deliberately rejecting decorative gradients, blurry atmospheric glows, and ambiguous low-contrast states.
+> Fully synchronized with the 9-section canonical specification in [`DESIGN.md`](../../DESIGN.md).
 
-Drawing inspiration from technical Swiss editorial typography and high-density academic administrative tools, the style relies on crisp structural lines, bold functional hierarchy, and uncompromising contrast. It instills absolute confidence, mental clarity, and systematic focus for students, educators, and administrative leaders across desktop workstations and mobile study viewports.
+## Brand & Atmosphere
 
-## Colors
+**MINDX LEARN 2026** establishes a calm, modern editorial Tech & AI Learning Space designed for structured 14-session coding and robotics education (`Basic -> Advanced -> Intensive`). Surfaces favor soft alabaster warmth (`#FAFBFC`), crisp pure white cards (`#FFFFFF`), understated `1px solid #E5E7EB` hairlines, and generous whitespace—eliminating loud gradients, decorative `blur-3xl` glow orbs, and rigid dark-navy brutalist framing.
 
-The palette is engineered around high WCAG AAA compliance, solid color fills, and immediate semantic discernibility. 
+- **Wordmark:** `mindX` (`#B83227`, `font-extrabold`) + `LEARN` (`#181C24`, `font-extrabold`), subtitle `Tech & AI Learning Space` (`11px`, `#6B7280`, `font-medium`), rendered directly without an icon box.
+- **Unified Alignment Rail:** `Navbar`, `<main>`, and `AppFooter` share `max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8` so all vertical edges align cleanly from header to footer.
 
-### Core Palette
-- **Deep Academic Navy (`#0F233A` / `#0B1C30`)**: The foundational anchor used for primary headings, essential navigational shells, deep structural headers, and highest-priority typography.
-- **Royal Blue Interactive (`#1E40AF` / `#1D4ED8`)**: The dedicated interactive action color for primary buttons, active tabs, focused link states, and interactive checkpoints.
-- **Pure Canvas (`#FFFFFF`)**: Pure clinical white dedicated to card faces, input interiors, and readouts.
-- **Chalk Surface (`#F8F9FF` / `#F8FAFC`)**: Canvas base layer providing distinction between surrounding layout architecture and pure white active components.
-- **Structural Slate Border (`#CBD5E1`)**: Crisp definition line separating cards, table rows, and grid modules. Elevated strokes and focus borders deepen to `#94A3B8` or `#0F233A`.
+## Color Roles
 
-### Role-Based High-Contrast Badges
-- **Student (Học sinh)**: Deep Royal Blue (`#1D4ED8`) with `#EFF4FF` / `#FFFFFF`.
-- **Instructor (Giảng viên)**: Deep Pine Green (`#047857`) with `#ECFDF5` / `#FFFFFF`.
-- **Administrator (Quản trị viên)**: Imperial Violet (`#6D28D9`) or Crimson Flag (`#B91C1C`) with `#F5F3FF` / `#FFFFFF`.
+### Neutrals & Surfaces
+- **Canvas (`#FAFBFC`)**: Global `body` backdrop and light table hover fill.
+- **Pure White (`#FFFFFF`)**: Primary card faces, dialogs, navigation bars, footer, and input fields.
+- **Soft Panel (`#F6F7F9`)**: Role Gateway wrapper, filter bars, table headers (`thead`), and nested sub-panels.
+- **Media Frame (`#F3F4F6`)**: Hero 3D illustration studio backdrop and segmented control tracks.
+- **Inks & Borders**: Primary Ink `#181C24`, Secondary Ink `#525866`, Muted Ink `#6B7280`, Hairline `#E5E7EB`, Hover Border `#D1D5DB`, Subtle Row Divider `#ECEEF2`.
+
+### Role-Based Accents
+- **Student & Brand (`#B83227` / hover `#9E2A21`)**: MindX Terracotta Red for brand identity, Hero CTA, Student active nav, progress bars, selected quiz choices, and destructive confirmation buttons. Soft pill: `#FDF2F1` bg / `#B83227` text / `#F5CFCB` border.
+- **Teacher & Curriculum (`#3B62D6` / hover `#2F50B5`)**: Calm Cobalt Blue for Teaching primary CTAs, Teacher active nav, curriculum save/publish actions, Staff Preview banners, and keyboard focus outlines. Soft pill: `#EEF3FE` bg / `#3B62D6` text / `#CBD9FA` border.
+- **Admin, Auth & System (`#1F2430` / hover `#11151C`)**: Modern Charcoal for header `Đăng nhập` CTA, Staff login submit, Admin/system actions, and neutral modal confirmations. Soft pill: `#F3F4F6` bg / `#1F2430` text / `#E5E7EB` border.
+
+### Roadmap Pastels (`Basic -> Advanced -> Intensive`, 14 Sessions Each)
+- **Basic (`Khởi đầu`)**: bg `#EBF3FD`, accent/text `#2E5A88`, border `#D6E6FB`.
+- **Advanced (`Nâng cao`)**: bg `#FDF3D7`, accent/text `#8A5E14`, border `#F6E3AD`.
+- **Intensive (`Chuyên sâu`)**: bg `#EFEAFD`, accent/text `#5B38B5`, border `#DDD3FA`.
+
+### Semantic Status Badges (WCAG AA `>= 4.5:1`)
+- **Success**: `#ECFDF3` bg / `#0F6B43` text / `#BFEAD2` border (`Đạt`, `Hoàn thành`, `Đã xuất bản`).
+- **Warning**: `#FEF7E6` bg / `#8F5B0A` text / `#F6DF9F` border (`Chờ chấm`, `Đang học`, `Bản nháp`, Offline Demo, `>= 700 MB`).
+- **Error**: `#FEF2F2` bg / `#B42318` text / `#F8C9C5` border (`Cần làm lại`, `Chưa đạt`, `Lỗi`, `>= 800 MB`).
+- **Locked / Neutral**: `#F3F4F6` bg / `#6B7280` text / `#E5E7EB` border.
+
+### Dark IDE Code Block Exception (`.agy-code-*` & `.agy-tok-*`)
+- Preserved verbatim (`#0d1117` editor surface, `#161b24` header, `#262f3d` border, `#0b0f16` gutter, Antigravity syntax colors) for lesson code snippets.
 
 ## Typography
 
-The typography leverages **Public Sans**, an open, institutional, and highly legible grotesque typeface designed for clarity across varying densities and viewports.
+- **Be Vietnam Pro** (`next/font/google`, subsets `latin` & `vietnamese`, weights `400, 500, 600, 700, 800`, `--font-be-vietnam-pro`) provides clean Vietnamese diacritic readability at every scale.
+- Monospace stack (`JetBrains Mono`, `Fira Code`, `ui-monospace`) is reserved for code blocks, PIN values, class codes, and student codes.
 
-## Elevation & Depth
+## Elevation, Shapes & Motion
 
-This system intentionally eliminates blurred drop shadows, multi-tier ambient spreads, and semi-transparent glass surfaces. Depth is established through **Structural Contrast, Crisp Borders, and Tonal Stacking**:
-1. **Base Ground (Level 0)**: Canvas rendered in `#F8F9FF`.
-2. **Surface Layer (Level 1)**: Component cards, panels, and data tables rendered in `#FFFFFF`, outlined by a solid `1.5px` border in `#CBD5E1`.
-3. **Elevated & Modal Layer (Level 2)**: Flyouts, dropdowns, and dialogs remain `#FFFFFF` framed by a high-contrast `2px` border in `#0F233A` with a crisp hard-edge offset block shadow (`box-shadow: 4px 4px 0px #0F233A`).
-4. **Active Focus Layer**: Interactive surfaces receive a direct `2px solid #1E40AF` focus outline.
-
-## Shapes
-
-- Form inputs, cards, and structured action buttons utilize `0.25rem` (4px) to `0.375rem` (6px) radii.
-- Modals, large course panels, and content groupings use `rounded-lg` (`0.5rem` / 8px).
+1. **Level 0 (Ground)**: `#FAFBFC` canvas.
+2. **Level 1 (Card Surface)**: `#FFFFFF` with `1px solid #E5E7EB` and subtle `0 1px 2px rgba(24, 28, 36, 0.04)`.
+3. **Level 2 (Interactive Hover)**: `-translate-y-0.5` lift with `0 10px 28px rgba(24, 28, 36, 0.06)` and `#D1D5DB` (or role soft) border.
+4. **Level 3 (Modal / Drawer / ConfirmDialog)**: `#FFFFFF` surface with `rounded-2xl`, `1px solid #E5E7EB`, and `0 20px 50px rgba(24, 28, 36, 0.12)` over `bg-[#181C24]/45 backdrop-blur-[2px]`.
+5. **Shapes**: Buttons & inputs `rounded-xl` (`12px`), standard cards & dialogs `rounded-2xl` (`16px`), hero frames & feature containers `rounded-3xl` (`24px`), pills `rounded-full`.
+6. **Motion**: Subtle `.mindx-enter` fade-up and `150ms–200ms` transitions, strictly respecting `prefers-reduced-motion: reduce`.

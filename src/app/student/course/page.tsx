@@ -19,15 +19,17 @@ export default function StudentCoursePage() {
 
   if (!currentUser || currentUser.role !== 'student') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Trang dành cho Học sinh</h2>
-        <p className="text-xs text-slate-500 mb-6">Vui lòng đăng nhập với vai trò Học sinh để xem lộ trình buổi học.</p>
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Trang dành cho Học sinh</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+          Vui lòng đăng nhập với vai trò Học sinh để xem lộ trình buổi học.
+        </p>
         <button
           onClick={() => router.push('/login')}
-          className="px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+          className="px-5 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.2)] transition-all active:scale-[0.98] cursor-pointer"
         >
           Đi tới Đăng nhập Học sinh
         </button>
@@ -41,15 +43,15 @@ export default function StudentCoursePage() {
 
   if (!studentCourse) {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Chưa gán khóa học</h2>
-        <p className="text-xs text-slate-500 mb-6">Lớp của bạn hiện chưa được liên kết khóa học nào.</p>
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Chưa gán khóa học</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">Lớp của bạn hiện chưa được liên kết khóa học nào.</p>
         <Link
           href="/student"
-          className="inline-block px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all"
+          className="inline-flex items-center justify-center px-5 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.2)] transition-all active:scale-[0.98]"
         >
           Quay lại góc học tập
         </Link>
@@ -67,29 +69,29 @@ export default function StudentCoursePage() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
           <Link
             href="/student"
-            className="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
+            className="p-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#525866] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] hover:text-[#181C24] transition-all shrink-0"
             title="Quay lại Góc học tập"
           >
             <IconArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#1d63ed] border border-blue-100 mb-1">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] mb-1.5">
               <span>Lộ trình 14 buổi học</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
               {studentCourse.title}
             </h1>
           </div>
         </div>
 
         {/* Progress Badge: Fixed 14 Sessions Denominator */}
-        <div className="bg-blue-50/80 border border-blue-200/80 px-4 py-2.5 rounded-2xl text-xs font-bold text-blue-950 flex items-center gap-2 self-start sm:self-auto shrink-0">
-          <span className="text-slate-600">Tiến độ:</span>
-          <span className="text-[#1d63ed] font-black text-sm">
+        <div className="bg-[#F6F7F9] border border-[#E5E7EB] px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto shrink-0">
+          <span className="text-[#525866]">Tiến độ:</span>
+          <span className="text-[#B83227] font-extrabold text-sm tabular-nums">
             {progress.completedSessionsCount}/14 buổi ({progress.percentage}%)
           </span>
         </div>
@@ -97,9 +99,9 @@ export default function StudentCoursePage() {
 
       {/* Published Sessions Grid */}
       {publishedSessions.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-100 p-10 text-center text-slate-500 text-xs shadow-[0_14px_40px_rgba(8,112,184,0.06)]">
-          <IconBookOpen className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <p className="font-semibold text-slate-700">Hiện chưa có bài học nào được xuất bản cho khóa học này.</p>
+        <div className="bg-white rounded-3xl border border-[#E5E7EB] p-10 text-center text-[#6B7280] text-xs shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+          <IconBookOpen className="w-10 h-10 text-[#D1D5DB] mx-auto mb-3" />
+          <p className="font-semibold text-[#525866]">Hiện chưa có bài học nào được xuất bản cho khóa học này.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -109,43 +111,45 @@ export default function StudentCoursePage() {
             return (
               <div
                 key={les.id}
-                className="rounded-3xl border border-slate-100 p-6 transition-all flex flex-col justify-between bg-white shadow-[0_14px_40px_rgba(8,112,184,0.05)] hover:shadow-[0_20px_50px_rgba(29,99,237,0.1)] hover:border-blue-200 group"
+                className="rounded-2xl border border-[#E5E7EB] p-6 flex flex-col justify-between bg-white shadow-[0_1px_2px_rgba(24,28,36,0.04)] hover:border-[#D1D5DB] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(24,28,36,0.06)] transition-all group"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono font-bold text-xs px-3 py-1 rounded-xl bg-blue-50 text-[#1d63ed] border border-blue-100">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono font-bold text-xs px-3 py-1 rounded-xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB]">
                       Buổi {les.sessionNumber}
                     </span>
 
                     {summary?.isCompleted ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] px-2.5 py-1 rounded-full border border-[#BFEAD2]">
                         <IconCheckCircle className="w-3.5 h-3.5" />
                         <span>Đã hoàn thành</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] px-2.5 py-1 rounded-full border border-[#F6DF9F]">
                         <IconClock className="w-3.5 h-3.5" />
                         <span>Đang học</span>
                       </span>
                     )}
                   </div>
 
-                  <h3 className="font-extrabold text-slate-900 text-base mb-1.5 group-hover:text-[#1d63ed] transition-colors">
+                  <h3 className="font-extrabold text-[#181C24] text-base tracking-tight mb-1.5 group-hover:text-[#B83227] transition-colors">
                     {les.title}
                   </h3>
-                  <p className="text-xs text-slate-500 line-clamp-2 mb-5 leading-relaxed">
+                  <p className="text-xs text-[#525866] line-clamp-2 mb-5 leading-relaxed">
                     {les.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-[#ECEEF2] flex items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5 text-[11px]">
                     {les.hasQuiz && (
                       <span
-                        className={`px-2.5 py-1 rounded-lg font-bold ${
+                        className={`px-2.5 py-1 rounded-lg font-semibold ${
                           summary?.quizPassed
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-indigo-50 text-indigo-700 border border-indigo-200/80'
+                            ? 'bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]'
+                            : summary?.quizScore !== null
+                            ? 'bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]'
+                            : 'bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]'
                         }`}
                       >
                         Quiz: {summary?.quizScore !== null ? `${summary?.quizScore}%` : 'Chưa làm'}
@@ -153,12 +157,14 @@ export default function StudentCoursePage() {
                     )}
                     {les.hasPractice && (
                       <span
-                        className={`px-2.5 py-1 rounded-lg font-bold ${
+                        className={`px-2.5 py-1 rounded-lg font-semibold ${
                           summary?.practiceStatus === 'approved'
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                            ? 'bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]'
                             : summary?.practiceStatus === 'needs_revision'
-                            ? 'bg-rose-50 text-rose-700 border border-rose-200'
-                            : 'bg-blue-50 text-blue-700 border border-blue-200/80'
+                            ? 'bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5]'
+                            : summary?.practiceStatus === 'submitted'
+                            ? 'bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]'
+                            : 'bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]'
                         }`}
                       >
                         Thực hành:{' '}
@@ -175,7 +181,7 @@ export default function StudentCoursePage() {
 
                   <Link
                     href={`/student/lessons/${les.id}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1d63ed] hover:bg-[#154ec2] text-white font-bold text-xs shadow-sm shadow-blue-600/20 transition-all shrink-0"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B83227] hover:bg-[#9E2A21] text-white font-semibold text-xs transition-all active:scale-[0.98] shrink-0"
                   >
                     <span>Vào học</span>
                     <IconExternalLink className="w-3.5 h-3.5" />

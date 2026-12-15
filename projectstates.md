@@ -1,23 +1,23 @@
 # Trạng thái & Tiến độ Dự án MINDX LEARN (`projectstates.md`)
 
 > **Tệp theo dõi nhanh dành cho AI ở đầu mỗi phiên làm việc.**
-> - **Cập nhật lần cuối:** `14/11/2026`
+> - **Cập nhật lần cuối:** `15/12/2026`
 > - **Quy tắc bắt buộc cho AI:** Đọc tệp này cùng [`PROJECT_OVERVIEW.md`](./PROJECT_OVERVIEW.md) và [`changelog.md`](./changelog.md) đầu tiên khi vào phiên mới để nắm ngay tiến độ và sổ tay cách làm tính năng mà không cần đọc lại toàn bộ lịch sử. Sau mỗi lần thay đổi mã nguồn, cơ sở dữ liệu, triển khai hoặc hoàn thành hạng mục mới, AI **bắt buộc cập nhật lại cả `projectstates.md` và `changelog.md`**.
 
 ---
 
 ## 1. Trạng thái Môi trường Chính thức (PROD) Hiện tại
 
-Theo quyết định của Owner ngày `22/10/2026` (*"Dùng luôn Supabase MINDX_LEARN và Vercel sẵn có"* và *"không giữ lại khung 14 buổi của khóa mẫu, sẽ upload lại chính xác hơn"*), dự án đã hoàn tất chuyển đổi sạch sang **Môi trường Chính thức (PROD)**, ngày `27/10/2026` đã hoàn tất **Nâng cấp Giao diện Toàn Hệ thống**, ngày `07/11/2026` hoàn tất **Tinh gọn UI trên `isLiveMode`**, và ngày `14/11/2026` đã khởi tạo 2 khóa chính thức mới **PTI (14 buổi)** và **JSA (14 buổi)** kèm **bộ 20 câu trắc nghiệm + bài Thực hành Buổi 2 (Bản nháp)** cho từng khóa, cơ chế **ẩn đáp án khi làm bài / làm lại, hiện đáp án + lời giải thích ngay sau khi nộp đủ bài**, và **khung hiển thị mã nguồn tối màu đa sắc chuẩn Antigravity IDE (`CodeBlock`)** trên cả trang Bài học lẫn trang Làm bài Quiz:
+Theo quyết định của Owner ngày `22/10/2026` (*"Dùng luôn Supabase MINDX_LEARN và Vercel sẵn có"* và *"không giữ lại khung 14 buổi của khóa mẫu, sẽ upload lại chính xác hơn"*), dự án đã hoàn tất chuyển đổi sạch sang **Môi trường Chính thức (PROD)**, ngày `27/10/2026` hoàn tất nâng cấp giao diện đợt 1, ngày `07/11/2026` tinh gọn UI trên `isLiveMode`, ngày `14/11/2026` khởi tạo 2 khóa chính thức **PTI (14 buổi)** và **JSA (14 buổi)** kèm **20 câu trắc nghiệm + bài Thực hành Buổi 2 (Bản nháp)**, cơ chế ẩn/hiện đáp án Quiz và **khung mã nguồn tối màu đa sắc Antigravity IDE (`CodeBlock`)**, và ngày `15/12/2026` hoàn tất **Hệ thống Thiết kế MINDX LEARN 2026 (`DESIGN.md` + `MASTER.md`) & Đồng bộ Giao diện Toàn Hệ thống** (`Be Vietnam Pro`, Đỏ MindX `#B83227`, Xanh Giảng dạy `#3B62D6`, Xám Than `#1F2430`, thẻ lộ trình pastel `Basic → Advanced → Intensive`, hình minh họa 3D robot riêng và đồng bộ nhất quán toàn bộ các màn hình):
 
 | Thành phần | Định danh / Địa chỉ đang chạy | Trạng thái |
 |---|---|---|
-| **Web chính thức (Vercel PROD)** | `https://mindx-learn-test.vercel.app` | **READY** (Đồng bộ qua `main` trên GitHub với toàn bộ giao diện `UI-01`..`UI-13`, khung code tô màu cú pháp chuẩn Antigravity trên `UI-12`/`UI-13`, bảng thực hành và quy trình ẩn/hiện đáp án Quiz mới) |
+| **Web chính thức (Vercel PROD)** | `https://mindx-learn-test.vercel.app` | **READY** (Đồng bộ qua `main` trên GitHub với Hệ thống Thiết kế **MINDX LEARN 2026**, toàn bộ giao diện `UI-01`..`UI-13`, khung code tô màu cú pháp chuẩn Antigravity trên `UI-12`/`UI-13`, bảng thực hành và quy trình ẩn/hiện đáp án Quiz mới) |
 | **Supabase PROD** | Project `MINDX_LEARN` (`eythjapspkoyqdxlxtcd`) | **ACTIVE** (`environment_mode = 'production'`, khóa cứng toàn bộ thao tác tạo dữ liệu giả `fixture`) |
 | **Edge Function (`m2-backend`)** | **Version `22`** (`status: ACTIVE`, `verify_jwt: false`) | Bật `coordinatorFixtureLock` (`HTTP 403`), ẩn `explanation` với học sinh khi bootstrap và trả `answerReview` nguyên tử qua `submit-quiz` |
 | **Migration mới nhất trên DB** | `20261114160000_m6_jsa_course_session2_quiz_practice.sql` (cùng `20261114103000`, `20261114093000` & `20261114090000`) | Đã áp dụng trên `MINDX_LEARN` |
 | **Bộ kiểm thử tự động (`npm test`)** | **396 / 396 PASS** (`npx tsc --noEmit` = `0` lỗi) | Toàn bộ `25` tệp kiểm thử đều xanh (`0` bỏ qua, gồm kiểm thử chạy trực tiếp trên PostgreSQL 17 cho cả `PTI` & `JSA`, kiểm chứng ngữ nghĩa đáp án JS bằng `node:vm` và kiểm thử tô màu/markdown tuyến tính $O(N)$) |
-| **Hệ thống Thiết kế (Design System)** | [`design-system/mindx-learn/MASTER.md`](./design-system/mindx-learn/MASTER.md) & [`src/app/globals.css`](./src/app/globals.css) | **HOÀN THÀNH 100%** — Đồng bộ toàn bộ 19 màn hình với phong cách bo tròn hiện đại (`rounded-2xl`/`rounded-3xl`, xanh dương `#1d63ed`, ẩn chi tiết kỹ thuật trên PROD) |
+| **Hệ thống Thiết kế (Design System)** | [`DESIGN.md`](./DESIGN.md), [`design-system/mindx-learn/MASTER.md`](./design-system/mindx-learn/MASTER.md) & [`src/app/globals.css`](./src/app/globals.css) | **HOÀN THÀNH 100% (MINDX LEARN 2026)** — Font `Be Vietnam Pro`, bảng màu phân vai (`#B83227` Đỏ MindX / `#3B62D6` Xanh Giảng dạy / `#1F2430` Xám Than), thẻ lộ trình pastel `Basic → Advanced → Intensive`, hình minh họa 3D robot riêng (`public/images/hero-robot.png`), bỏ ghi đè `!important` cũ, đồng bộ 100% mọi màn hình và giữ nguyên khung code tối Antigravity IDE |
 | **Bản đồ Kiến trúc Mã nguồn (`graphify`)** | [`.graphifyignore`](./.graphifyignore), [`.agents/rules/graphify.md`](./.agents/rules/graphify.md), [`AGENTS.md`](./AGENTS.md), [`GEMINI.md`](./GEMINI.md) & `graphify-out/` (ẩn trong `.gitignore`) | **HOÀN THÀNH BƯỚC 3 — TỰ ĐỘNG HÓA OFFLINE 100% (`GRAPHIFY_BACKEND=none`, `--code-only`)** — Đồng bộ tự động toàn bộ mã nguồn & các tệp SQL qua `graphify update .` (`0` rò rỉ dữ liệu thật/session, `0` API ngoài) |
 
 ### Số lượng dữ liệu thực tế trong Database `MINDX_LEARN` hiện tại:

@@ -110,24 +110,24 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'md' }: Mod
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0b1c30]/50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#181C24]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`bg-white rounded-lg border-2 border-[#0f233a] shadow-[4px_4px_0px_#0f233a] w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col overflow-hidden outline-none`}
+        className={`bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(24,28,36,0.12)] w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] flex flex-col overflow-hidden outline-none`}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b-[1.5px] border-[#cbd5e1] bg-[#f8f9ff] shrink-0">
-          <h3 id={titleId} className="text-base font-extrabold text-[#0b1c30] tracking-tight">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] bg-[#FAFBFC] shrink-0">
+          <h3 id={titleId} className="text-base font-bold text-[#181C24] tracking-tight">
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng cửa sổ"
-            className="text-[#44474d] hover:text-[#0b1c30] p-1.5 rounded border border-transparent hover:border-[#cbd5e1] hover:bg-white transition-colors"
+            className="text-[#6B7280] hover:text-[#181C24] p-1.5 rounded-lg border border-transparent hover:border-[#E5E7EB] hover:bg-white transition-colors"
           >
             <IconX className="w-4 h-4" />
           </button>
@@ -159,7 +159,7 @@ export function Drawer({ isOpen, onClose, title, children, width = 'lg' }: Drawe
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#0b1c30]/50">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[#181C24]/45 backdrop-blur-[2px]">
       <div className="absolute inset-0" aria-hidden="true" onClick={onClose} />
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
         <div
@@ -168,17 +168,17 @@ export function Drawer({ isOpen, onClose, title, children, width = 'lg' }: Drawe
           aria-modal="true"
           aria-labelledby={titleId}
           tabIndex={-1}
-          className={`w-screen ${widthClasses[width]} max-h-screen bg-white border-l-2 border-[#0f233a] flex flex-col outline-none`}
+          className={`w-screen ${widthClasses[width]} max-h-screen bg-white border-l border-[#E5E7EB] shadow-[-12px_0_40px_rgba(24,28,36,0.12)] flex flex-col outline-none`}
         >
-          <div className="flex items-center justify-between px-6 py-4 border-b-[1.5px] border-[#cbd5e1] bg-[#f8f9ff] shrink-0">
-            <h3 id={titleId} className="text-base font-extrabold text-[#0b1c30] tracking-tight">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E7EB] bg-[#FAFBFC] shrink-0">
+            <h3 id={titleId} className="text-base font-bold text-[#181C24] tracking-tight">
               {title}
             </h3>
             <button
               type="button"
               onClick={onClose}
               aria-label="Đóng thanh trượt"
-              className="text-[#44474d] hover:text-[#0b1c30] p-1.5 rounded border border-transparent hover:border-[#cbd5e1] hover:bg-white transition-colors"
+              className="text-[#6B7280] hover:text-[#181C24] p-1.5 rounded-lg border border-transparent hover:border-[#E5E7EB] hover:bg-white transition-colors"
             >
               <IconX className="w-5 h-5" />
             </button>
@@ -220,7 +220,7 @@ export function ConfirmDialog({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#0b1c30]/50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#181C24]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
       <div
         ref={dialogRef}
         role="alertdialog"
@@ -228,23 +228,23 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className="bg-white rounded-lg border-2 border-[#0f233a] shadow-[4px_4px_0px_#0f233a] max-w-md w-full max-h-[90vh] overflow-y-auto p-6 outline-none"
+        className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(24,28,36,0.12)] max-w-md w-full max-h-[90vh] overflow-y-auto p-6 outline-none"
       >
         <div className="flex items-start gap-4">
           <div
-            className={`p-2.5 rounded-md border shrink-0 ${
+            className={`p-2.5 rounded-xl border shrink-0 ${
               isDanger
-                ? 'bg-[#ffdad6] text-[#ba1a1a] border-[#ba1a1a]/40'
-                : 'bg-[#eff4ff] text-[#1e40af] border-[#708cfd]'
+                ? 'bg-[#FDF2F1] text-[#B83227] border-[#F5CFCB]'
+                : 'bg-[#EEF3FE] text-[#3B62D6] border-[#CBD9FA]'
             }`}
           >
             {isDanger ? <IconAlertTriangle className="w-5 h-5" /> : <IconInfo className="w-5 h-5" />}
           </div>
           <div className="flex-1">
-            <h3 id={titleId} className="text-base font-extrabold text-[#0b1c30] mb-2 tracking-tight">
+            <h3 id={titleId} className="text-base font-bold text-[#181C24] mb-1.5 tracking-tight">
               {title}
             </h3>
-            <p id={descId} className="text-xs text-[#44474d] leading-relaxed mb-6">
+            <p id={descId} className="text-[13px] text-[#525866] leading-relaxed mb-6">
               {message}
             </p>
             <div className="flex items-center justify-end gap-2.5">
@@ -252,7 +252,7 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="px-4 py-2 border-[1.5px] border-[#cbd5e1] bg-white text-[#0f233a] rounded text-xs font-bold hover:border-[#0f233a] hover:bg-[#f8fafc] transition-colors"
+                className="px-4 py-2 border border-[#E5E7EB] bg-white text-[#181C24] rounded-xl text-xs font-semibold hover:border-[#D1D5DB] hover:bg-[#F6F7F9] transition-colors disabled:opacity-50"
               >
                 {cancelText}
               </button>
@@ -260,10 +260,10 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onConfirm}
                 disabled={isLoading}
-                className={`px-5 py-2 text-white rounded text-xs font-bold transition-colors ${
+                className={`px-5 py-2 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] ${
                   isDanger
-                    ? 'bg-[#b91c1c] hover:bg-[#93000a] disabled:opacity-50'
-                    : 'bg-[#1e40af] hover:bg-[#0f233a] disabled:opacity-50'
+                    ? 'bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-50'
+                    : 'bg-[#1F2430] hover:bg-[#11151C] disabled:opacity-50'
                 }`}
               >
                 {isLoading ? 'Đang xử lý...' : confirmText}

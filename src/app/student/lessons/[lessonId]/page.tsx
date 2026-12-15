@@ -48,15 +48,15 @@ export default function StudentLessonDetailPage() {
 
   if (!currentUser) {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Trang dành cho Học sinh</h2>
-        <p className="text-xs text-slate-500 mb-6">Vui lòng đăng nhập tài khoản Học sinh để vào học.</p>
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Trang dành cho Học sinh</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">Vui lòng đăng nhập tài khoản Học sinh để vào học.</p>
         <button
           onClick={() => router.push('/login')}
-          className="px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+          className="px-5 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.2)] transition-all active:scale-[0.98] cursor-pointer"
         >
           Đăng nhập Học sinh
         </button>
@@ -68,17 +68,21 @@ export default function StudentLessonDetailPage() {
 
   if (!lesson || (!isStaffPreview && lesson.status !== 'published')) {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Bài học chưa xuất bản</h2>
-        <p className="text-xs text-slate-500 mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Bài học chưa xuất bản</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
           Bài học này hiện chưa được mở hoặc đang ở trạng thái Bản nháp. Nội dung chưa được công bố cho học sinh.
         </p>
         <Link
           href={isStaffPreview ? '/admin/courses' : '/student/course'}
-          className="inline-block px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all"
+          className={`inline-flex items-center justify-center px-5 py-2.5 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] ${
+            isStaffPreview
+              ? 'bg-[#3B62D6] hover:bg-[#2F50B5]'
+              : 'bg-[#B83227] hover:bg-[#9E2A21]'
+          }`}
         >
           {isStaffPreview ? 'Quay lại Quản lý khóa học' : 'Quay lại danh sách bài học'}
         </Link>
@@ -179,7 +183,7 @@ export default function StudentLessonDetailPage() {
         return (
           <code
             key={idx}
-            className="px-1.5 py-0.5 mx-0.5 rounded-md bg-blue-50 text-[#1d63ed] border border-blue-200/70 font-mono text-[11px] font-semibold"
+            className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] font-mono text-[11px] font-semibold"
           >
             {tok.value}
           </code>
@@ -192,7 +196,7 @@ export default function StudentLessonDetailPage() {
             href={tok.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#1d63ed] hover:text-[#154ec2] font-bold underline"
+            className="text-[#B83227] hover:text-[#9E2A21] font-semibold underline underline-offset-2"
           >
             {tok.label}
           </a>
@@ -200,7 +204,7 @@ export default function StudentLessonDetailPage() {
       }
       if (tok.kind === 'bold') {
         return (
-          <strong key={idx} className="font-bold text-slate-900">
+          <strong key={idx} className="font-bold text-[#181C24]">
             {renderMarkdownTokenNodes(tok.children)}
           </strong>
         );
@@ -285,16 +289,16 @@ export default function StudentLessonDetailPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Staff Preview Banner */}
       {isStaffPreview && (
-        <div className="p-4 rounded-2xl bg-indigo-50/90 border border-indigo-200 text-indigo-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+        <div className="p-4 rounded-2xl bg-[#EEF3FE] border border-[#CBD9FA] text-[#2F50B5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold uppercase tracking-wider text-[10px]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#3B62D6] text-white font-bold uppercase tracking-wider text-[10px]">
               Chế độ Xem trước
             </span>
             <span className="font-semibold">
               Bạn đang xem giao diện bài học với tư cách {currentUser.role === 'admin' ? 'Quản trị viên (Admin)' : 'Giáo viên'}.
             </span>
             {lesson.status === 'draft' && (
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold text-[11px]">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] font-semibold text-[11px]">
                 Đang ở trạng thái Bản nháp
               </span>
             )}
@@ -302,14 +306,14 @@ export default function StudentLessonDetailPage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/admin/courses"
-              className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition-colors"
+              className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] text-xs font-semibold transition-all"
             >
               ← Danh sách khóa
             </Link>
             {currentUser.role === 'admin' && (
               <Link
                 href={`/admin/lessons/${lesson.id}/edit`}
-                className="px-3.5 py-1.5 rounded-xl bg-[#1d63ed] hover:bg-[#154ec2] text-white text-xs font-bold transition-colors"
+                className="px-3.5 py-1.5 rounded-xl bg-[#3B62D6] hover:bg-[#2F50B5] text-white text-xs font-semibold transition-all active:scale-[0.98]"
               >
                 Chỉnh sửa bài này
               </Link>
@@ -319,34 +323,34 @@ export default function StudentLessonDetailPage() {
       )}
 
       {/* Navigation Header Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
           <Link
             href={isStaffPreview ? '/admin/courses' : '/student/course'}
-            className="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
+            className="p-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#525866] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] hover:text-[#181C24] transition-all shrink-0"
             title={isStaffPreview ? 'Quay lại Quản lý khóa học' : 'Quay lại Danh sách 14 buổi'}
           >
             <IconArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-[#1d63ed] border border-blue-100">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB]">
                 Buổi {lesson.sessionNumber} / 14
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{lesson.title}</h1>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">{lesson.title}</h1>
           </div>
         </div>
 
         {/* Overall Status Badge */}
         <div className="self-start sm:self-auto shrink-0">
           {sessionCompleted ? (
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
               <IconCheckCircle className="w-4 h-4" />
               <span>Đã hoàn thành buổi học</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
               <IconClock className="w-4 h-4" />
               <span>Chưa hoàn tất các yêu cầu</span>
             </span>
@@ -359,8 +363,8 @@ export default function StudentLessonDetailPage() {
         <div
           className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 animate-in fade-in ${
             alertNotice.isError
-              ? 'bg-rose-50 border border-rose-200 text-rose-800'
-              : 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
+              : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
           }`}
         >
           {alertNotice.isError ? (
@@ -369,29 +373,29 @@ export default function StudentLessonDetailPage() {
             <IconCheckCircle className="w-5 h-5 shrink-0 mt-0.5" />
           )}
           <span className="font-semibold flex-1 leading-relaxed">{alertNotice.text}</span>
-          <button onClick={() => setAlertNotice(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button onClick={() => setAlertNotice(null)} className="text-[#6B7280] hover:text-[#181C24] cursor-pointer">
             ✕
           </button>
         </div>
       )}
 
       {/* Video & Structured Curriculum Section */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 gap-2">
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E5E7EB] pb-4 gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#1d63ed] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] flex items-center justify-center">
               <IconBookOpen className="w-4 h-4" />
             </div>
-            <h2 className="text-base font-extrabold text-slate-900">1. Nội dung bài giảng &amp; Giáo trình chi tiết</h2>
+            <h2 className="text-base font-extrabold text-[#181C24] tracking-tight">1. Nội dung bài giảng &amp; Giáo trình chi tiết</h2>
           </div>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className="text-[11px] font-medium text-[#6B7280]">
             Đọc kỹ kiến thức trọng tâm trước khi làm Quiz và Thực hành
           </span>
         </div>
 
         {/* Summary Description Banner */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-slate-50 border border-blue-100 text-xs text-slate-700 leading-relaxed">
-          <span className="font-extrabold text-[#1d63ed] block mb-1 uppercase tracking-wider text-[11px]">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB] text-xs text-[#525866] leading-relaxed">
+          <span className="font-bold text-[#B83227] block mb-1 uppercase tracking-wider text-[11px]">
             Tóm tắt trọng tâm buổi học
           </span>
           {lesson.description}
@@ -399,8 +403,8 @@ export default function StudentLessonDetailPage() {
 
         {lesson.videoUrl && (
           <div className="space-y-2">
-            <span className="text-xs font-bold text-slate-700 block">Video minh họa bài học:</span>
-            <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-sm">
+            <span className="text-xs font-bold text-[#181C24] block">Video minh họa bài học:</span>
+            <div className="aspect-video w-full rounded-2xl overflow-hidden bg-[#181C24] border border-[#E5E7EB]">
               <iframe
                 src={lesson.videoUrl}
                 title={lesson.title}
@@ -439,23 +443,23 @@ export default function StudentLessonDetailPage() {
                   }
                   footer={
                     isHtmlCode && showLiveHtmlPreview ? (
-                      <div className="bg-slate-100 border-t border-slate-300 p-4 space-y-2.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
-                          <div className="flex items-center gap-2 font-semibold text-slate-800">
-                            <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">
+                      <div className="bg-[#F6F7F9] border-t border-[#E5E7EB] p-4 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525866]">
+                          <div className="flex items-center gap-2 font-semibold text-[#181C24]">
+                            <span className="px-2.5 py-0.5 rounded-md bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2] font-semibold">
                               Kết quả hiển thị trên Trình duyệt
                             </span>
-                            <span className="font-mono text-slate-500">
+                            <span className="font-mono text-[#6B7280]">
                               🔒 https://hocsinh.mindx.edu.vn/gioi-thieu-ban-than/index.html
                             </span>
                           </div>
-                          <span className="text-slate-400">Xem trực tiếp</span>
+                          <span className="text-[#6B7280]">Xem trực tiếp</span>
                         </div>
                         <iframe
                           title={`Xem trước HTML ${bIdx + 1}`}
                           sandbox=""
                           srcDoc={block.content}
-                          className="w-full h-72 rounded-xl bg-white border border-slate-300 shadow-inner"
+                          className="w-full h-72 rounded-xl bg-white border border-[#E5E7EB]"
                         />
                       </div>
                     ) : undefined
@@ -478,7 +482,7 @@ export default function StudentLessonDetailPage() {
               }
 
               if (line === '---') {
-                renderedNodes.push(<hr key={lIdx} className="border-slate-100 my-4" />);
+                renderedNodes.push(<hr key={lIdx} className="border-[#E5E7EB] my-4" />);
                 continue;
               }
 
@@ -498,15 +502,15 @@ export default function StudentLessonDetailPage() {
                   renderedNodes.push(
                     <div
                       key={tableKey}
-                      className="my-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs"
+                      className="my-3 overflow-x-auto rounded-2xl border border-[#E5E7EB] bg-white"
                     >
                       <table className="w-full min-w-[520px] border-collapse text-xs">
                         <thead>
-                          <tr className="bg-slate-50/90 border-b border-slate-200 text-slate-800">
+                          <tr className="bg-[#F6F7F9] border-b border-[#E5E7EB] text-[#181C24]">
                             {headerCells.map((hCell, cIdx) => (
                               <th
                                 key={cIdx}
-                                className={`px-4 py-3 font-extrabold ${
+                                className={`px-4 py-3 font-bold ${
                                   alignments[cIdx] === 'center'
                                     ? 'text-center'
                                     : alignments[cIdx] === 'right'
@@ -519,13 +523,13 @@ export default function StudentLessonDetailPage() {
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#ECEEF2]">
                           {bodyRows.map((rowCells, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-blue-50/30 transition-colors align-top">
+                            <tr key={rIdx} className="hover:bg-[#FAFBFC] transition-colors align-top">
                               {headerCells.map((_, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className={`px-4 py-3 text-slate-700 leading-relaxed ${
+                                  className={`px-4 py-3 text-[#525866] leading-relaxed ${
                                     alignments[cIdx] === 'center'
                                       ? 'text-center'
                                       : alignments[cIdx] === 'right'
@@ -550,9 +554,9 @@ export default function StudentLessonDetailPage() {
                 renderedNodes.push(
                   <div
                     key={lIdx}
-                    className="pt-5 pb-2.5 border-b-2 border-blue-100 flex items-center gap-2.5 text-base font-black text-slate-900 tracking-tight"
+                    className="pt-5 pb-2.5 border-b border-[#E5E7EB] flex items-center gap-2.5 text-base font-extrabold text-[#181C24] tracking-tight"
                   >
-                    <span className="w-2 h-5 rounded-full bg-[#1d63ed] inline-block shrink-0" />
+                    <span className="w-1.5 h-5 rounded-full bg-[#B83227] inline-block shrink-0" />
                     <span>{renderInlineWithBreaks(line.slice(2))}</span>
                   </div>
                 );
@@ -563,9 +567,9 @@ export default function StudentLessonDetailPage() {
                 renderedNodes.push(
                   <div
                     key={lIdx}
-                    className="pt-4 pb-2 border-b border-slate-100 flex items-center gap-2.5 text-sm font-black text-slate-900"
+                    className="pt-4 pb-2 border-b border-[#ECEEF2] flex items-center gap-2.5 text-sm font-extrabold text-[#181C24] tracking-tight"
                   >
-                    <span className="w-1.5 h-4 rounded-full bg-[#1d63ed] inline-block shrink-0" />
+                    <span className="w-1.5 h-4 rounded-full bg-[#B83227] inline-block shrink-0" />
                     <span>{renderInlineWithBreaks(line.slice(3))}</span>
                   </div>
                 );
@@ -574,8 +578,8 @@ export default function StudentLessonDetailPage() {
 
               if (line.startsWith('### ')) {
                 renderedNodes.push(
-                  <h3 key={lIdx} className="pt-2 font-extrabold text-slate-900 text-xs flex items-center gap-1.5">
-                    <span className="text-[#1d63ed]">▸</span>
+                  <h3 key={lIdx} className="pt-2 font-extrabold text-[#181C24] text-xs flex items-center gap-1.5">
+                    <span className="text-[#B83227]">▸</span>
                     <span>{renderInlineWithBreaks(line.slice(4))}</span>
                   </h3>
                 );
@@ -586,7 +590,7 @@ export default function StudentLessonDetailPage() {
                 renderedNodes.push(
                   <div
                     key={lIdx}
-                    className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-amber-950 text-xs leading-relaxed"
+                    className="p-4 rounded-2xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs leading-relaxed"
                   >
                     {renderInlineWithBreaks(line.slice(2))}
                   </div>
@@ -598,7 +602,7 @@ export default function StudentLessonDetailPage() {
                 const isIndented = /^ {2,}[-*]\s+/.test(rawLine);
                 renderedNodes.push(
                   <div key={lIdx} className={`flex items-start gap-2.5 ${isIndented ? 'pl-6' : 'pl-2'}`}>
-                    <span className="text-[#1d63ed] font-bold mt-0.5">•</span>
+                    <span className="text-[#B83227] font-bold mt-0.5">•</span>
                     <div className="flex-1">{renderInlineWithBreaks(line.slice(2))}</div>
                   </div>
                 );
@@ -609,7 +613,7 @@ export default function StudentLessonDetailPage() {
               if (numMatch) {
                 renderedNodes.push(
                   <div key={lIdx} className="flex items-start gap-2.5 pl-2">
-                    <span className="px-1.5 py-0.5 rounded-md bg-blue-50 text-[#1d63ed] border border-blue-100 font-mono font-bold text-[11px] shrink-0 mt-0.5">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] font-mono font-bold text-[11px] shrink-0 mt-0.5">
                       {numMatch[1]}
                     </span>
                     <div className="flex-1">{renderInlineWithBreaks(numMatch[2])}</div>
@@ -622,7 +626,7 @@ export default function StudentLessonDetailPage() {
             }
 
             return (
-              <div key={bIdx} className="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+              <div key={bIdx} className="space-y-2.5 text-xs text-[#525866] leading-relaxed">
                 {renderedNodes}
               </div>
             );
@@ -632,23 +636,23 @@ export default function StudentLessonDetailPage() {
 
       {/* Quiz Section (if hasQuiz) */}
       {lesson.hasQuiz && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5">
-              <span className="font-extrabold text-base text-slate-900">2. Trắc nghiệm Quiz (Yêu cầu đạt từ 70%)</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="font-extrabold text-base text-[#181C24] tracking-tight">2. Trắc nghiệm Quiz (Yêu cầu đạt từ 70%)</span>
               {quizPassed ? (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
                   Đã đạt
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
                   Chưa đạt
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#525866]">
               Điểm cao nhất hiện tại:{' '}
-              <strong className={quizPassed ? 'text-emerald-700 font-extrabold' : 'text-slate-800 font-extrabold'}>
+              <strong className={quizPassed ? 'text-[#0F6B43] font-extrabold' : 'text-[#181C24] font-extrabold'}>
                 {currentQuiz ? `${currentQuiz.highestScore}%` : 'Chưa làm'}
               </strong>{' '}
               {currentQuiz && `(Đã làm ${currentQuiz.attemptsCount} lần)`}
@@ -657,7 +661,7 @@ export default function StudentLessonDetailPage() {
 
           <Link
             href={`/student/lessons/${lesson.id}/quiz`}
-            className="px-5 py-2.5 bg-[#1d63ed] hover:bg-[#154ec2] text-white font-bold text-xs rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 self-start sm:self-auto shrink-0"
+            className="px-5 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] text-white font-semibold text-xs rounded-xl shadow-[0_2px_8px_rgba(184,50,39,0.2)] transition-all active:scale-[0.98] inline-flex items-center gap-2 self-start sm:self-auto shrink-0"
           >
             <span>{currentQuiz ? 'Làm lại Quiz' : 'Bắt đầu làm Quiz'}</span>
             <IconExternalLink className="w-3.5 h-3.5" />
@@ -667,15 +671,15 @@ export default function StudentLessonDetailPage() {
 
       {/* Practice Submission Section (if hasPractice) */}
       {lesson.hasPractice && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] space-y-6">
-          <div className="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-6">
+          <div className="border-b border-[#E5E7EB] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <h2 className="text-base font-extrabold text-slate-900">
+              <h2 className="text-base font-extrabold text-[#181C24] tracking-tight">
                 {lesson.hasQuiz ? '3. Nộp bài thực hành' : '2. Nộp bài thực hành'}
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#525866]">
                 Chế độ bài học:{' '}
-                <strong className="text-slate-700">
+                <strong className="text-[#181C24] font-semibold">
                   {lesson.practiceMode === 'file_allowed'
                     ? 'Nộp qua đường link hoặc tải tệp bài làm lên hệ thống'
                     : 'Chỉ nhận liên kết ngoài (URL)'}
@@ -687,23 +691,23 @@ export default function StudentLessonDetailPage() {
             <div className="self-start sm:self-auto">
               {currentSub ? (
                 currentSub.status === 'approved' ? (
-                  <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                  <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2] inline-flex items-center gap-1.5">
                     <IconCheckCircle className="w-3.5 h-3.5" />
                     <span>Bài thực hành: ĐẠT</span>
                   </span>
                 ) : currentSub.status === 'needs_revision' ? (
-                  <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5">
+                  <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] inline-flex items-center gap-1.5">
                     <IconAlertCircle className="w-3.5 h-3.5" />
                     <span>Cần làm lại theo góp ý</span>
                   </span>
                 ) : (
-                  <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5">
+                  <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] inline-flex items-center gap-1.5">
                     <IconClock className="w-3.5 h-3.5" />
                     <span>Đang chờ giáo viên chấm</span>
                   </span>
                 )
               ) : (
-                <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                <span className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]">
                   Chưa nộp bài
                 </span>
               )}
@@ -712,16 +716,16 @@ export default function StudentLessonDetailPage() {
 
           {/* Current Submission Display & Teacher Feedback */}
           {currentSub && (
-            <div className="p-5 bg-[#f8fafc] rounded-2xl border border-slate-200/80 space-y-3 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700">Bài đã nộp lần gần nhất:</span>
-                <span className="text-slate-400 font-mono">
+            <div className="p-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-3 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#181C24]">Bài đã nộp lần gần nhất:</span>
+                <span className="text-[#6B7280] font-mono">
                   {new Date(currentSub.submittedAt).toLocaleString('vi-VN')}
                 </span>
               </div>
 
-              <div className="p-3.5 bg-white rounded-xl border border-slate-200/80 flex items-center justify-between gap-2">
-                <span className="font-mono text-slate-800 font-semibold truncate">
+              <div className="p-3.5 bg-white rounded-xl border border-[#E5E7EB] flex items-center justify-between gap-2">
+                <span className="font-mono text-[#181C24] font-semibold truncate">
                   {currentSub.type === 'file' ? (currentSub.content.split('/').pop() || currentSub.content) : currentSub.content}
                 </span>
                 {currentSub.type === 'link' ? (
@@ -729,20 +733,20 @@ export default function StudentLessonDetailPage() {
                     href={currentSub.content}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#1d63ed] hover:underline font-bold shrink-0 flex items-center gap-1"
+                    className="text-[#B83227] hover:text-[#9E2A21] hover:underline font-semibold shrink-0 flex items-center gap-1"
                   >
                     <span>Mở link</span>
                     <IconExternalLink className="w-3 h-3" />
                   </a>
                 ) : currentSub.type === 'text' ? (
-                  <span className="text-slate-500 font-semibold shrink-0">
+                  <span className="text-[#6B7280] font-semibold shrink-0">
                     Bài nộp văn bản
                   </span>
                 ) : (
                   <a
                     href={`/api/m3/file?path=${encodeURIComponent(currentSub.content)}`}
                     download
-                    className="text-[#1d63ed] hover:underline font-bold shrink-0 flex items-center gap-1"
+                    className="text-[#B83227] hover:text-[#9E2A21] hover:underline font-semibold shrink-0 flex items-center gap-1"
                   >
                     <span>Tải tệp</span>
                     <IconDownload className="w-3.5 h-3.5" />
@@ -751,9 +755,9 @@ export default function StudentLessonDetailPage() {
               </div>
 
               {currentSub.teacherFeedback && (
-                <div className="p-4 bg-blue-50/80 border border-blue-200/80 rounded-xl text-blue-950 space-y-1">
-                  <span className="font-bold block text-[#1d63ed]">Nhận xét của Giáo viên:</span>
-                  <p className="italic leading-relaxed">&ldquo;{currentSub.teacherFeedback}&rdquo;</p>
+                <div className="p-4 bg-[#EEF3FE] border border-[#CBD9FA] rounded-xl text-[#181C24] space-y-1">
+                  <span className="font-bold block text-[#3B62D6]">Nhận xét của Giáo viên:</span>
+                  <p className="italic text-[#2F50B5] leading-relaxed">&ldquo;{currentSub.teacherFeedback}&rdquo;</p>
                 </div>
               )}
             </div>
@@ -762,12 +766,12 @@ export default function StudentLessonDetailPage() {
           {/* Practice Submission Form or Locked Warning */}
           {currentSub && currentSub.status === 'approved' && !currentSub.canResubmit ? (
             /* BLOCKED from resubmitting approved task */
-            <div className="p-5 bg-amber-50/80 border border-amber-200 rounded-2xl text-xs space-y-2">
-              <div className="font-bold text-amber-900 flex items-center gap-2">
-                <IconLock className="w-4 h-4 text-amber-700" />
+            <div className="p-5 bg-[#FEF7E6] border border-[#F6DF9F] rounded-2xl text-xs space-y-2">
+              <div className="font-bold text-[#8F5B0A] flex items-center gap-2">
+                <IconLock className="w-4 h-4 text-[#8F5B0A]" />
                 <span>BÀI LÀM ĐÃ ĐƯỢC DUYỆT ĐẠT — KHÓA QUYỀN NỘP LẠI</span>
               </div>
-              <p className="text-amber-800 leading-relaxed">
+              <p className="text-[#8F5B0A] leading-relaxed">
                 Bài thực hành của bạn đã được giáo viên đánh giá Đạt. Để bảo vệ dữ liệu kết quả, hệ thống không
                 cho phép tự ý nộp đè bài mới. Nếu có nhu cầu bổ sung hoặc làm lại, bạn vui lòng nhờ Giáo viên
                 phụ trách bấm <strong>&ldquo;Mở lại quyền nộp bài&rdquo;</strong> trên trang chấm bài của giáo viên.
@@ -776,20 +780,20 @@ export default function StudentLessonDetailPage() {
           ) : (
             /* Allowed to submit or resubmit */
             <form onSubmit={handleSubmitPractice} className="space-y-4 text-xs">
-              <span className="font-bold text-slate-800 block text-sm">
+              <span className="font-bold text-[#181C24] block text-sm">
                 {currentSub ? 'Gửi bài nộp thay thế:' : 'Điền thông tin nộp bài:'}
               </span>
 
               {/* Toggle Mode: Link vs File (if allowed) */}
               {lesson.practiceMode === 'file_allowed' ? (
-                <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
+                <div className="inline-flex p-1 rounded-xl bg-[#F3F4F6] border border-[#E5E7EB] text-xs font-semibold">
                   <button
                     type="button"
                     onClick={() => setSubmissionType('link')}
-                    className={`py-2 px-4 rounded-xl transition-all cursor-pointer ${
+                    className={`py-2 px-4 rounded-lg transition-all cursor-pointer ${
                       submissionType === 'link'
-                        ? 'bg-[#1d63ed] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#B83227] text-white shadow-sm'
+                        : 'text-[#525866] hover:text-[#181C24]'
                     }`}
                   >
                     Nộp đường link
@@ -797,10 +801,10 @@ export default function StudentLessonDetailPage() {
                   <button
                     type="button"
                     onClick={() => setSubmissionType('file')}
-                    className={`py-2 px-4 rounded-xl transition-all cursor-pointer ${
+                    className={`py-2 px-4 rounded-lg transition-all cursor-pointer ${
                       submissionType === 'file'
-                        ? 'bg-[#1d63ed] text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-[#B83227] text-white shadow-sm'
+                        : 'text-[#525866] hover:text-[#181C24]'
                     }`}
                   >
                     Tải tệp (&lt;= 2MB)
@@ -811,7 +815,7 @@ export default function StudentLessonDetailPage() {
               {/* Link Input */}
               {submissionType === 'link' ? (
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">
+                  <label className="block font-semibold text-[#181C24] mb-1.5">
                     Đường dẫn bài làm (GitHub, Scratch, Drive, CodePen...):
                   </label>
                   <input
@@ -820,18 +824,18 @@ export default function StudentLessonDetailPage() {
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="https://..."
-                    className="w-full px-4 py-3 border border-slate-200 rounded-xl font-mono focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 transition-all"
+                    className="w-full px-4 py-3 bg-white border border-[#E5E7EB] rounded-xl font-mono text-[#181C24] placeholder:text-[#6B7280] focus:outline-none focus:border-[#B83227] focus:ring-4 focus:ring-[#B83227]/10 transition-all"
                   />
                 </div>
               ) : (
                 /* Real File Input (Max 2MB) */
                 <div className="space-y-2">
-                  <label className="block font-bold text-slate-700">
+                  <label className="block font-semibold text-[#181C24]">
                     Chọn tệp bài làm từ máy tính (Tối đa 2 MB):
                   </label>
 
-                  <div className="p-6 border-2 border-dashed border-slate-200 hover:border-blue-300 rounded-2xl text-center bg-[#f8fafc] space-y-3 transition-colors">
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1d63ed] flex items-center justify-center mx-auto">
+                  <div className="p-6 border-2 border-dashed border-[#E5E7EB] hover:border-[#F5CFCB] rounded-2xl text-center bg-[#F6F7F9] space-y-3 transition-colors">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] flex items-center justify-center mx-auto">
                       <IconUpload className="w-6 h-6" />
                     </div>
                     <div>
@@ -850,10 +854,10 @@ export default function StudentLessonDetailPage() {
                             setFileSize(0);
                           }
                         }}
-                        className="block w-full max-w-sm mx-auto text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-[#1d63ed] hover:file:bg-blue-100 cursor-pointer"
+                        className="block w-full max-w-sm mx-auto text-xs text-[#525866] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-[#F5CFCB] file:text-xs file:font-semibold file:bg-[#FDF2F1] file:text-[#B83227] hover:file:bg-[#B83227] hover:file:text-white file:transition-colors cursor-pointer"
                       />
                     </div>
-                    <span className="text-slate-500 block text-xs">
+                    <span className="text-[#6B7280] block text-xs">
                       {selectedFile
                         ? `Đã chọn: ${selectedFile.name} (${Math.round(selectedFile.size / 1024)} KB)`
                         : 'Hỗ trợ tệp ZIP, PDF, ảnh, Scratch (.sb3) hoặc tệp mã nguồn (.py, .html, .js...)'}
@@ -863,7 +867,7 @@ export default function StudentLessonDetailPage() {
               )}
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
+                <label className="block font-semibold text-[#181C24] mb-1.5">
                   Ghi chú gửi thầy cô (Tùy chọn):
                 </label>
                 <input
@@ -871,14 +875,14 @@ export default function StudentLessonDetailPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Ví dụ: Em đã sửa lại hàm quay động cơ theo nhận xét lần trước."
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 transition-all"
+                  className="w-full px-4 py-3 bg-white border border-[#E5E7EB] rounded-xl text-[#181C24] placeholder:text-[#6B7280] focus:outline-none focus:border-[#B83227] focus:ring-4 focus:ring-[#B83227]/10 transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-3 bg-[#1d63ed] hover:bg-[#154ec2] disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-6 py-3 bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.22)] transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer"
               >
                 {isSubmitting && <IconRefreshCw className="w-4 h-4 animate-spin" />}
                 <span>Gửi bài nộp</span>

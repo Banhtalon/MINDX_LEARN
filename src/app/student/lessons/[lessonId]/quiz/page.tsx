@@ -39,15 +39,15 @@ export default function StudentQuizPage() {
 
   if (!currentUser) {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Trang dành cho Học sinh</h2>
-        <p className="text-xs text-slate-500 mb-6">Vui lòng đăng nhập tài khoản Học sinh để làm trắc nghiệm.</p>
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Trang dành cho Học sinh</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">Vui lòng đăng nhập tài khoản Học sinh để làm trắc nghiệm.</p>
         <button
           onClick={() => router.push('/login')}
-          className="px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+          className="px-5 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.2)] transition-all active:scale-[0.98] cursor-pointer"
         >
           Đăng nhập Học sinh
         </button>
@@ -59,17 +59,21 @@ export default function StudentQuizPage() {
 
   if (!lesson || (!isStaffPreview && lesson.status !== 'published') || !lesson.hasQuiz || lesson.questions.length === 0) {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Quiz chưa xuất bản hoặc không khả dụng</h2>
-        <p className="text-xs text-slate-500 mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Quiz chưa xuất bản hoặc không khả dụng</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
           Bài trắc nghiệm này thuộc buổi học chưa được xuất bản hoặc không có câu hỏi trắc nghiệm.
         </p>
         <Link
           href={isStaffPreview ? '/admin/courses' : '/student/course'}
-          className="inline-block px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] shadow-md shadow-blue-600/20 transition-all"
+          className={`inline-flex items-center justify-center px-5 py-2.5 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] ${
+            isStaffPreview
+              ? 'bg-[#3B62D6] hover:bg-[#2F50B5]'
+              : 'bg-[#B83227] hover:bg-[#9E2A21]'
+          }`}
         >
           {isStaffPreview ? 'Quay lại Quản lý khóa học' : 'Quay lại danh sách bài học'}
         </Link>
@@ -102,7 +106,7 @@ export default function StudentQuizPage() {
       tok.kind === 'code' ? (
         <code
           key={i}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-blue-50 text-[#1d63ed] border border-blue-200/70 font-mono text-xs font-semibold"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] font-mono text-xs font-semibold"
         >
           {tok.value}
         </code>
@@ -254,23 +258,58 @@ export default function StudentQuizPage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
+      {/* Staff Preview Banner */}
+      {isStaffPreview && (
+        <div className="p-4 rounded-2xl bg-[#EEF3FE] border border-[#CBD9FA] text-[#2F50B5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="px-2.5 py-1 rounded-lg bg-[#3B62D6] text-white font-bold uppercase tracking-wider text-[10px]">
+              Chế độ Xem trước
+            </span>
+            <span className="font-semibold">
+              Bạn đang làm thử bài trắc nghiệm với tư cách {currentUser.role === 'admin' ? 'Quản trị viên (Admin)' : 'Giáo viên'} (kết quả không lưu vào điểm học sinh).
+            </span>
+            {lesson.status === 'draft' && (
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] font-semibold text-[11px]">
+                Đang ở trạng thái Bản nháp
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href={`/student/lessons/${lesson.id}`}
+              className="px-3.5 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] text-xs font-semibold transition-all"
+            >
+              ← Về bài học
+            </Link>
+            {currentUser.role === 'admin' && (
+              <Link
+                href={`/admin/lessons/${lesson.id}/edit`}
+                className="px-3.5 py-1.5 rounded-xl bg-[#3B62D6] hover:bg-[#2F50B5] text-white text-xs font-semibold transition-all active:scale-[0.98]"
+              >
+                Chỉnh sửa Quiz
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Navigation Header Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3.5">
           <Link
             href={`/student/lessons/${lesson.id}`}
-            className="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors shrink-0"
+            className="p-2.5 rounded-xl bg-white border border-[#E5E7EB] text-[#525866] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] hover:text-[#181C24] transition-all shrink-0"
             title="Quay lại Bài học"
           >
             <IconArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-50 text-[#1d63ed] border border-blue-100">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB]">
                 Quiz Buổi {lesson.sessionNumber}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
               Trắc nghiệm: {lesson.title}
             </h1>
           </div>
@@ -278,10 +317,10 @@ export default function StudentQuizPage() {
 
         {/* Existing Highest Score Badge */}
         {existingResult && (
-          <div className="bg-blue-50/80 border border-blue-200/80 px-4 py-2.5 rounded-2xl text-xs font-bold text-blue-950 flex items-center gap-2 self-start sm:self-auto shrink-0">
-            <span className="text-slate-600">Điểm cao nhất:</span>
-            <span className="text-[#1d63ed] font-black text-sm">{existingResult.highestScore}%</span>
-            <span className={existingResult.passed ? 'text-emerald-700' : 'text-amber-700'}>
+          <div className="bg-[#F6F7F9] border border-[#E5E7EB] px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#181C24] flex items-center gap-2 self-start sm:self-auto shrink-0">
+            <span className="text-[#525866]">Điểm cao nhất:</span>
+            <span className="text-[#B83227] font-extrabold text-sm tabular-nums">{existingResult.highestScore}%</span>
+            <span className={existingResult.passed ? 'text-[#0F6B43]' : 'text-[#8F5B0A]'}>
               ({existingResult.passed ? 'ĐẠT >= 70%' : 'Chưa đạt'})
             </span>
           </div>
@@ -289,15 +328,15 @@ export default function StudentQuizPage() {
       </div>
 
       {/* Rules Notice */}
-      <div className="p-5 bg-white rounded-2xl border border-slate-100 shadow-xs text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div className="font-extrabold text-slate-900 text-xs">
+      <div className="p-4 sm:px-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] text-xs text-[#525866] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="font-semibold text-[#181C24] text-xs">
           Chọn đủ {lesson.questions.length} câu (1 đáp án đúng/câu) • Đạt từ 70% • Làm xong mới xem đáp án, làm lại tự ẩn đáp án
         </div>
         <span
-          className={`px-3 py-1 rounded-full font-bold text-[11px] shrink-0 self-start sm:self-auto ${
+          className={`px-3 py-1 rounded-full font-semibold text-[11px] shrink-0 self-start sm:self-auto tabular-nums ${
             answeredCount === lesson.questions.length
-              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-              : 'bg-blue-50 text-[#1d63ed] border border-blue-100'
+              ? 'bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]'
+              : 'bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB]'
           }`}
         >
           Đã chọn {answeredCount} / {lesson.questions.length} câu
@@ -306,17 +345,17 @@ export default function StudentQuizPage() {
 
       {/* Mid-attempt change simulator banner (only visible in Demo/QA mode) */}
       {!isLiveMode && (
-        <div className="p-3.5 bg-blue-50/80 border border-blue-200 rounded-2xl text-xs flex items-center justify-between gap-2">
-          <span className="text-blue-900 font-medium">
+        <div className="p-3.5 bg-[#EEF3FE] border border-[#CBD9FA] rounded-2xl text-xs flex items-center justify-between gap-2">
+          <span className="text-[#2F50B5] font-medium">
             Mô phỏng QA: Kiểm tra hành vi khi giáo viên cập nhật bài trắc nghiệm giữa lượt làm
           </span>
           <button
             type="button"
             onClick={() => setQuizChangedMidAttempt(true)}
-            className={`px-3 py-1.5 rounded-xl font-bold text-[11px] transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl font-semibold text-[11px] transition-all cursor-pointer ${
               quizChangedMidAttempt
-                ? 'bg-amber-600 text-white'
-                : 'bg-white border border-blue-200 text-[#1d63ed] hover:bg-blue-100'
+                ? 'bg-[#8F5B0A] text-white'
+                : 'bg-white border border-[#CBD9FA] text-[#3B62D6] hover:bg-[#EEF3FE]'
             }`}
           >
             {quizChangedMidAttempt ? 'Đang kích hoạt giả lập' : 'Kích hoạt thử'}
@@ -327,36 +366,40 @@ export default function StudentQuizPage() {
       {/* Result Display after Submit */}
       {lastResult && (
         <div
-          className={`p-6 rounded-3xl border shadow-sm animate-in fade-in space-y-3 ${
+          className={`p-6 rounded-3xl border animate-in fade-in space-y-3 ${
             lastResult.passed
-              ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
-              : 'bg-amber-50/90 border-amber-200 text-amber-950'
+              ? 'bg-[#ECFDF3] border-[#BFEAD2] text-[#0F6B43]'
+              : 'bg-[#FEF7E6] border-[#F6DF9F] text-[#8F5B0A]'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               {lastResult.passed ? (
-                <IconCheckCircle className="w-6 h-6 text-emerald-600" />
+                <IconCheckCircle className="w-6 h-6 text-[#0F6B43]" />
               ) : (
-                <IconAlertTriangle className="w-6 h-6 text-amber-600" />
+                <IconAlertTriangle className="w-6 h-6 text-[#8F5B0A]" />
               )}
-              <h2 className="text-base font-black">
+              <h2 className="text-base font-extrabold tracking-tight">
                 {lastResult.passed ? 'CHÚC MỪNG BẠN ĐÃ ĐẠT!' : 'BẠN CHƯA ĐẠT NGƯỠNG 70%'}
               </h2>
             </div>
-            <div className="text-2xl font-black">{lastResult.score}%</div>
+            <div className="text-2xl font-extrabold tabular-nums">{lastResult.score}%</div>
           </div>
 
           <p className="text-xs leading-relaxed">{lastResult.message}</p>
 
-          <div className="pt-3 flex items-center justify-between border-t border-current/15">
+          <div
+            className={`pt-3 flex flex-wrap items-center justify-between gap-3 border-t ${
+              lastResult.passed ? 'border-[#BFEAD2]' : 'border-[#F6DF9F]'
+            }`}
+          >
             <span className="text-xs">
               Điểm cao nhất hệ thống ghi nhận:{' '}
               <strong>{existingResult ? existingResult.highestScore : lastResult.score}%</strong>
             </span>
             <button
               onClick={handleResetForm}
-              className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] font-semibold text-xs transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <IconRotateCcw className="w-3.5 h-3.5" />
               <span>Làm lại lần nữa</span>
@@ -380,21 +423,21 @@ export default function StudentQuizPage() {
           return (
             <div
               key={q.id}
-              className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-7 shadow-[0_14px_40px_rgba(8,112,184,0.05)] space-y-4 text-xs"
+              className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-4 text-xs"
             >
               <div className="flex items-start gap-3">
-                <span className="px-2.5 py-1 rounded-xl bg-blue-50 text-[#1d63ed] border border-blue-100 font-bold font-mono shrink-0">
+                <span className="px-2.5 py-1 rounded-xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] font-bold font-mono shrink-0">
                   Câu {qIndex + 1}
                 </span>
-                <div className="font-extrabold text-slate-900 text-sm leading-relaxed flex-1 pt-0.5 min-w-0">
+                <div className="font-bold text-[#181C24] text-sm leading-relaxed flex-1 pt-0.5 min-w-0">
                   {renderQuestionPrompt(q.prompt)}
                 </div>
                 {isReviewMode && hasCorrectIndex && (
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
                       isQuestionCorrect
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-rose-50 text-rose-700 border border-rose-200'
+                        ? 'bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]'
+                        : 'bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5]'
                     }`}
                   >
                     {isQuestionCorrect ? 'Đúng' : 'Chưa đúng'}
@@ -409,21 +452,21 @@ export default function StudentQuizPage() {
                   const isWrongUserChoice =
                     isReviewMode && hasCorrectIndex && isChecked && optIndex !== review.correctOptionIndex;
 
-                  let optionStyle = 'border-slate-200/80 hover:bg-slate-50 text-slate-700 cursor-pointer';
-                  let badgeStyle = 'bg-slate-100 text-slate-500';
+                  let optionStyle = 'border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#525866] cursor-pointer';
+                  let badgeStyle = 'bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]';
                   if (isReviewMode) {
                     if (isCorrectOption) {
-                      optionStyle = 'border-emerald-400 bg-emerald-50/80 text-emerald-950 font-bold cursor-default';
-                      badgeStyle = 'bg-emerald-600 text-white';
+                      optionStyle = 'border-[#BFEAD2] bg-[#ECFDF3] text-[#0F6B43] font-bold cursor-default';
+                      badgeStyle = 'bg-[#0F6B43] text-white border border-[#0F6B43]';
                     } else if (isWrongUserChoice) {
-                      optionStyle = 'border-rose-300 bg-rose-50/80 text-rose-900 font-semibold cursor-default';
-                      badgeStyle = 'bg-rose-600 text-white';
+                      optionStyle = 'border-[#F8C9C5] bg-[#FEF2F2] text-[#B42318] font-semibold cursor-default';
+                      badgeStyle = 'bg-[#B42318] text-white border border-[#B42318]';
                     } else {
-                      optionStyle = 'border-slate-200/70 bg-slate-50/40 text-slate-500 cursor-default';
+                      optionStyle = 'border-[#E5E7EB] bg-[#FAFBFC] text-[#6B7280] cursor-default';
                     }
                   } else if (isChecked) {
-                    optionStyle = 'border-[#1d63ed] bg-blue-50/70 ring-2 ring-blue-500/15 font-bold text-slate-900 cursor-pointer';
-                    badgeStyle = 'bg-[#1d63ed] text-white';
+                    optionStyle = 'border-[#B83227] bg-[#FDF2F1]/70 ring-2 ring-[#B83227]/15 font-semibold text-[#181C24] cursor-pointer';
+                    badgeStyle = 'bg-[#B83227] text-white border border-[#B83227]';
                   }
 
                   return (
@@ -437,7 +480,7 @@ export default function StudentQuizPage() {
                         checked={isChecked}
                         disabled={isReviewMode}
                         onChange={() => handleSelectOption(q.id, optIndex)}
-                        className="w-4 h-4 text-[#1d63ed] focus:ring-[#1d63ed]"
+                        className="w-4 h-4 accent-[#B83227] text-[#B83227] focus:ring-[#B83227] shrink-0"
                       />
                       <span
                         className={`w-6 h-6 rounded-lg flex items-center justify-center font-mono text-[11px] font-bold shrink-0 ${badgeStyle}`}
@@ -446,12 +489,12 @@ export default function StudentQuizPage() {
                       </span>
                       <span className="flex-1 leading-relaxed">{opt}</span>
                       {isCorrectOption && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white text-[#0F6B43] border border-[#BFEAD2] text-[10px] font-bold shrink-0">
                           Đáp án đúng
                         </span>
                       )}
                       {isWrongUserChoice && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-extrabold shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white text-[#B42318] border border-[#F8C9C5] text-[10px] font-bold shrink-0">
                           Lựa chọn của bạn
                         </span>
                       )}
@@ -461,8 +504,8 @@ export default function StudentQuizPage() {
               </div>
 
               {isReviewMode && review?.explanation && review.explanation.trim() !== '' && (
-                <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700 leading-relaxed">
-                  <span className="font-extrabold text-[#1d63ed]">Giải thích: </span>
+                <div className="p-3.5 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB] text-xs text-[#525866] leading-relaxed">
+                  <span className="font-bold text-[#181C24]">Giải thích: </span>
                   <span>{renderInlinePromptTokens(review.explanation)}</span>
                 </div>
               )}
@@ -471,8 +514,8 @@ export default function StudentQuizPage() {
         })}
 
         {validationError && (
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-start gap-2.5">
-            <IconAlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs font-semibold flex items-start gap-2.5">
+            <IconAlertTriangle className="w-4 h-4 text-[#8F5B0A] shrink-0 mt-0.5" />
             <span className="leading-relaxed">{validationError}</span>
           </div>
         )}
@@ -481,7 +524,7 @@ export default function StudentQuizPage() {
         <div className="flex items-center justify-between pt-2">
           <Link
             href={`/student/lessons/${lesson.id}`}
-            className="px-5 py-2.5 border border-slate-200 bg-white text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors"
+            className="px-5 py-2.5 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all"
           >
             Quay lại bài học
           </Link>
@@ -490,7 +533,7 @@ export default function StudentQuizPage() {
             <button
               type="button"
               onClick={handleResetForm}
-              className="px-6 py-3 bg-[#1d63ed] hover:bg-[#154ec2] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 bg-[#B83227] hover:bg-[#9E2A21] text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.22)] transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer"
             >
               <IconRotateCcw className="w-4 h-4" />
               <span>Làm lại lần nữa</span>
@@ -499,7 +542,7 @@ export default function StudentQuizPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-3 bg-[#1d63ed] hover:bg-[#154ec2] disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(184,50,39,0.22)] transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer"
             >
               {isSubmitting && <IconRefreshCw className="w-4 h-4 animate-spin" />}
               <span>Nộp bài chấm điểm</span>

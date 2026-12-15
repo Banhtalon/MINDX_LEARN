@@ -3,12 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { useStore } from '@/lib/store';
+import { IconFileText } from '@/components/icons';
 import {
-  IconShield,
-  IconBookOpen,
-  IconCheckCircle,
-  IconFileText,
-} from '@/components/icons';
+  IconGraduationCap,
+  IconPresentationBoard,
+  IconBlocksGrid,
+  IconCodeBrackets,
+  IconRocket,
+  IconArrowRight,
+} from '@/components/home-icons';
 
 export default function HomePage() {
   const { currentUser, switchDemoUser, isLiveMode } = useStore();
@@ -20,337 +23,216 @@ export default function HomePage() {
       ? '/manage'
       : '/login';
 
-  return (
-    <div className="space-y-6">
-      {/* Hero Welcome Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-7 sm:p-9">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eff4ff] border border-[#dbeafe] text-[#1d63ed] text-[11px] font-bold uppercase tracking-wider mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#1d63ed]" />
-            <span>Hệ thống Quản lý Lớp học &amp; Học tập 14 Buổi</span>
-          </div>
+  const primaryWorkspaceLabel =
+    currentUser?.role === 'student'
+      ? 'Vào lớp học của bạn'
+      : currentUser?.role === 'teacher'
+      ? 'Không gian giảng dạy'
+      : currentUser?.role === 'admin'
+      ? 'Vào trang quản trị'
+      : 'Vào lớp học';
 
-          <h1 className="text-2xl sm:text-[36px] font-extrabold text-[#0b1c30] tracking-[-0.02em] leading-tight mb-3">
-            Chào mừng đến với MINDX LEARN
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-6 max-w-2xl">
-            Không gian học tập trực tuyến theo lộ trình chuẩn{' '}
-            <span className="inline-block bg-[#eff4ff] text-[#1d63ed] font-bold px-2.5 py-0.5 rounded-full border border-[#dbeafe] text-xs">
-              Basic → Advanced → Intensive
-            </span>{' '}
-            với 14 buổi học cố định mỗi khóa, kết hợp làm bài Trắc nghiệm và nộp dự án Thực hành trực tiếp.
+  const primaryCtaStyle =
+    currentUser?.role === 'teacher'
+      ? 'bg-[#3B62D6] hover:bg-[#2F50B5] shadow-[0_2px_8px_rgba(59,98,214,0.22)]'
+      : currentUser?.role === 'admin'
+      ? 'bg-[#1F2430] hover:bg-[#11151C] shadow-[0_2px_8px_rgba(31,36,48,0.18)]'
+      : 'bg-[#B83227] hover:bg-[#9E2A21] shadow-[0_2px_8px_rgba(184,50,39,0.22)]';
+
+  const studentGatewayHref =
+    currentUser?.role === 'student' ? '/student' : '/login?tab=student';
+
+  const teacherGatewayHref =
+    currentUser?.role === 'teacher' || currentUser?.role === 'admin'
+      ? '/manage'
+      : '/login?tab=staff';
+
+  return (
+    <div className="space-y-12 sm:space-y-14 pt-2 sm:pt-4 pb-8 mindx-enter">
+      {/* Hero Section */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left Copy & CTA */}
+        <div className="lg:col-span-6 flex flex-col justify-center">
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#B83227]">
+            KHÔNG GIAN HỌC TẬP CÔNG NGHỆ
           </p>
 
-          {!isLiveMode ? (
-            <div className="bg-[#f8f9ff] p-4 rounded-2xl border border-slate-200/80">
-              <div className="text-xs font-bold text-[#0b1c30] uppercase tracking-wider mb-2.5">
-                Chuyển nhanh vai trò thử nghiệm:
+          <h1 className="mt-3.5 text-[36px] sm:text-[44px] font-extrabold tracking-[-0.025em] leading-[1.14]">
+            <span className="text-[#181C24]">Học hôm nay.</span>{' '}
+            <span className="text-[#B83227]">Sáng tạo ngày mai.</span>
+          </h1>
+
+          <p className="mt-4 text-[15px] sm:text-base text-[#525866] leading-relaxed max-w-md">
+            Khám phá lập trình, chinh phục thử thách và tạo ra những sản phẩm của riêng bạn.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {currentUser && isLiveMode ? (
+              <>
+                <Link
+                  href={primaryWorkspaceHref}
+                  className={`${primaryCtaStyle} text-white font-semibold rounded-xl px-6 py-3.5 text-sm hover:-translate-y-0.5 active:scale-[0.98] transition-all inline-flex items-center gap-2`}
+                >
+                  <span>{primaryWorkspaceLabel}</span>
+                  <IconArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/account"
+                  className="px-4 py-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#525866] hover:text-[#181C24] font-semibold text-sm transition-all inline-flex items-center gap-2"
+                >
+                  <IconFileText className="w-4 h-4" />
+                  <span>Hồ sơ tài khoản</span>
+                </Link>
+              </>
+            ) : (
+              <Link
+                href={currentUser ? primaryWorkspaceHref : '/login'}
+                className={`${
+                  currentUser ? primaryCtaStyle : 'bg-[#B83227] hover:bg-[#9E2A21] shadow-[0_2px_8px_rgba(184,50,39,0.22)]'
+                } text-white font-semibold rounded-xl px-6 py-3.5 text-sm hover:-translate-y-0.5 active:scale-[0.98] transition-all inline-flex items-center gap-2`}
+              >
+                <span>{currentUser ? primaryWorkspaceLabel : 'Vào lớp học'}</span>
+                <IconArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+          </div>
+
+          {/* Compact Demo Role Switcher Strip (Offline Demo Mode only) */}
+          {!isLiveMode && (
+            <div className="mt-5 p-3.5 rounded-2xl bg-[#F6F7F9] border border-[#E5E7EB] max-w-md">
+              <div className="text-[11px] font-bold text-[#525866] uppercase tracking-wider mb-2">
+                Chuyển nhanh vai trò thử nghiệm
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => switchDemoUser('admin')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     currentUser?.role === 'admin'
-                      ? 'bg-[#1d63ed] text-white shadow-sm'
-                      : 'bg-white text-[#0b1c30] border border-slate-200 hover:border-[#1d63ed]/50'
+                      ? 'bg-[#1F2430] text-white shadow-sm'
+                      : 'bg-white text-[#181C24] border border-[#E5E7EB] hover:border-[#D1D5DB]'
                   }`}
                 >
                   Quản trị viên (Admin)
                 </button>
                 <button
+                  type="button"
                   onClick={() => switchDemoUser('teacher')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     currentUser?.role === 'teacher'
-                      ? 'bg-[#1d63ed] text-white shadow-sm'
-                      : 'bg-white text-[#0b1c30] border border-slate-200 hover:border-[#1d63ed]/50'
+                      ? 'bg-[#3B62D6] text-white shadow-sm'
+                      : 'bg-white text-[#181C24] border border-[#E5E7EB] hover:border-[#CBD9FA]'
                   }`}
                 >
                   Giáo viên
                 </button>
                 <button
+                  type="button"
                   onClick={() => switchDemoUser('student')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                     currentUser?.role === 'student'
-                      ? 'bg-[#1d63ed] text-white shadow-sm'
-                      : 'bg-white text-[#0b1c30] border border-slate-200 hover:border-[#1d63ed]/50'
+                      ? 'bg-[#B83227] text-white shadow-sm'
+                      : 'bg-white text-[#181C24] border border-[#E5E7EB] hover:border-[#F5CFCB]'
                   }`}
                 >
                   Học sinh
                 </button>
               </div>
             </div>
-          ) : (
-            <div className="flex flex-wrap items-center gap-3">
-              {currentUser ? (
-                <>
-                  <Link
-                    href={primaryWorkspaceHref}
-                    className="min-h-[42px] px-5 py-2.5 bg-[#1d63ed] hover:bg-[#164fc4] text-white font-bold rounded-xl text-xs shadow-sm transition-colors inline-flex items-center gap-2"
-                  >
-                    <span>
-                      Vào không gian làm việc (
-                      {currentUser.role === 'student'
-                        ? 'Học sinh'
-                        : currentUser.role === 'teacher'
-                        ? 'Giáo viên'
-                        : 'Quản trị viên'}
-                      )
-                    </span>
-                    <span>→</span>
-                  </Link>
-                  <Link
-                    href="/account"
-                    className="min-h-[42px] px-4 py-2.5 bg-[#eff4ff] hover:bg-[#dbeafe] text-[#1d63ed] font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <IconFileText className="w-3.5 h-3.5" />
-                    <span>Hồ sơ tài khoản</span>
-                  </Link>
-                </>
-              ) : (
-                <Link
-                  href="/login"
-                  className="min-h-[42px] px-5 py-2.5 bg-[#1d63ed] hover:bg-[#164fc4] text-white font-bold rounded-xl text-xs shadow-sm transition-colors inline-flex items-center gap-2"
-                >
-                  <span>Đăng nhập vào lớp học</span>
-                  <span>→</span>
-                </Link>
-              )}
-            </div>
           )}
         </div>
-      </div>
 
-      {/* 3 Role Portals (shown when not logged in or in demo mode) */}
+        {/* Right Hero Visual Studio Frame (Zero caption below image) */}
+        <div className="lg:col-span-6">
+          <div className="rounded-3xl bg-[#F3F4F6] border border-[#E5E7EB]/70 overflow-hidden aspect-[4/3] sm:aspect-[16/13]">
+            <img
+              src="/images/hero-robot.png"
+              alt="Minh họa robot học lập trình cùng MINDX LEARN"
+              className="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Role Gateway Panel (shown when unauthenticated or in offline demo mode) */}
       {(!isLiveMode || !currentUser) && (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Student Portal Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:border-[#1d63ed]/40 hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#eff4ff] border border-[#dbeafe] text-[#1d63ed] flex items-center justify-center">
-                <IconBookOpen className="w-5 h-5" />
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#eff4ff] border border-[#dbeafe] text-[#1d63ed] text-[10px] font-bold uppercase tracking-wider">
-                Học sinh
-              </span>
-            </div>
-            <h2 className="font-extrabold text-[#0b1c30] text-base mb-1.5 tracking-tight">
-              Khu vực Học sinh
-            </h2>
-            <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-              Đăng nhập bằng Mã học sinh và mã PIN 8 chữ số. Xem bài giảng 14 buổi, làm bài Trắc nghiệm
-              (đạt từ 70%) và nộp bài Thực hành.
-            </p>
-          </div>
-          <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <Link
-              href="/student"
-              className="text-[#1d63ed] font-bold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Góc học tập</span>
-              <span>→</span>
-            </Link>
-            <Link
-              href="/student/course"
-              className="text-slate-500 hover:text-[#0b1c30] font-semibold"
-            >
-              Lộ trình 14 buổi
-            </Link>
-          </div>
-        </div>
+        <section className="rounded-3xl bg-[#F6F7F9] border border-[#ECEEF2] p-6 sm:p-9">
+          <h2 className="text-xl sm:text-[22px] font-bold text-[#181C24] text-center mb-6 tracking-tight">
+            Bắt đầu hành trình của bạn
+          </h2>
 
-        {/* Teacher Portal Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:border-[#047857]/40 hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] flex items-center justify-center">
-                <IconFileText className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Học sinh Card */}
+            <Link
+              href={studentGatewayHref}
+              className="group block bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 hover:border-[#F5CFCB] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,28,36,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B83227]/30"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#FDF2F1] text-[#B83227] flex items-center justify-center mb-4">
+                <IconGraduationCap className="w-5 h-5" />
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[#047857] text-[10px] font-bold uppercase tracking-wider">
-                Giảng viên
+              <h3 className="text-lg font-bold text-[#181C24]">Học sinh</h3>
+              <p className="text-sm text-[#525866] mt-1.5 mb-5 leading-relaxed">
+                Học bài, làm quiz và nộp sản phẩm.
+              </p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B83227]">
+                <span>Vào lớp học</span>
+                <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </span>
-            </div>
-            <h2 className="font-extrabold text-[#0b1c30] text-base mb-1.5 tracking-tight">
-              Khu vực Giáo viên
-            </h2>
-            <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-              Theo dõi danh sách học sinh và tiến độ X/14 buổi của các lớp được phân công. Chấm duyệt
-              bài thực hành và gửi nhận xét chi tiết.
-            </p>
-          </div>
-          <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <Link
-              href="/teacher/submissions"
-              className="text-[#047857] font-bold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Chấm bài thực hành</span>
-              <span>→</span>
             </Link>
-            <Link
-              href="/manage/classes"
-              className="text-slate-500 hover:text-[#0b1c30] font-semibold"
-            >
-              Danh sách lớp
-            </Link>
-          </div>
-        </div>
 
-        {/* Admin Portal Card */}
-        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:border-[#6d28d9]/40 hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-10 h-10 rounded-xl bg-[#f5f3ff] border border-[#ddd6fe] text-[#6d28d9] flex items-center justify-center">
-                <IconShield className="w-5 h-5" />
+            {/* Giáo viên Card */}
+            <Link
+              href={teacherGatewayHref}
+              className="group block bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 hover:border-[#CBD9FA] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(24,28,36,0.06)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B62D6]/30"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#EEF3FE] text-[#3B62D6] flex items-center justify-center mb-4">
+                <IconPresentationBoard className="w-5 h-5" />
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#f5f3ff] border border-[#ddd6fe] text-[#6d28d9] text-[10px] font-bold uppercase tracking-wider">
-                Quản trị
+              <h3 className="text-lg font-bold text-[#181C24]">Giáo viên</h3>
+              <p className="text-sm text-[#525866] mt-1.5 mb-5 leading-relaxed">
+                Quản lý lớp, chấm bài và theo dõi học sinh.
+              </p>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B62D6]">
+                <span>Không gian giảng dạy</span>
+                <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </span>
-            </div>
-            <h2 className="font-extrabold text-[#0b1c30] text-base mb-1.5 tracking-tight">
-              Khu vực Quản trị viên
-            </h2>
-            <p className="text-xs text-slate-600 mb-5 leading-relaxed">
-              Quản lý chương trình 14 buổi, phân công Giáo viên, cấp mã PIN 8 chữ số một lần, đồng bộ
-              danh sách từ Teaching và xuất CSV tổng kết khóa.
-            </p>
-          </div>
-          <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-            <Link
-              href="/manage/classes"
-              className="text-[#6d28d9] font-bold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Quản lý lớp &amp; PIN</span>
-              <span>→</span>
-            </Link>
-            <Link
-              href="/admin/courses"
-              className="text-slate-500 hover:text-[#0b1c30] font-semibold"
-            >
-              Khóa học 14 buổi
             </Link>
           </div>
-        </div>
-      </div>
+        </section>
       )}
 
-      {/* Standard MindX Course Track Overview */}
-      <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 sm:p-7">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#0b1c30] tracking-tight">
-              Lộ trình Đào tạo 3 Cấp Độ (Mỗi khóa 14 Buổi)
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Thứ tự học tập từ cơ bản đến chuyên sâu áp dụng thống nhất cho các bộ môn Robotics và Lập trình
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f8f9ff] border border-slate-200 text-[#0b1c30] text-[11px] font-bold uppercase tracking-wider">
-            <IconCheckCircle className="w-3.5 h-3.5 text-[#047857]" />
-            <span>Basic → Advanced → Intensive</span>
-          </span>
-        </div>
+      {/* Minimalist Learning Track Overview: Basic -> Advanced -> Intensive */}
+      <section id="lo-trinh" className="scroll-mt-24">
+        <h2 className="text-xl sm:text-[22px] font-bold text-[#181C24] mb-5 tracking-tight">
+          Lộ trình học tập
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5">
-          {/* Tier 1: Basic */}
-          <div className="p-5 rounded-2xl bg-[#f8faff] border border-blue-200/80 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#dbeafe] text-[#1d63ed] text-[10px] font-bold uppercase tracking-wider">
-                  Cấp độ 1 - Khởi đầu
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-[#1d63ed] text-[11px] font-bold">
-                  14 Buổi
-                </span>
-              </div>
-              <div className="font-extrabold text-[#0b1c30] text-sm mb-1.5">Basic (Cơ bản)</div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Làm quen tư duy cốt lõi, công cụ nền tảng và hoàn thành sản phẩm đầu tay.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-blue-100">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Mã học phần:
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {['ROBB', 'C4K-SB', 'JSB', 'CSB'].map((code) => (
-                  <span
-                    key={code}
-                    className="px-2 py-0.5 bg-white border border-blue-200/80 rounded-md text-[11px] font-mono font-bold text-[#0b1c30]"
-                  >
-                    {code}
-                  </span>
-                ))}
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Basic */}
+          <div className="bg-[#EBF3FD] border border-[#D6E6FB]/80 rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(46,90,136,0.08)] transition-all">
+            <IconBlocksGrid className="w-6 h-6 text-[#2E5A88] mb-4" />
+            <h3 className="text-lg font-bold text-[#181C24]">Basic</h3>
+            <p className="text-sm text-[#525866] mt-1">Khởi đầu</p>
+            <div className="text-sm font-semibold text-[#2E5A88] mt-3">14 buổi học</div>
           </div>
 
-          {/* Tier 2: Advanced */}
-          <div className="p-5 rounded-2xl bg-[#fffdf7] border border-amber-200/80 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] text-[10px] font-bold uppercase tracking-wider">
-                  Cấp độ 2 - Phát triển
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-amber-200 text-[#b45309] text-[11px] font-bold">
-                  14 Buổi
-                </span>
-              </div>
-              <div className="font-extrabold text-[#0b1c30] text-sm mb-1.5">Advanced (Nâng cao)</div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Mở rộng thuật toán, kết hợp cảm biến/tương tác giao diện và tối ưu hóa cấu trúc dự án.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-amber-100">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Mã học phần:
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {['ROBA', 'C4K-SA', 'JSA', 'CSA'].map((code) => (
-                  <span
-                    key={code}
-                    className="px-2 py-0.5 bg-white border border-amber-200/80 rounded-md text-[11px] font-mono font-bold text-[#0b1c30]"
-                  >
-                    {code}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* Advanced */}
+          <div className="bg-[#FDF3D7] border border-[#F6E3AD]/80 rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(138,94,20,0.08)] transition-all">
+            <IconCodeBrackets className="w-6 h-6 text-[#8A5E14] mb-4" />
+            <h3 className="text-lg font-bold text-[#181C24]">Advanced</h3>
+            <p className="text-sm text-[#525866] mt-1">Nâng cao</p>
+            <div className="text-sm font-semibold text-[#8A5E14] mt-3">14 buổi học</div>
           </div>
 
-          {/* Tier 3: Intensive */}
-          <div className="p-5 rounded-2xl bg-[#fffafa] border border-rose-200/80 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#fee2e2] text-[#b91c1c] text-[10px] font-bold uppercase tracking-wider">
-                  Cấp độ 3 - Hoàn thiện
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-[#b91c1c] text-[11px] font-bold">
-                  14 Buổi
-                </span>
-              </div>
-              <div className="font-extrabold text-[#0b1c30] text-sm mb-1.5">Intensive (Chuyên sâu)</div>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Thực hiện dự án tổng hợp cuối khóa và bảo vệ sản phẩm hoàn chỉnh trước hội đồng.
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-rose-100">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                Mã học phần:
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {['ROBI', 'C4K-SI', 'JSI', 'CSI'].map((code) => (
-                  <span
-                    key={code}
-                    className="px-2 py-0.5 bg-white border border-rose-200/80 rounded-md text-[11px] font-mono font-bold text-[#0b1c30]"
-                  >
-                    {code}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* Intensive */}
+          <div className="bg-[#EFEAFD] border border-[#DDD3FA]/80 rounded-2xl p-6 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(91,56,181,0.08)] transition-all">
+            <IconRocket className="w-6 h-6 text-[#5B38B5] mb-4" />
+            <h3 className="text-lg font-bold text-[#181C24]">Intensive</h3>
+            <p className="text-sm text-[#525866] mt-1">Chuyên sâu</p>
+            <div className="text-sm font-semibold text-[#5B38B5] mt-3">14 buổi học</div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

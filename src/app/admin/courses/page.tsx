@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/lib/store';
@@ -15,12 +15,68 @@ import {
   IconPlus,
 } from '@/components/icons';
 
+type CourseLevel = 'basic' | 'advanced' | 'intensive';
+
+const COURSE_LEVEL_META: Record<
+  CourseLevel,
+  { label: string; order: number; badgeClass: string }
+> = {
+  basic: {
+    label: 'Basic',
+    order: 0,
+    badgeClass: 'bg-[#EBF3FD] text-[#2E5A88] border border-[#D6E6FB]',
+  },
+  advanced: {
+    label: 'Advanced',
+    order: 1,
+    badgeClass: 'bg-[#FDF3D7] text-[#8A5E14] border border-[#F6E3AD]',
+  },
+  intensive: {
+    label: 'Intensive',
+    order: 2,
+    badgeClass: 'bg-[#EFEAFD] text-[#5B38B5] border border-[#DDD3FA]',
+  },
+};
+
+function detectCourseLevel(title: string, description?: string): CourseLevel | null {
+  if (/\b(?:basic|cơ\s*bản|khởi\s*đầu|(?:JS|CS|PT|ROB|C4K-?S|C4K-?G|C4K-?PT|ARM)B)\b/i.test(title)) {
+    return 'basic';
+  }
+  if (/\b(?:advanced|nâng\s*cao|(?:JS|CS|PT|ROB|C4K-?S|C4K-?G|C4K-?PT|ARM)A)\b/i.test(title)) {
+    return 'advanced';
+  }
+  if (/\b(?:intensive|chuyên\s*sâu|(?:JS|CS|PT|ROB|C4K-?S|C4K-?G|C4K-?PT|ARM)I)\b/i.test(title)) {
+    return 'intensive';
+  }
+
+  const desc = description || '';
+  if (/cấp\s*độ\s*1\b|:\s*basic\)/i.test(desc)) return 'basic';
+  if (/cấp\s*độ\s*2\b|:\s*advanced\)/i.test(desc)) return 'advanced';
+  if (/cấp\s*độ\s*3\b|:\s*intensive\)/i.test(desc)) return 'intensive';
+
+  return null;
+}
+
 export default function AdminCoursesPage() {
   const router = useRouter();
   const { currentUser, courses, lessons, createCourse, updateCourse } = useStore();
 
-  const [selectedCourseId, setSelectedCourseId] = useState<string>(courses[0]?.id || 'crs_rob_k14');
-  const selectedCourse = courses.find((c) => c.id === selectedCourseId) || courses[0] || null;
+  // Order courses strictly Basic -> Advanced -> Intensive while preserving relative order within each tier
+  const sortedCourses = useMemo(() => {
+    return [...courses].sort((a, b) => {
+      const levelA = detectCourseLevel(a.title, a.description);
+      const levelB = detectCourseLevel(b.title, b.description);
+      const orderA = levelA ? COURSE_LEVEL_META[levelA].order : 3;
+      const orderB = levelB ? COURSE_LEVEL_META[levelB].order : 3;
+      return orderA - orderB;
+    });
+  }, [courses]);
+
+  const [selectedCourseId, setSelectedCourseId] = useState<string>(sortedCourses[0]?.id || 'crs_rob_k14');
+  const selectedCourse = sortedCourses.find((c) => c.id === selectedCourseId) || sortedCourses[0] || null;
+  const selectedCourseLevel = selectedCourse
+    ? detectCourseLevel(selectedCourse.title, selectedCourse.description)
+    : null;
 
   // Notification state
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -41,17 +97,17 @@ export default function AdminCoursesPage() {
 
   if (!currentUser || currentUser.role !== 'admin') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-slate-100 shadow-[0_20px_50px_rgba(8,112,184,0.07)]">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-slate-900 mb-2">Quyền truy cập bị từ chối</h2>
-        <p className="text-xs text-slate-500 mb-6">
+        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Quyền truy cập bị từ chối</h2>
+        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
           Chỉ có Admin mới có quyền truy cập trang quản trị khóa học 14 buổi.
         </p>
         <button
           onClick={() => router.push('/login')}
-          className="px-5 py-2.5 bg-[#0f172a] text-white rounded-xl text-xs font-bold hover:bg-slate-800 shadow-md transition-all cursor-pointer"
+          className="px-5 py-2.5 bg-[#1F2430] hover:bg-[#11151C] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
         >
           Đăng nhập vai trò Admin
         </button>
@@ -156,25 +212,39 @@ export default function AdminCoursesPage() {
 
   return (
     <div className="space-y-6">
-      {/* Title & Actions Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1d63ed] border border-blue-100">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1d63ed]" />
+      {/* Title & Actions Banner */}
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F7F9] text-[#1F2430] border border-[#E5E7EB]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B83227]" />
             <span>Quản trị Khóa học (Admin)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
             Chương trình &amp; Khóa học 14 Buổi
           </h1>
-          <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
-            Quản lý các khóa học 14 buổi và biên tập nội dung bài giảng, câu hỏi trắc nghiệm, bài tập thực hành cho từng buổi.
+          <p className="text-xs sm:text-[13px] text-[#525866] max-w-2xl leading-relaxed">
+            Quản lý các khóa học 14 buổi theo lộ trình chuẩn{' '}
+            <span className="inline-flex items-center gap-1 align-middle">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#EBF3FD] text-[#2E5A88] border border-[#D6E6FB]">
+                Basic
+              </span>
+              <span className="text-[#6B7280]">→</span>
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#FDF3D7] text-[#8A5E14] border border-[#F6E3AD]">
+                Advanced
+              </span>
+              <span className="text-[#6B7280]">→</span>
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#EFEAFD] text-[#5B38B5] border border-[#DDD3FA]">
+                Intensive
+              </span>
+            </span>{' '}
+            và biên tập nội dung bài giảng, câu hỏi trắc nghiệm, bài tập thực hành cho từng buổi.
           </p>
         </div>
         <div className="shrink-0 self-start sm:self-auto">
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
           >
             <IconPlus className="w-4 h-4" />
             <span>Tạo khóa học mới</span>
@@ -184,15 +254,15 @@ export default function AdminCoursesPage() {
 
       {/* Success Notification Alert */}
       {successMessage && (
-        <div className="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold">
+        <div className="flex items-center justify-between p-4 bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43] rounded-2xl text-xs font-semibold">
           <div className="flex items-center gap-2">
-            <IconCheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+            <IconCheckCircle className="w-4 h-4 text-[#0F6B43] shrink-0" />
             <span>{successMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setSuccessMessage(null)}
-            className="text-emerald-700 hover:text-emerald-900 text-xs font-bold ml-2 underline cursor-pointer"
+            className="text-[#0F6B43] hover:opacity-80 text-xs font-bold ml-2 underline underline-offset-2 cursor-pointer"
           >
             Đóng
           </button>
@@ -200,19 +270,21 @@ export default function AdminCoursesPage() {
       )}
 
       {/* Empty Courses State */}
-      {courses.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-100 p-12 text-center shadow-[0_14px_40px_rgba(8,112,184,0.06)] max-w-lg mx-auto my-6">
-          <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#1d63ed] flex items-center justify-center mx-auto mb-4">
+      {sortedCourses.length === 0 ? (
+        <div className="bg-white rounded-3xl border border-[#E5E7EB] p-12 text-center shadow-[0_1px_2px_rgba(24,28,36,0.04)] max-w-lg mx-auto my-6">
+          <div className="w-14 h-14 rounded-2xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] flex items-center justify-center mx-auto mb-4">
             <IconBookOpen className="w-6 h-6" />
           </div>
-          <h2 className="text-base font-extrabold text-slate-900 mb-1.5">Chưa có khóa học nào trong hệ thống</h2>
-          <p className="text-xs text-slate-500 mb-6 leading-relaxed max-w-sm mx-auto">
+          <h2 className="text-base font-extrabold text-[#181C24] tracking-tight mb-1.5">
+            Chưa có khóa học nào trong hệ thống
+          </h2>
+          <p className="text-xs text-[#525866] mb-6 leading-relaxed max-w-sm mx-auto">
             Hiện tại danh sách khóa học đang trống. Vui lòng tạo khóa học mới để bắt đầu thiết lập chương trình 14 buổi học cố định.
           </p>
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] transition-all shadow-md shadow-blue-600/20 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
           >
             <IconPlus className="w-4 h-4" />
             <span>Tạo khóa học mới</span>
@@ -221,23 +293,29 @@ export default function AdminCoursesPage() {
       ) : (
         <>
           {/* Course Selection List */}
-          <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-[0_14px_40px_rgba(8,112,184,0.05)]">
+          <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-blue-50 text-[#1d63ed] flex items-center justify-center">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] flex items-center justify-center">
                   <IconBookOpen className="w-4 h-4" />
                 </div>
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                  Danh sách khóa học ({courses.length})
+                <h2 className="text-sm font-extrabold text-[#181C24] tracking-tight">
+                  Danh sách khóa học ({sortedCourses.length})
                 </h2>
               </div>
-              <span className="text-[11px] text-slate-400">
-                Bấm chọn khóa học để xem cấu trúc và 14 buổi học tương ứng
+              <span className="text-[11px] text-[#6B7280] font-medium">
+                Sắp xếp Basic → Advanced → Intensive • Bấm chọn khóa học để xem 14 buổi
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {courses.map((crs) => {
+              {sortedCourses.map((crs) => {
                 const isSelected = crs.id === selectedCourse?.id;
+                const level = detectCourseLevel(crs.title, crs.description);
+                const levelMeta = level ? COURSE_LEVEL_META[level] : null;
+                const publishedCount = lessons.filter(
+                  (l) => l.courseId === crs.id && l.status === 'published'
+                ).length;
+
                 return (
                   <button
                     key={crs.id}
@@ -248,30 +326,51 @@ export default function AdminCoursesPage() {
                     }}
                     className={`p-5 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
                       isSelected
-                        ? 'border-[#1d63ed] bg-blue-50/60 shadow-sm ring-2 ring-blue-500/15'
-                        : 'border-slate-200/80 bg-white hover:border-blue-200 hover:bg-slate-50/60'
+                        ? 'border-[#3B62D6] bg-[#EEF3FE]/45 ring-2 ring-[#3B62D6]/15'
+                        : 'border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#FAFBFC]'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[10px] font-bold text-[#1d63ed] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-100">
-                          Khóa 14 buổi
-                        </span>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {levelMeta ? (
+                            <span
+                              className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${levelMeta.badgeClass}`}
+                            >
+                              {levelMeta.label}
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-semibold text-[#525866] bg-[#F6F7F9] px-2.5 py-0.5 rounded-full border border-[#E5E7EB]">
+                              Khóa 14 buổi
+                            </span>
+                          )}
+                          {levelMeta && (
+                            <span className="text-[10px] font-medium text-[#6B7280] bg-[#F6F7F9] px-2 py-0.5 rounded-full border border-[#E5E7EB]">
+                              14 buổi
+                            </span>
+                          )}
+                        </div>
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1d63ed] bg-white px-2.5 py-0.5 rounded-full border border-blue-200 shadow-2xs">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#3B62D6] bg-white px-2.5 py-0.5 rounded-full border border-[#CBD9FA] shrink-0">
                             <IconCheckCircle className="w-3 h-3" />
                             Đang chọn
                           </span>
                         )}
                       </div>
-                      <div className="text-sm font-extrabold text-slate-900 line-clamp-1">{crs.title}</div>
-                      <div className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                      <div className="text-sm font-extrabold text-[#181C24] tracking-tight line-clamp-1">
+                        {crs.title}
+                      </div>
+                      <div className="text-xs text-[#525866] line-clamp-2 mt-1.5 leading-relaxed">
                         {crs.description}
                       </div>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-                      <span className="font-medium">14 buổi học</span>
-                      <span className="text-[#1d63ed] font-bold">{isSelected ? 'Đang xem' : 'Bấm để chọn →'}</span>
+                    <div className="mt-4 pt-3 border-t border-[#ECEEF2] flex items-center justify-between text-[11px]">
+                      <span className="text-[#6B7280] font-medium">
+                        {publishedCount}/14 buổi đã xuất bản
+                      </span>
+                      <span className="text-[#3B62D6] font-semibold">
+                        {isSelected ? 'Đang xem' : 'Chọn xem →'}
+                      </span>
                     </div>
                   </button>
                 );
@@ -281,53 +380,62 @@ export default function AdminCoursesPage() {
 
           {/* Course Detail Card */}
           {selectedCourse && (
-            <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] space-y-5">
+            <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-5">
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#1d63ed] bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-100">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selectedCourseLevel && (
+                      <span
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${COURSE_LEVEL_META[selectedCourseLevel].badgeClass}`}
+                      >
+                        {COURSE_LEVEL_META[selectedCourseLevel].label}
+                      </span>
+                    )}
+                    <span className="text-xs font-semibold text-[#525866] bg-[#F6F7F9] px-2.5 py-0.5 rounded-full border border-[#E5E7EB]">
                       Chương trình 14 buổi
                     </span>
                   </div>
-                  <h2 className="text-xl font-black text-slate-900 tracking-tight">{selectedCourse.title}</h2>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <h2 className="text-xl font-extrabold text-[#181C24] tracking-tight">
+                    {selectedCourse.title}
+                  </h2>
+                  <p className="text-xs sm:text-[13px] text-[#525866] leading-relaxed">
                     {selectedCourse.description}
                   </p>
                 </div>
                 <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 shrink-0">
-                  <div className="bg-blue-50/80 border border-blue-200/80 px-5 py-3 rounded-2xl text-center w-full md:w-auto">
-                    <span className="text-[10px] font-bold text-[#1d63ed] uppercase tracking-wider block">
+                  <div className="bg-[#F6F7F9] border border-[#E5E7EB] px-5 py-3 rounded-2xl text-center w-full md:w-auto">
+                    <span className="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider block">
                       Cấu trúc chương trình
                     </span>
-                    <span className="text-lg font-black text-slate-900 block mt-0.5">14 Buổi học</span>
+                    <span className="text-lg font-extrabold text-[#181C24] tracking-tight block mt-0.5">
+                      14 Buổi học
+                    </span>
                   </div>
                   <button
                     type="button"
                     onClick={handleOpenEditModal}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 rounded-xl text-xs font-bold transition-colors shadow-2xs w-full md:w-auto cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all w-full md:w-auto cursor-pointer"
                   >
-                    <IconFileText className="w-3.5 h-3.5 text-slate-500" />
+                    <IconFileText className="w-3.5 h-3.5 text-[#525866]" />
                     <span>Sửa thông tin khóa</span>
                   </button>
                 </div>
               </div>
 
-              <div className="pt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 border-t border-slate-100 font-medium">
-                <span>
-                  Đã xuất bản:{' '}
-                  <strong className="text-emerald-700 font-extrabold">
+              <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-[#525866] border-t border-[#ECEEF2] font-medium">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2] font-semibold">
+                  <span>Đã xuất bản:</span>
+                  <strong className="font-extrabold">
                     {courseLessons.filter((l) => l.status === 'published').length}/14 buổi
                   </strong>
                 </span>
-                <span>•</span>
-                <span>
-                  Bản nháp:{' '}
-                  <strong className="text-amber-700 font-extrabold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] font-semibold">
+                  <span>Bản nháp:</span>
+                  <strong className="font-extrabold">
                     {courseLessons.filter((l) => l.status === 'draft').length}/14 buổi
                   </strong>
                 </span>
-                <span>•</span>
-                <span className="text-slate-400 italic">
+                <span className="text-[#6B7280] italic">
                   * Học sinh chỉ nhìn thấy các buổi ở trạng thái Đã xuất bản
                 </span>
               </div>
@@ -336,19 +444,19 @@ export default function AdminCoursesPage() {
 
           {/* 14 Sessions Grid / Table */}
           {selectedCourse && (
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-[0_14px_40px_rgba(8,112,184,0.06)] overflow-hidden">
-              <div className="px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="text-base font-extrabold text-slate-900">
+            <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] overflow-hidden">
+              <div className="px-6 py-5 border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h3 className="text-base font-extrabold text-[#181C24] tracking-tight">
                   Danh sách 14 vị trí bài học ({selectedCourse.title})
                 </h3>
-                <span className="text-xs text-slate-400 font-medium">
+                <span className="text-xs text-[#6B7280] font-medium">
                   Bấm &ldquo;Soạn bài&rdquo; để cập nhật giáo trình và câu hỏi Quiz
                 </span>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#f8fafc] text-slate-500 font-bold border-b border-slate-100 uppercase tracking-wider text-[11px]">
+                  <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
                     <tr>
                       <th className="px-5 py-3.5 w-24">Vị trí</th>
                       <th className="px-5 py-3.5">Tiêu đề bài học &amp; Chủ đề</th>
@@ -358,41 +466,41 @@ export default function AdminCoursesPage() {
                       <th className="px-5 py-3.5 w-52 text-right">Thao tác</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#ECEEF2]">
                     {courseLessons.map((les) => {
                       const isPublished = les.status === 'published';
 
                       return (
-                        <tr key={les.id} className="hover:bg-blue-50/30 transition-colors">
+                        <tr key={les.id} className="hover:bg-[#FAFBFC] transition-colors">
                           <td className="px-5 py-4 whitespace-nowrap">
-                            <span className="inline-block px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-100 font-mono font-bold text-[#1d63ed] text-[11px] whitespace-nowrap">
+                            <span className="inline-block px-2.5 py-1 rounded-lg bg-[#F6F7F9] border border-[#E5E7EB] font-mono font-bold text-[#181C24] text-[11px] whitespace-nowrap">
                               Buổi {les.sessionNumber}
                             </span>
                           </td>
                           <td className="px-5 py-4">
-                            <div className="font-bold text-slate-900">{les.title}</div>
-                            <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{les.description}</div>
+                            <div className="font-bold text-[#181C24]">{les.title}</div>
+                            <div className="text-[11px] text-[#6B7280] line-clamp-1 mt-0.5">{les.description}</div>
                           </td>
                           <td className="px-5 py-4 whitespace-nowrap">
                             <div className="flex flex-wrap gap-1.5">
                               {les.hasQuiz && (
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 whitespace-nowrap">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#EFEAFD] text-[#5B38B5] border border-[#DDD3FA] whitespace-nowrap">
                                   Quiz (70%)
                                 </span>
                               )}
                               {les.hasPractice && (
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80 whitespace-nowrap">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] whitespace-nowrap">
                                   Thực hành
                                 </span>
                               )}
                               {!les.hasQuiz && !les.hasPractice && (
-                                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] whitespace-nowrap">
                                   Chưa bật bài tập
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="px-5 py-4 text-slate-600 text-[11px] whitespace-nowrap">
+                          <td className="px-5 py-4 text-[#525866] text-[11px] whitespace-nowrap">
                             {les.hasPractice
                               ? les.practiceMode === 'file_allowed'
                                 ? 'Tải tệp / Link'
@@ -401,12 +509,12 @@ export default function AdminCoursesPage() {
                           </td>
                           <td className="px-5 py-4 whitespace-nowrap">
                             {isPublished ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2] whitespace-nowrap">
                                 <IconCheckCircle className="w-3 h-3 shrink-0" />
                                 <span>Đã xuất bản</span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] whitespace-nowrap">
                                 <IconLock className="w-3 h-3 shrink-0" />
                                 <span>Bản nháp</span>
                               </span>
@@ -416,15 +524,15 @@ export default function AdminCoursesPage() {
                             <div className="inline-flex items-center justify-end gap-2">
                               <Link
                                 href={`/student/lessons/${les.id}`}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-bold hover:bg-emerald-100 transition-colors whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] font-semibold transition-all whitespace-nowrap"
                                 title="Xem trước giao diện bài học của Học sinh"
                               >
-                                <IconBookOpen className="w-3.5 h-3.5 shrink-0" />
+                                <IconBookOpen className="w-3.5 h-3.5 shrink-0 text-[#525866]" />
                                 <span>Xem thử</span>
                               </Link>
                               <Link
                                 href={`/admin/lessons/${les.id}/edit`}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 text-[#1d63ed] font-bold hover:bg-[#1d63ed] hover:text-white transition-all whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] font-semibold hover:bg-[#3B62D6] hover:text-white hover:border-[#3B62D6] transition-all whitespace-nowrap"
                               >
                                 <span>Soạn bài</span>
                                 <IconExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -454,14 +562,14 @@ export default function AdminCoursesPage() {
         title="Tạo khóa học mới (14 buổi chuẩn)"
       >
         <form onSubmit={handleCreateCourse} className="space-y-4">
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-[#525866] leading-relaxed">
             Khóa học mới sẽ được tự động khởi tạo đúng 14 buổi học cố định theo chuẩn chương trình.
           </p>
 
           {createError && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 space-y-2">
+            <div className="p-3.5 bg-[#FEF2F2] border border-[#F8C9C5] rounded-xl text-xs text-[#B42318] space-y-2">
               <div className="flex items-start gap-2">
-                <IconAlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <IconAlertCircle className="w-4 h-4 text-[#B42318] shrink-0 mt-0.5" />
                 <span className="font-medium leading-relaxed">{createError}</span>
               </div>
               <div className="flex justify-end">
@@ -469,7 +577,7 @@ export default function AdminCoursesPage() {
                   type="button"
                   onClick={() => handleCreateCourse()}
                   disabled={isCreating}
-                  className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm inline-flex items-center gap-1"
+                  className="px-3 py-1.5 bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1 cursor-pointer"
                 >
                   {isCreating ? 'Đang lưu...' : 'Thử lại'}
                 </button>
@@ -478,21 +586,21 @@ export default function AdminCoursesPage() {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Tiêu đề khóa học <span className="text-rose-500">*</span>
+            <label className="block text-xs font-bold text-[#181C24] mb-1.5">
+              Tiêu đề khóa học <span className="text-[#B83227]">*</span>
             </label>
             <input
               type="text"
               value={createTitle}
               onChange={(e) => setCreateTitle(e.target.value)}
               disabled={isCreating}
-              placeholder="VD: Robotics & Tự Động Hóa K15"
-              className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100"
+              placeholder="VD: JSB — Lập trình Web Cơ bản (Basic)"
+              className="w-full px-3.5 py-2.5 text-xs text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#181C24] mb-1.5">
               Mô tả khóa học
             </label>
             <textarea
@@ -501,11 +609,11 @@ export default function AdminCoursesPage() {
               disabled={isCreating}
               rows={3}
               placeholder="Nhập mô tả ngắn gọn về khóa học..."
-              className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100 resize-none"
+              className="w-full px-3.5 py-2.5 text-xs text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9] resize-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#ECEEF2]">
             <button
               type="button"
               onClick={() => {
@@ -513,14 +621,14 @@ export default function AdminCoursesPage() {
                 setCreateError(null);
               }}
               disabled={isCreating}
-              className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors disabled:opacity-50"
+              className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer"
             >
               Hủy bỏ
             </button>
             <button
               type="submit"
               disabled={isCreating}
-              className="px-5 py-2 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] transition-all disabled:opacity-50 shadow-md shadow-blue-600/20"
+              className="px-5 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isCreating ? 'Đang lưu...' : 'Tạo khóa học'}
             </button>
@@ -540,14 +648,14 @@ export default function AdminCoursesPage() {
         title="Sửa thông tin khóa học"
       >
         <form onSubmit={handleUpdateCourse} className="space-y-4">
-          <p className="text-xs text-slate-500 leading-relaxed">
+          <p className="text-xs text-[#525866] leading-relaxed">
             Cập nhật tiêu đề hoặc mô tả cho khóa học đang chọn.
           </p>
 
           {editError && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 space-y-2">
+            <div className="p-3.5 bg-[#FEF2F2] border border-[#F8C9C5] rounded-xl text-xs text-[#B42318] space-y-2">
               <div className="flex items-start gap-2">
-                <IconAlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <IconAlertCircle className="w-4 h-4 text-[#B42318] shrink-0 mt-0.5" />
                 <span className="font-medium leading-relaxed">{editError}</span>
               </div>
               <div className="flex justify-end">
@@ -555,7 +663,7 @@ export default function AdminCoursesPage() {
                   type="button"
                   onClick={() => handleUpdateCourse()}
                   disabled={isEditing}
-                  className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm inline-flex items-center gap-1"
+                  className="px-3 py-1.5 bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-all inline-flex items-center gap-1 cursor-pointer"
                 >
                   {isEditing ? 'Đang lưu...' : 'Thử lại'}
                 </button>
@@ -564,8 +672,8 @@ export default function AdminCoursesPage() {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              Tiêu đề khóa học <span className="text-rose-500">*</span>
+            <label className="block text-xs font-bold text-[#181C24] mb-1.5">
+              Tiêu đề khóa học <span className="text-[#B83227]">*</span>
             </label>
             <input
               type="text"
@@ -573,12 +681,12 @@ export default function AdminCoursesPage() {
               onChange={(e) => setEditTitle(e.target.value)}
               disabled={isEditing}
               placeholder="Nhập tiêu đề khóa học..."
-              className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100"
+              className="w-full px-3.5 py-2.5 text-xs text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#181C24] mb-1.5">
               Mô tả khóa học
             </label>
             <textarea
@@ -587,11 +695,11 @@ export default function AdminCoursesPage() {
               disabled={isEditing}
               rows={3}
               placeholder="Nhập mô tả khóa học..."
-              className="w-full px-3.5 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100 resize-none"
+              className="w-full px-3.5 py-2.5 text-xs text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9] resize-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#ECEEF2]">
             <button
               type="button"
               onClick={() => {
@@ -599,14 +707,14 @@ export default function AdminCoursesPage() {
                 setEditError(null);
               }}
               disabled={isEditing}
-              className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors disabled:opacity-50"
+              className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer"
             >
               Hủy bỏ
             </button>
             <button
               type="submit"
               disabled={isEditing}
-              className="px-5 py-2 bg-[#1d63ed] text-white rounded-xl text-xs font-bold hover:bg-[#154ec2] transition-all disabled:opacity-50 shadow-md shadow-blue-600/20"
+              className="px-5 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] disabled:opacity-50 cursor-pointer"
             >
               {isEditing ? 'Đang lưu...' : 'Lưu thay đổi'}
             </button>

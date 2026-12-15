@@ -3,7 +3,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { IconShield, IconRefreshCw, IconAlertCircle, IconCheckCircle } from '@/components/icons';
+import {
+  IconShield,
+  IconRefreshCw,
+  IconAlertCircle,
+  IconCheckCircle,
+} from '@/components/icons';
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -11,7 +16,9 @@ export default function AuthCallbackPage() {
   const [message, setMessage] = useState<string>('Đang xác thực liên kết bảo mật...');
 
   // Ref to hold single in-flight operation across React StrictMode double mounts
-  const operationRef = useRef<Promise<{ ok: boolean; success: boolean; message?: string }> | null>(null);
+  const operationRef = useRef<Promise<{ ok: boolean; success: boolean; message?: string }> | null>(
+    null
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -107,41 +114,47 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div className="max-w-md mx-auto my-12 p-6 bg-white rounded-2xl shadow-xl border border-slate-200 text-center">
-      <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 text-blue-600 mb-4">
-        <IconShield className="w-6 h-6" />
-      </div>
-
-      <h1 className="text-lg font-extrabold text-slate-900 mb-2">Xác thực Tài khoản Giáo viên / Admin</h1>
-
-      {status === 'processing' && (
-        <div className="py-6 space-y-3">
-          <IconRefreshCw className="w-6 h-6 animate-spin text-blue-600 mx-auto" />
-          <p className="text-sm text-slate-600 font-medium">{message}</p>
+    <div className="min-h-[calc(100vh-180px)] flex flex-col justify-center items-center py-8 px-4 mindx-enter">
+      <div className="w-full max-w-[440px] p-7 sm:p-9 bg-white rounded-3xl shadow-[0_12px_36px_rgba(24,28,36,0.06)] border border-[#E5E7EB] text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EEF3FE] border border-[#CBD9FA] text-[#3B62D6] mb-4">
+          <IconShield className="w-6 h-6" />
         </div>
-      )}
 
-      {status === 'success' && (
-        <div className="py-6 space-y-3">
-          <IconCheckCircle className="w-8 h-8 text-emerald-600 mx-auto" />
-          <p className="text-sm text-emerald-800 font-bold">{message}</p>
-        </div>
-      )}
+        <h1 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">
+          Xác thực Tài khoản Giáo viên / Admin
+        </h1>
 
-      {status === 'error' && (
-        <div className="py-6 space-y-4">
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-sm leading-relaxed flex items-start gap-2 text-left">
-            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{message}</span>
+        {status === 'processing' && (
+          <div className="py-6 space-y-3">
+            <IconRefreshCw className="w-6 h-6 animate-spin text-[#3B62D6] mx-auto" />
+            <p className="text-sm text-[#525866] font-medium">{message}</p>
           </div>
-          <Link
-            href="/login"
-            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          >
-            Quay lại trang Đăng nhập
-          </Link>
-        </div>
-      )}
+        )}
+
+        {status === 'success' && (
+          <div className="py-6 space-y-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43] flex items-center justify-center mx-auto">
+              <IconCheckCircle className="w-6 h-6" />
+            </div>
+            <p className="text-sm text-[#0F6B43] font-semibold leading-relaxed">{message}</p>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="py-5 space-y-4">
+            <div className="p-3.5 bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] rounded-xl text-sm leading-relaxed flex items-start gap-2.5 text-left">
+              <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+              <span>{message}</span>
+            </div>
+            <Link
+              href="/login?tab=staff"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-[#1F2430] hover:bg-[#11151C] text-white font-semibold rounded-xl text-sm transition-all shadow-sm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2430]/30"
+            >
+              Quay lại trang Đăng nhập
+            </Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -449,16 +449,24 @@ function ClassesManagementContent() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#1d63ed] border border-blue-100">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1d63ed]" />
+          <div
+            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border ${
+              isAdmin
+                ? 'bg-[#F3F4F6] text-[#1F2430] border-[#E5E7EB]'
+                : 'bg-[#EEF3FE] text-[#3B62D6] border-[#CBD9FA]'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${isAdmin ? 'bg-[#1F2430]' : 'bg-[#3B62D6]'}`}
+            />
             <span>{isAdmin ? 'Quản trị viên (Admin)' : 'Giáo viên'}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
             Quản lý Lớp học, Danh sách học sinh & Cấp mã PIN
           </h1>
-          <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
+          <p className="text-xs text-[#525866] max-w-2xl leading-relaxed">
             Dùng chung cho Admin và Giáo viên theo phân quyền. Admin quản lý cấp phát PIN và kết thúc khóa;
             Giáo viên theo dõi tiến độ và học sinh.
           </p>
@@ -474,7 +482,7 @@ function ClassesManagementContent() {
               setNewClassTeacherId('');
               setCreateClassModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1d63ed] hover:bg-[#154ec2] text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all self-start sm:self-auto shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] self-start sm:self-auto shrink-0 cursor-pointer"
           >
             <IconPlus className="w-4 h-4" />
             <span>Tạo lớp học mới</span>
@@ -487,8 +495,8 @@ function ClassesManagementContent() {
         <div
           className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 animate-in fade-in ${
             alertNotice.isError
-              ? 'bg-rose-50 border border-rose-200 text-rose-800'
-              : 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
+              : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
           }`}
         >
           {alertNotice.isError ? (
@@ -497,19 +505,22 @@ function ClassesManagementContent() {
             <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5" />
           )}
           <span className="font-semibold flex-1">{alertNotice.text}</span>
-          <button onClick={() => setAlertNotice(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button
+            onClick={() => setAlertNotice(null)}
+            className="text-[#6B7280] hover:text-[#181C24] cursor-pointer transition-colors"
+          >
             <IconX className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
       {/* Class Selector Bar */}
-      <div className="bg-white rounded-3xl border border-slate-100 p-4 sm:px-6 shadow-[0_14px_40px_rgba(8,112,184,0.05)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#E5E7EB] p-4 sm:px-6 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">
+          <span className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider mr-1">
             Chọn lớp học:
           </span>
-          <div className="inline-flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70">
+          <div className="inline-flex flex-wrap items-center gap-1.5 bg-[#F6F7F9] p-1.5 rounded-2xl border border-[#E5E7EB]">
             {visibleClasses.length > 0 ? (
               visibleClasses.map((cls) => {
                 const isSelected = cls.id === selectedClass?.id;
@@ -517,10 +528,10 @@ function ClassesManagementContent() {
                   <button
                     key={cls.id}
                     onClick={() => setSelectedClassId(cls.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer ${
                       isSelected
-                        ? 'bg-[#1d63ed] text-white shadow-sm shadow-blue-600/20'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                        ? 'bg-[#3B62D6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
+                        : 'text-[#525866] hover:text-[#181C24] hover:bg-white'
                     }`}
                   >
                     {cls.code}
@@ -528,15 +539,15 @@ function ClassesManagementContent() {
                 );
               })
             ) : (
-              <span className="text-xs text-slate-400 italic px-2">Không có lớp học nào thuộc quyền quản lý</span>
+              <span className="text-xs text-[#6B7280] italic px-2">Không có lớp học nào thuộc quyền quản lý</span>
             )}
           </div>
         </div>
 
         {selectedClass && (
-          <div className="text-xs text-slate-500 font-mono bg-[#f8fafc] px-3.5 py-2 rounded-xl border border-slate-200/70">
+          <div className="text-xs text-[#525866] font-mono bg-[#F6F7F9] px-3.5 py-2 rounded-xl border border-[#E5E7EB]">
             Khóa hiện tại:{' '}
-            <span className="font-bold text-slate-900">
+            <span className="font-bold text-[#181C24]">
               {selectedCourse ? selectedCourse.title : 'Chưa gán khóa học'}
             </span>
           </div>
@@ -545,12 +556,14 @@ function ClassesManagementContent() {
 
       {/* Empty / Unassigned State for Teacher or Empty System */}
       {!selectedClass && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-12 text-center text-slate-500 text-sm shadow-[0_14px_40px_rgba(8,112,184,0.06)]">
-          <IconAlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
-          <h3 className="text-base font-bold text-slate-800 mb-1">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] p-12 text-center shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
+          <div className="w-12 h-12 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-3">
+            <IconAlertCircle className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-extrabold text-[#181C24] tracking-tight mb-1">
             {isTeacher ? 'Chưa được phân công phụ trách lớp học' : 'Chưa chọn lớp học'}
           </h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
+          <p className="text-xs text-[#525866] max-w-md mx-auto leading-relaxed">
             {isTeacher
               ? 'Tài khoản giáo viên hiện tại chưa được phân công lớp học nào, hoặc lớp trước đó nằm ngoài quyền hạn được giao. Bạn chỉ có quyền theo dõi danh sách và tiến độ của các lớp được phân công.'
               : 'Hiện chưa có lớp học nào khả dụng trong hệ thống.'}
@@ -560,32 +573,32 @@ function ClassesManagementContent() {
 
       {/* Active Class Info & PIN Actions */}
       {selectedClass && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">{selectedClass.name}</h2>
-                <span className="px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold bg-blue-50 text-[#1d63ed] border border-blue-100">
+                <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight">{selectedClass.name}</h2>
+                <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]">
                   {selectedClass.code}
                 </span>
                 {selectedClass.status === 'archived' && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-300">
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5]">
                     Lớp đã lưu trữ
                   </span>
                 )}
                 {selectedClass.status === 'completed' && (
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]">
                     Đã kết thúc khóa 14 buổi
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                Sĩ số lớp: <span className="font-bold text-slate-800">{classStudents.length} học sinh</span> |
+              <p className="text-xs text-[#525866] mt-1.5 leading-relaxed">
+                Sĩ số lớp: <span className="font-bold text-[#181C24] tabular-nums">{classStudents.length} học sinh</span> |
                 Tổng học sinh từng tham gia đợt:{' '}
-                <span className="font-bold text-slate-800">{batchStudents.length} học sinh</span> (gồm cả đã
+                <span className="font-bold text-[#181C24] tabular-nums">{batchStudents.length} học sinh</span> (gồm cả đã
                 chuyển/lưu trữ) |
                 Giáo viên phụ trách:{' '}
-                <span className="font-bold text-slate-800">
+                <span className="font-bold text-[#181C24]">
                   {users.find((u) => u.id === selectedClass.teacherId)?.name || 'Chưa phân công'}
                 </span>
               </p>
@@ -604,10 +617,10 @@ function ClassesManagementContent() {
                     setUpdateClassError(null);
                     setEditClassModalOpen(true);
                   }}
-                  className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-[#1d63ed] border border-blue-100 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                   title="Sửa mã lớp, tên lớp, gán khóa học 14 buổi và phân công giáo viên phụ trách"
                 >
-                  <IconFileText className="w-4 h-4" />
+                  <IconFileText className="w-4 h-4 text-[#525866]" />
                   <span>Sửa lớp / Gán khóa &amp; GV</span>
                 </button>
 
@@ -615,7 +628,7 @@ function ClassesManagementContent() {
                   type="button"
                   disabled={isIssuingPins}
                   onClick={handleIssueInitialPins}
-                  className="px-4 py-2.5 bg-[#1d63ed] hover:bg-[#154ec2] disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                   title="Chỉ tạo PIN cho các học sinh trong lớp chưa có mã PIN"
                 >
                   {isIssuingPins ? (
@@ -632,16 +645,16 @@ function ClassesManagementContent() {
                 </button>
               </div>
             ) : (
-              <div className="text-xs text-slate-400 italic bg-[#f8fafc] px-3.5 py-2 rounded-xl border border-slate-200/80">
+              <div className="text-xs text-[#6B7280] italic bg-[#F6F7F9] px-3.5 py-2 rounded-xl border border-[#E5E7EB]">
                 (Quy tắc bảo mật: Giáo viên không có quyền cấp mã PIN, sửa lớp hoặc xem lại CSV mã PIN)
               </div>
             )}
           </div>
 
           {/* Search Bar */}
-          <div className="flex items-center justify-between gap-3">
-            <div className="relative flex-1 max-w-sm">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px] max-w-sm">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#6B7280]">
                 <IconSearch className="w-4 h-4" />
               </span>
               <input
@@ -649,18 +662,18 @@ function ClassesManagementContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm theo tên hoặc mã học sinh..."
-                className="w-full pl-10 pr-4 py-2.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 transition-all"
+                className="w-full pl-10 pr-4 py-2.5 text-xs text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 transition-all"
               />
             </div>
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-[#6B7280] tabular-nums">
               Hiển thị {filteredStudents.length}/{classStudents.length} học sinh
             </span>
           </div>
 
           {/* Student Roster Table */}
-          <div className="border border-slate-200/80 rounded-2xl overflow-x-auto">
+          <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f8fafc] text-slate-500 font-bold border-b border-slate-200/80 uppercase tracking-wider text-[11px]">
+              <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="px-4 py-3.5">Mã học sinh</th>
                   <th className="px-4 py-3.5">Họ và tên</th>
@@ -670,10 +683,10 @@ function ClassesManagementContent() {
                   <th className="px-4 py-3.5 text-right">Chi tiết</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#ECEEF2]">
                 {filteredStudents.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-slate-400">
+                    <td colSpan={6} className="px-4 py-10 text-center text-[#6B7280]">
                       Không có học sinh nào phù hợp với bộ lọc.
                     </td>
                   </tr>
@@ -683,41 +696,41 @@ function ClassesManagementContent() {
                     const hasPin = Boolean(st.hasPin ?? st.pinHash);
 
                     return (
-                      <tr key={st.id} className="hover:bg-blue-50/30 transition-colors">
-                        <td className="px-4 py-3.5 font-mono font-bold text-[#1d63ed]">{st.studentCode}</td>
-                        <td className="px-4 py-3.5 font-bold text-slate-900">{st.fullName}</td>
+                      <tr key={st.id} className="hover:bg-[#FAFBFC] transition-colors">
+                        <td className="px-4 py-3.5 font-mono font-semibold text-[#3B62D6]">{st.studentCode}</td>
+                        <td className="px-4 py-3.5 font-bold text-[#181C24]">{st.fullName}</td>
                         <td className="px-4 py-3.5">
                           {hasPin ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
                               <IconCheckCircle className="w-3 h-3" />
                               <span>Đã cấp PIN 8 số</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
                               <IconAlertTriangle className="w-3 h-3" />
                               <span>Chưa có PIN</span>
                             </span>
                           )}
                         </td>
                         <td className="px-4 py-3.5">
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-800">
+                          <div className="flex items-center gap-2 tabular-nums">
+                            <span className="font-bold text-[#181C24]">
                               {progress.completedSessionsCount}/14 buổi
                             </span>
-                            <span className="text-[11px] text-slate-400">({progress.percentage}%)</span>
+                            <span className="text-[11px] text-[#6B7280]">({progress.percentage}%)</span>
                           </div>
                         </td>
                         <td className="px-4 py-3.5">
                           {st.status === 'active' ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
                               Đang học
                             </span>
                           ) : st.status === 'transferred' ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
                               Đã chuyển lớp
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5]">
                               Đã lưu trữ
                             </span>
                           )}
@@ -728,7 +741,7 @@ function ClassesManagementContent() {
                               setSelectedStudent(st);
                               setDrawerOpen(true);
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#1d63ed] hover:text-white font-bold text-slate-700 text-xs transition-all cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#CBD9FA] hover:bg-[#EEF3FE] hover:text-[#3B62D6] font-semibold text-[#181C24] text-xs transition-all active:scale-[0.98] cursor-pointer"
                           >
                             Mở hồ sơ
                           </button>
@@ -745,26 +758,34 @@ function ClassesManagementContent() {
 
       {/* Course Close Section: ADMIN ONLY */}
       {isAdmin && selectedClass && (
-        <div className="bg-white rounded-3xl border border-slate-100 p-6 sm:p-8 shadow-[0_14px_40px_rgba(8,112,184,0.06)] space-y-6">
+        <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-6">
           {/* Header Khu vực Kết thúc khóa 14 buổi */}
-          <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${showCloseSectionDetails ? 'pb-5 border-b border-slate-100' : ''}`}>
+          <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${showCloseSectionDetails ? 'pb-5 border-b border-[#E5E7EB]' : ''}`}>
             <div className="flex items-start gap-3.5">
-              <div className="p-3 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 shrink-0">
-                <IconAlertTriangle className="w-6 h-6 text-rose-600" />
+              <div className="p-3 rounded-2xl bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] shrink-0">
+                <IconAlertTriangle className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1d63ed] text-white">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]">
                     Đóng khóa 14 buổi
                   </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#181C24] tracking-tight">
                     Kết thúc khóa 14 buổi, Xuất báo cáo CSV &amp; Dọn dữ liệu cũ
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-semibold text-[11px] tabular-nums border ${
+                      storageQuota?.isExceeded || (isLiveMode && storageQuotaError)
+                        ? 'bg-[#FEF2F2] text-[#B42318] border-[#F8C9C5]'
+                        : storageQuota?.isWarning
+                        ? 'bg-[#FEF7E6] text-[#8F5B0A] border-[#F6DF9F]'
+                        : 'bg-[#ECFDF3] text-[#0F6B43] border-[#BFEAD2]'
+                    }`}
+                  >
                     Dung lượng: {((storageQuota?.anticipatedTotalBytes || 0) / (1024 * 1024)).toFixed(1)} / 800 MB
                   </span>
                 </div>
-                <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                <p className="text-xs text-[#525866] mt-1.5 leading-relaxed">
                   Dùng khi lớp đã học xong 14 buổi: xuất bảng điểm tổng kết CSV 14 buổi cho toàn bộ học sinh rồi dọn sạch bài nộp cũ để chuyển sang khóa tiếp theo.
                 </p>
               </div>
@@ -777,7 +798,7 @@ function ClassesManagementContent() {
                     type="button"
                     disabled={isSeedingFixture}
                     onClick={() => handleSeedFixture(false)}
-                    className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1d63ed] border border-blue-100 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 bg-[#EEF3FE] hover:bg-[#3B62D6] text-[#3B62D6] hover:text-white border border-[#CBD9FA] hover:border-[#3B62D6] rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                   >
                     <IconRefreshCw className={`w-3.5 h-3.5 ${isSeedingFixture ? 'animate-spin' : ''}`} />
                     <span>Chuẩn bị Lớp mẫu 14 buổi Mốc 5 (ROB-K14-M5-01)</span>
@@ -786,7 +807,7 @@ function ClassesManagementContent() {
                     type="button"
                     disabled={isSeedingFixture}
                     onClick={() => handleSeedFixture(true)}
-                    className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                    className="px-3 py-2 bg-white hover:bg-[#F6F7F9] text-[#525866] border border-[#E5E7EB] hover:border-[#D1D5DB] rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                     title="Dọn sạch dữ liệu lớp mẫu Mốc 5"
                   >
                     Dọn sạch
@@ -796,7 +817,7 @@ function ClassesManagementContent() {
               <button
                 type="button"
                 onClick={() => setIsCloseSectionOpen((prev) => !prev)}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-[#f8fafc] hover:bg-slate-100 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
               >
                 {showCloseSectionDetails ? 'Thu gọn công cụ đóng khóa ▲' : 'Mở công cụ Kết thúc khóa 14 buổi ▼'}
               </button>
@@ -808,31 +829,31 @@ function ClassesManagementContent() {
           {/* 1. Thẻ Giám sát Dung lượng Storage (700 MB Cảnh báo / 800 MB Chặn tải tệp) */}
           <div className={`p-5 rounded-2xl border transition-colors ${
             storageQuota?.isExceeded
-              ? 'bg-rose-50/90 border-rose-200'
+              ? 'bg-[#FEF2F2] border-[#F8C9C5]'
               : storageQuota?.isWarning
-              ? 'bg-amber-50/90 border-amber-200'
-              : 'bg-[#f8fafc] border-slate-200/80'
+              ? 'bg-[#FEF7E6] border-[#F6DF9F]'
+              : 'bg-[#F6F7F9] border-[#E5E7EB]'
           }`}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-xs text-slate-900">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-extrabold text-xs text-[#181C24]">
                   Dung lượng lưu trữ bài nộp của hệ thống (Cảnh báo ở 700 MB / Tạm ngưng nhận tệp ở 800 MB)
                 </span>
                 {(isLiveMode && (storageQuotaError || storageQuota?.code === 'STORAGE_QUOTA_STATUS_UNKNOWN' || (storageQuota as any)?.statusUnknown)) ? (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white flex items-center gap-1">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B83227] text-white flex items-center gap-1">
                     <IconAlertCircle className="w-3.5 h-3.5" />
                     LỖI KẾT NỐI HẠN MỨC STORAGE
                   </span>
                 ) : storageQuota?.isExceeded ? (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B83227] text-white">
                     ĐÃ CHẠM HẠN MỨC — CHẶN TẢI TỆP MỚI
                   </span>
                 ) : storageQuota?.isWarning ? (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-600 text-white">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#8F5B0A] text-white">
                     CẢNH BÁO DUNG LƯỢNG (≥ 700 MB)
                   </span>
                 ) : (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
                     Dung lượng an toàn
                   </span>
                 )}
@@ -840,33 +861,33 @@ function ClassesManagementContent() {
 
               {/* Nút thử kịch bản dung lượng TEST */}
               {!isLiveMode ? (
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-slate-500 text-[11px]">Thử kịch bản:</span>
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="text-[#6B7280] text-[11px]">Thử kịch bản:</span>
                   <button
                     type="button"
                     onClick={() => handleSetQuotaBaseline(0)}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] text-[#181C24] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     0 MB
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetQuotaBaseline(720 * 1024 * 1024)}
-                    className="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-200 text-amber-800 hover:bg-amber-200 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] hover:bg-[#FCEFC7] text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     720 MB (Cảnh báo)
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSetQuotaBaseline(810 * 1024 * 1024)}
-                    className="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-200 text-rose-800 hover:bg-rose-200 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] hover:bg-[#FDE2E1] text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     810 MB (Chặn tải)
                   </button>
                   <button
                     type="button"
                     onClick={() => fetchStorageQuota(0).catch(() => {})}
-                    className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 hover:bg-slate-200 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-white border border-[#D1D5DB] text-[#181C24] hover:bg-[#F6F7F9] text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     Làm mới
                   </button>
@@ -876,7 +897,7 @@ function ClassesManagementContent() {
                   <button
                     type="button"
                     onClick={() => fetchStorageQuota(0).catch(() => {})}
-                    className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-[11px] font-bold shadow-2xs cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] text-[11px] font-semibold transition-colors cursor-pointer"
                   >
                     Kiểm tra lại hạn mức
                   </button>
@@ -886,14 +907,14 @@ function ClassesManagementContent() {
 
             {/* Thanh tiến trình dung lượng */}
             <div className="space-y-2 text-xs">
-              <div className="w-full bg-slate-200/80 rounded-full h-3 overflow-hidden flex p-0.5">
+              <div className="w-full bg-[#E5E7EB] rounded-full h-2.5 overflow-hidden flex">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     storageQuota?.isExceeded
-                      ? 'bg-rose-600'
+                      ? 'bg-[#B83227]'
                       : storageQuota?.isWarning
-                      ? 'bg-amber-500'
-                      : 'bg-[#1d63ed]'
+                      ? 'bg-[#D97706]'
+                      : 'bg-[#3B62D6]'
                   }`}
                   style={{
                     width: `${Math.min(
@@ -904,25 +925,25 @@ function ClassesManagementContent() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-600 gap-2">
+              <div className="flex flex-wrap items-center justify-between text-[11px] text-[#525866] gap-2 tabular-nums">
                 <div>
-                  Đang dùng: <strong>{(((storageQuota?.usedStorageBytes || 0) + (storageQuota?.orgBaselineBytes || 0)) / (1024 * 1024)).toFixed(1)} MB</strong>
+                  Đang dùng: <strong className="text-[#181C24]">{(((storageQuota?.usedStorageBytes || 0) + (storageQuota?.orgBaselineBytes || 0)) / (1024 * 1024)).toFixed(1)} MB</strong>
                   {storageQuota?.activeReservedBytes ? (
-                    <span> + Đang tải lên: <strong>{((storageQuota.activeReservedBytes) / (1024 * 1024)).toFixed(1)} MB</strong></span>
+                    <span> + Đang tải lên: <strong className="text-[#181C24]">{((storageQuota.activeReservedBytes) / (1024 * 1024)).toFixed(1)} MB</strong></span>
                   ) : null}
-                  {' '}= Tổng: <strong className={storageQuota?.isExceeded ? 'text-rose-600' : storageQuota?.isWarning ? 'text-amber-700' : 'text-slate-900'}>
+                  {' '}= Tổng: <strong className={storageQuota?.isExceeded ? 'text-[#B42318]' : storageQuota?.isWarning ? 'text-[#8F5B0A]' : 'text-[#181C24]'}>
                     {((storageQuota?.anticipatedTotalBytes || 0) / (1024 * 1024)).toFixed(1)} MB
                   </strong> / 800 MB
                 </div>
-                <div className="text-slate-500">
+                <div className="text-[#6B7280]">
                   Cảnh báo: 700 MB | Tối đa: 800 MB (Nộp bài bằng link luôn mở)
                 </div>
               </div>
 
               {isLiveMode && (storageQuotaError || storageQuota?.code === 'STORAGE_QUOTA_STATUS_UNKNOWN' || (storageQuota as any)?.statusUnknown) && (
-                <div className="p-3 bg-rose-100 border border-rose-300 rounded-xl text-rose-900 text-xs font-semibold flex items-center justify-between gap-2">
+                <div className="p-3.5 bg-white border border-[#F8C9C5] rounded-xl text-[#B42318] text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <IconAlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                    <IconAlertCircle className="w-4 h-4 text-[#B42318] shrink-0" />
                     <span>
                       {storageQuotaError || 'Chưa xác định được trạng thái dung lượng Storage từ máy chủ. Vui lòng bấm Kiểm tra lại hạn mức.'}
                     </span>
@@ -930,7 +951,7 @@ function ClassesManagementContent() {
                   <button
                     type="button"
                     onClick={() => fetchStorageQuota(0).catch(() => {})}
-                    className="px-3 py-1.5 bg-rose-700 text-white text-xs font-bold rounded-lg hover:bg-rose-800 shrink-0"
+                    className="px-3 py-1.5 bg-[#B83227] hover:bg-[#9E2A21] text-white text-xs font-semibold rounded-xl shrink-0 transition-all active:scale-[0.98] cursor-pointer"
                   >
                     Kiểm tra lại hạn mức
                   </button>
@@ -938,8 +959,8 @@ function ClassesManagementContent() {
               )}
 
               {storageQuota?.isExceeded && !storageQuotaError && (
-                <div className="p-3 bg-rose-100 border border-rose-300 rounded-xl text-rose-900 text-xs font-semibold flex items-center gap-2">
-                  <IconAlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="p-3.5 bg-white border border-[#F8C9C5] rounded-xl text-[#B42318] text-xs font-semibold flex items-center gap-2">
+                  <IconAlertCircle className="w-4 h-4 text-[#B42318] shrink-0" />
                   <span>
                     Chốt chặn dung lượng: Hệ thống đã chặn bắt đầu các lượt tải tệp mới để tránh vượt hạn mức tổ chức. Học sinh vẫn có thể nộp bài tập bằng liên kết (link) bình thường.
                   </span>
@@ -951,47 +972,47 @@ function ClassesManagementContent() {
           {/* 2. Bảng Xem trước Phạm vi & Tác động Đóng khóa */}
           {closePreview && (
             <div className="space-y-3">
-              <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wide">
+              <h4 className="font-bold text-[#525866] text-[11px] uppercase tracking-wider">
                 Xem trước phạm vi đợt học &amp; Dữ liệu sẽ bị xóa vĩnh viễn:
               </h4>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-                <div className="p-4 bg-[#f8fafc] rounded-2xl border border-slate-200/80">
-                  <span className="text-slate-500 block mb-1">Tổng số học sinh đợt:</span>
-                  <span className="text-lg font-black text-slate-900">
+                <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB]">
+                  <span className="text-[#525866] block mb-1">Tổng số học sinh đợt:</span>
+                  <span className="text-lg font-extrabold text-[#181C24] tracking-tight tabular-nums">
                     {closePreview.totalParticipants} học sinh
                   </span>
-                  <span className="block text-[11px] text-slate-500 mt-1">
+                  <span className="block text-[11px] text-[#6B7280] mt-1 tabular-nums">
                     ({closePreview.activeParticipantsCount || 0} đang học, {closePreview.transferredCount || 0} chuyển lớp, {closePreview.archivedCount || 0} lưu trữ)
                   </span>
                 </div>
 
-                <div className="p-4 bg-[#f8fafc] rounded-2xl border border-slate-200/80">
-                  <span className="text-slate-500 block mb-1">Số dòng CSV 14 buổi:</span>
-                  <span className="text-lg font-black text-[#1d63ed]">
+                <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB]">
+                  <span className="text-[#525866] block mb-1">Số dòng CSV 14 buổi:</span>
+                  <span className="text-lg font-extrabold text-[#3B62D6] tracking-tight tabular-nums">
                     {closePreview.totalParticipants * 14} dòng
                   </span>
-                  <span className="block text-[11px] text-slate-500 mt-1">
+                  <span className="block text-[11px] text-[#6B7280] mt-1 tabular-nums">
                     ({closePreview.totalParticipants} HS x 14 buổi chuẩn cố định)
                   </span>
                 </div>
 
-                <div className="p-4 bg-[#f8fafc] rounded-2xl border border-slate-200/80">
-                  <span className="text-slate-500 block mb-1">Hoàn tất 14/14 buổi:</span>
-                  <span className="text-lg font-black text-emerald-600">
+                <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB]">
+                  <span className="text-[#525866] block mb-1">Hoàn tất 14/14 buổi:</span>
+                  <span className="text-lg font-extrabold text-[#0F6B43] tracking-tight tabular-nums">
                     {closePreview.completedAll14Count || 0} / {closePreview.totalParticipants} HS
                   </span>
-                  <span className="block text-[11px] text-slate-500 mt-1">
+                  <span className="block text-[11px] text-[#6B7280] mt-1 tabular-nums">
                     Chưa xong: {closePreview.incompleteStudentsCount || 0} HS ({closePreview.unsubmittedStudentsCount || 0} chưa nộp bài nào)
                   </span>
                 </div>
 
-                <div className="p-4 bg-[#f8fafc] rounded-2xl border border-slate-200/80">
-                  <span className="text-slate-500 block mb-1">Dữ liệu sẽ xóa vĩnh viễn:</span>
-                  <span className="text-lg font-black text-rose-600">
+                <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB]">
+                  <span className="text-[#525866] block mb-1">Dữ liệu sẽ xóa vĩnh viễn:</span>
+                  <span className="text-lg font-extrabold text-[#B42318] tracking-tight tabular-nums">
                     {closePreview.quizResultsCount} quiz / {closePreview.submissionsCount} bài nộp
                   </span>
-                  <span className="block text-[11px] text-slate-500 mt-1">
+                  <span className="block text-[11px] text-[#6B7280] mt-1 tabular-nums">
                     {closePreview.storageFilesCount || 0} tệp ({(((closePreview.storageBytesCount || 0)) / (1024 * 1024)).toFixed(1)} MB) không thể hoàn tác
                   </span>
                 </div>
@@ -1001,17 +1022,17 @@ function ClassesManagementContent() {
 
           {/* CẢNH BÁO ĐỎ: Về tiến độ học sinh (KHÔNG chặn Admin xác nhận) */}
           {closePreview && closePreview.warnings.length > 0 && (
-            <div className="p-4 bg-rose-50/90 border border-rose-200 rounded-2xl text-xs space-y-1.5">
-              <div className="font-bold text-rose-900 flex items-center gap-1.5">
-                <IconAlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-4 bg-[#FEF2F2] border border-[#F8C9C5] rounded-2xl text-xs space-y-1.5 text-[#B42318]">
+              <div className="font-bold flex items-center gap-1.5">
+                <IconAlertTriangle className="w-4 h-4 shrink-0" />
                 <span>LƯU Ý VỀ TIẾN ĐỘ HỌC SINH TRƯỚC KHI ĐÓNG KHÓA (KHÔNG CHẶN ĐÓNG KHÓA):</span>
               </div>
-              <ul className="list-disc list-inside text-rose-800 space-y-0.5 pl-1">
+              <ul className="list-disc list-inside space-y-0.5 pl-1">
                 {closePreview.warnings.map((w, idx) => (
                   <li key={idx}>{w}</li>
                 ))}
               </ul>
-              <p className="text-[11px] text-rose-700 italic pt-1 border-t border-rose-200/80 mt-1">
+              <p className="text-[11px] italic pt-1.5 border-t border-[#F8C9C5] mt-1.5">
                 * Lưu ý: Học sinh chưa hoàn tất hoặc còn bài chờ chấm được liệt kê để Admin cân nhắc. Tệp CSV chỉ là báo cáo tổng kết, không phải bản backup và không thể khôi phục dữ liệu đã xóa.
               </p>
             </div>
@@ -1019,12 +1040,12 @@ function ClassesManagementContent() {
 
           {/* LỖI KỸ THUẬT CHẶN (Buộc dừng kể cả khi Admin muốn tiếp tục) */}
           {closePreview && closePreview.blockErrors.length > 0 && (
-            <div className="p-4 bg-amber-50/90 border border-amber-200 rounded-2xl text-xs space-y-1.5">
-              <div className="font-bold text-amber-900 flex items-center gap-1.5">
-                <IconAlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+            <div className="p-4 bg-[#FEF7E6] border border-[#F6DF9F] rounded-2xl text-xs space-y-1.5 text-[#8F5B0A]">
+              <div className="font-bold flex items-center gap-1.5">
+                <IconAlertCircle className="w-4 h-4 shrink-0" />
                 <span>CẦN XỬ LÝ TRƯỚC KHI ĐÓNG KHÓA:</span>
               </div>
-              <ul className="list-disc list-inside text-amber-800 space-y-0.5 pl-1">
+              <ul className="list-disc list-inside space-y-0.5 pl-1">
                 {closePreview.blockErrors.map((err, idx) => (
                   <li key={idx} className="font-medium">{err}</li>
                 ))}
@@ -1034,22 +1055,22 @@ function ClassesManagementContent() {
 
           {/* Tác vụ chưa hoàn tất (Incomplete Task Warning & Resume Button) */}
           {isIncomplete && (
-            <div className="p-4 bg-amber-50 border-2 border-amber-400 rounded-2xl text-xs space-y-2">
-              <div className="font-bold text-amber-900 flex items-center gap-1.5">
-                <IconAlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+            <div className="p-4 bg-[#FEF7E6] border-2 border-[#F6DF9F] rounded-2xl text-xs space-y-2.5 text-[#8F5B0A]">
+              <div className="font-bold flex items-center gap-1.5">
+                <IconAlertTriangle className="w-5 h-5 shrink-0" />
                 <span>TÁC VỤ ĐÓNG KHÓA ĐANG DỞ DANG — CẦN BẤM TIẾP TỤC</span>
               </div>
-              <p className="text-amber-800">
+              <p>
                 Tác vụ xóa trước đó đã dừng lại giữa chừng. Đã xóa{' '}
-                <strong>{(currentCloseOp.deletedStoragePaths || []).length} tệp</strong>, còn lại{' '}
-                <strong>{(currentCloseOp.remainingStoragePaths || []).length} tệp</strong>.
+                <strong className="tabular-nums">{(currentCloseOp.deletedStoragePaths || []).length} tệp</strong>, còn lại{' '}
+                <strong className="tabular-nums">{(currentCloseOp.remainingStoragePaths || []).length} tệp</strong>.
               </p>
               <div className="pt-1">
                 <button
                   type="button"
                   disabled={isClosingCourse}
                   onClick={() => handleExecuteClose(true)}
-                  className="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold shadow-sm transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2.5 bg-[#1F2430] hover:bg-[#11151C] disabled:opacity-50 text-white rounded-xl font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                 >
                   <IconRotateCcw className={`w-4 h-4 ${isClosingCourse ? 'animate-spin' : ''}`} />
                   <span>Tiếp tục hoàn tất tác vụ xóa (Resume)</span>
@@ -1059,17 +1080,17 @@ function ClassesManagementContent() {
           )}
 
           {/* 3. Bước 1: Xác nhận 14 buổi & Xuất + Tự kiểm tra CSV 14 buổi */}
-          <div className="p-5 bg-[#f8fafc] rounded-2xl border border-slate-200/80 space-y-3.5">
+          <div className="p-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-[#1d63ed] text-white font-black text-xs flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-[#3B62D6] text-white font-bold text-xs flex items-center justify-center shrink-0">
                 1
               </span>
-              <span className="font-extrabold text-slate-900 text-xs">
+              <span className="font-extrabold text-[#181C24] text-xs">
                 Bước 1: Xác nhận đủ 14 buổi theo lịch &amp; Tải báo cáo CSV 14 buổi
               </span>
             </div>
 
-            <label className="flex items-start gap-3 cursor-pointer bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-blue-200 transition-colors">
+            <label className="flex items-start gap-3 cursor-pointer bg-white p-3.5 rounded-xl border border-[#E5E7EB] hover:border-[#CBD9FA] transition-colors">
               <input
                 type="checkbox"
                 checked={confirmed14Sessions}
@@ -1080,13 +1101,13 @@ function ClassesManagementContent() {
                     setConfirmed14SessionsForClass(selectedClass.id, val).catch(() => {});
                   }
                 }}
-                className="mt-0.5 w-4 h-4 text-[#1d63ed] rounded border-slate-300 focus:ring-[#1d63ed]"
+                className="mt-0.5 w-4 h-4 accent-[#3B62D6] rounded border-[#D1D5DB] focus:ring-[#3B62D6]"
               />
               <div className="text-xs">
-                <span className="font-bold text-slate-900 block">
+                <span className="font-bold text-[#181C24] block">
                   Admin xác nhận lớp {selectedClass.code} đã hoàn thành đủ 14 buổi theo lịch trình thực tế
                 </span>
-                <span className="text-slate-500">
+                <span className="text-[#525866]">
                   (Điều kiện bắt buộc trước khi xuất báo cáo tổng kết và đóng khóa.)
                 </span>
               </div>
@@ -1097,10 +1118,10 @@ function ClassesManagementContent() {
                 type="button"
                 disabled={isExportingCsv || !selectedClass}
                 onClick={handleExportCloseCsv}
-                className="px-4 py-2.5 bg-[#0f172a] hover:bg-slate-800 disabled:opacity-50 text-white rounded-xl text-xs font-bold shadow-md shadow-slate-900/15 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 bg-[#1F2430] hover:bg-[#11151C] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-2 cursor-pointer"
               >
                 <IconDownload className={`w-4 h-4 ${isExportingCsv ? 'animate-spin' : ''}`} />
-                <span>
+                <span className="tabular-nums">
                   {isExportingCsv
                     ? 'Đang xuất & kiểm tra CSV...'
                     : `Xuất & Tự kiểm tra CSV 14 Buổi (${closePreview ? closePreview.totalParticipants * 14 : 0} dòng)`}
@@ -1112,14 +1133,14 @@ function ClassesManagementContent() {
             {csvVerificationResult && csvVerificationResult.classId === selectedClass.id && (
               <div className={`p-4 rounded-2xl border text-xs space-y-2 ${
                 csvVerificationResult.valid
-                  ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
-                  : 'bg-rose-50/90 border-rose-200 text-rose-950'
+                  ? 'bg-[#ECFDF3] border-[#BFEAD2] text-[#0F6B43]'
+                  : 'bg-[#FEF2F2] border-[#F8C9C5] text-[#B42318]'
               }`}>
                 <div className="font-bold flex items-center gap-1.5">
                   {csvVerificationResult.valid ? (
-                    <IconCheckCircle className="w-4 h-4 text-emerald-600" />
+                    <IconCheckCircle className="w-4 h-4 shrink-0" />
                   ) : (
-                    <IconAlertCircle className="w-4 h-4 text-rose-600" />
+                    <IconAlertCircle className="w-4 h-4 shrink-0" />
                   )}
                   <span>
                     KẾT QUẢ KIỂM TRA BÁO CÁO CSV 14 BUỔI:{' '}
@@ -1127,7 +1148,7 @@ function ClassesManagementContent() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1 tabular-nums">
                   <div>
                     • Số học sinh trong đợt: <strong>{csvVerificationResult.participantCount}</strong> học sinh
                   </div>
@@ -1143,7 +1164,7 @@ function ClassesManagementContent() {
                 </div>
 
                 {!csvVerificationResult.valid && (
-                  <ul className="list-disc list-inside text-rose-800 space-y-0.5 pt-1">
+                  <ul className="list-disc list-inside text-[#B42318] space-y-0.5 pt-1">
                     {csvVerificationResult.errors.map((err: string, i: number) => (
                       <li key={i}>{err}</li>
                     ))}
@@ -1151,7 +1172,7 @@ function ClassesManagementContent() {
                 )}
 
                 {csvVerificationResult.valid && (
-                  <label className="flex items-start gap-2.5 cursor-pointer bg-white p-3 rounded-xl border border-emerald-200 mt-2">
+                  <label className="flex items-start gap-2.5 cursor-pointer bg-white p-3.5 rounded-xl border border-[#BFEAD2] mt-2">
                     <input
                       type="checkbox"
                       checked={Boolean(
@@ -1166,13 +1187,13 @@ function ClassesManagementContent() {
                           [selectedClass.id]: checked ? sha : '',
                         }));
                       }}
-                      className="mt-0.5 w-4 h-4 text-emerald-600 rounded border-emerald-400 focus:ring-emerald-500"
+                      className="mt-0.5 w-4 h-4 accent-[#0F6B43] rounded border-[#BFEAD2] focus:ring-[#0F6B43]"
                     />
-                    <div className="text-[11px] text-emerald-950">
-                      <span className="font-bold block">
+                    <div className="text-[11px]">
+                      <span className="font-bold text-[#181C24] block">
                         Admin/Owner xác nhận đã tải về, mở tệp CSV và kiểm tra đúng lớp ({selectedClass.code}) / khóa học ({selectedCourse?.title || '14 buổi'}) cùng bảng kiểm tra đủ 14 buổi
                       </span>
-                      <span className="text-emerald-800">
+                      <span className="text-[#0F6B43]">
                         (Bắt buộc trước khi xóa. Tệp CSV là báo cáo tổng kết, không phải bản backup và không khôi phục được dữ liệu đã xóa.)
                       </span>
                     </div>
@@ -1183,25 +1204,25 @@ function ClassesManagementContent() {
           </div>
 
           {/* 4. Bước 2: Chọn Khóa học mới (tùy chọn) & Xác nhận Xóa vĩnh viễn */}
-          <div className="p-5 bg-[#f8fafc] rounded-2xl border border-slate-200/80 space-y-3.5">
+          <div className="p-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-6 h-6 rounded-full bg-rose-600 text-white font-black text-xs flex items-center justify-center">
+              <span className="w-6 h-6 rounded-full bg-[#B83227] text-white font-bold text-xs flex items-center justify-center shrink-0">
                 2
               </span>
-              <span className="font-extrabold text-slate-900 text-xs">
+              <span className="font-extrabold text-[#181C24] text-xs">
                 Bước 2: Chọn Khóa học kế tiếp (tùy chọn) &amp; Xác nhận Xóa vĩnh viễn dữ liệu cũ
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1.5">
+                <label className="block font-semibold text-[#181C24] mb-1.5">
                   Gán Khóa học mới cho lớp sau khi xóa:
                 </label>
                 <select
                   value={nextCourseId}
                   onChange={(e) => setNextCourseId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[#E5E7EB] rounded-xl text-xs text-[#181C24] font-medium focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 transition-all"
                 >
                   <option value="">-- Không gán khóa mới (Đóng lớp sang Hoàn thành) --</option>
                   {courses
@@ -1212,21 +1233,21 @@ function ClassesManagementContent() {
                       </option>
                     ))}
                 </select>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-[#6B7280] mt-1">
                   Nếu chọn khóa học mới, lớp sẽ được gán khóa này và đặt lại tiến độ mới 0/14.
                 </p>
               </div>
 
               {(!isLiveMode || (selectedClass.isFixture || selectedClass.code === 'ROB-K14-M5-01')) && (
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1.5">
+                  <label className="block font-semibold text-[#181C24] mb-1.5">
                     Chế độ kiểm thử an toàn trên TEST:
                   </label>
                   <select
                     value={(selectedClass.isFixture || selectedClass.code === 'ROB-K14-M5-01') ? simulateFailureStage : 'none'}
                     disabled={!(selectedClass.isFixture || selectedClass.code === 'ROB-K14-M5-01')}
                     onChange={(e) => setSimulateFailureStage(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:border-[#1d63ed] focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-100 disabled:cursor-not-allowed"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#E5E7EB] rounded-xl text-xs text-[#181C24] font-medium focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:cursor-not-allowed transition-all"
                   >
                     <option value="none">Bình thường (Thực thi xóa thành công 100%)</option>
                     {(selectedClass.isFixture || selectedClass.code === 'ROB-K14-M5-01') && (
@@ -1236,7 +1257,7 @@ function ClassesManagementContent() {
                       </>
                     )}
                   </select>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <p className="text-[11px] text-[#6B7280] mt-1">
                     Kiểm thử khả năng chịu lỗi và tính năng Tiếp tục (Resume) trên lớp mẫu.
                   </p>
                 </div>
@@ -1244,8 +1265,8 @@ function ClassesManagementContent() {
             </div>
 
             {/* Nút xác nhận đóng khóa */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
-              <div className="text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5E7EB]">
+              <div className="text-[11px] text-[#525866]">
                 {!confirmed14Sessions
                   ? 'Chưa tích xác nhận đủ 14 buổi theo lịch.'
                   : !closePreview?.csvVerified || (csvVerificationResult && csvVerificationResult.classId !== selectedClass.id)
@@ -1259,7 +1280,7 @@ function ClassesManagementContent() {
                 type="button"
                 disabled={!closePreview?.canExecuteDelete || isClosingCourse || (csvVerificationResult && csvVerificationResult.classId !== selectedClass.id) || !isLatestCsvOpenedConfirmed}
                 onClick={() => setCloseConfirmModalOpen(true)}
-                className="px-4 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:hover:bg-rose-600 text-white rounded-xl text-xs font-bold shadow-md shadow-rose-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 bg-[#B83227] hover:bg-[#9E2A21] disabled:opacity-40 disabled:hover:bg-[#B83227] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
               >
                 <IconAlertTriangle className="w-4 h-4" />
                 <span>Xác nhận Đóng khóa &amp; Xóa vĩnh viễn dữ liệu cũ</span>
@@ -1281,34 +1302,38 @@ function ClassesManagementContent() {
         {selectedStudent && (
           <div className="space-y-6 text-xs">
             {/* Student Info */}
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-800 text-sm">{selectedStudent.fullName}</span>
-                <span className="font-mono text-blue-700 font-bold">{selectedStudent.studentCode}</span>
+            <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[#181C24] text-sm">{selectedStudent.fullName}</span>
+                <span className="font-mono text-[#3B62D6] bg-[#EEF3FE] border border-[#CBD9FA] px-2 py-0.5 rounded-lg font-semibold">
+                  {selectedStudent.studentCode}
+                </span>
               </div>
-              <div className="text-slate-500">
-                Lớp hiện tại: <span className="font-bold text-slate-700">{selectedClass?.code}</span>
+              <div className="text-[#525866]">
+                Lớp hiện tại: <span className="font-semibold text-[#181C24]">{selectedClass?.code}</span>
               </div>
-              <div className="text-slate-500">
+              <div className="text-[#525866]">
                 Mã PIN:{' '}
-                {selectedStudent.hasPin || selectedStudent.pinHash
-                  ? `Đã cấp${
-                      selectedStudent.pinIssuedAt
-                        ? ` (${new Date(selectedStudent.pinIssuedAt).toLocaleDateString('vi-VN')})`
-                        : ''
-                    }`
-                  : 'Chưa có PIN'}
+                <span className="font-semibold text-[#181C24]">
+                  {selectedStudent.hasPin || selectedStudent.pinHash
+                    ? `Đã cấp${
+                        selectedStudent.pinIssuedAt
+                          ? ` (${new Date(selectedStudent.pinIssuedAt).toLocaleDateString('vi-VN')})`
+                          : ''
+                      }`
+                    : 'Chưa có PIN'}
+                </span>
               </div>
               {selectedStudent.notes && (
-                <div className="text-slate-500 italic">Ghi chú: {selectedStudent.notes}</div>
+                <div className="text-[#525866] italic">Ghi chú: {selectedStudent.notes}</div>
               )}
             </div>
 
             {/* Student Progress Overview */}
             <div>
-              <h4 className="font-bold text-slate-800 text-xs mb-2">Tiến độ 14 buổi học:</h4>
-              <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200">
-                <div className="text-sm font-black text-blue-800">
+              <h4 className="font-bold text-[#181C24] text-xs mb-2">Tiến độ 14 buổi học:</h4>
+              <div className="p-3.5 bg-[#EEF3FE] rounded-2xl border border-[#CBD9FA]">
+                <div className="text-sm font-extrabold text-[#3B62D6] tabular-nums">
                   Đã hoàn thành {getStudentProgress(selectedStudent.id).completedSessionsCount}/14 buổi (
                   {getStudentProgress(selectedStudent.id).percentage}%)
                 </div>
@@ -1317,23 +1342,23 @@ function ClassesManagementContent() {
 
             {/* Admin Student Actions */}
             {isAdmin && (
-              <div className="space-y-4 pt-4 border-t border-slate-200">
-                <h4 className="font-bold text-slate-800 text-xs uppercase tracking-wider">
+              <div className="space-y-3.5 pt-4 border-t border-[#E5E7EB]">
+                <h4 className="font-bold text-[#6B7280] text-[11px] uppercase tracking-wider">
                   Thao tác quản trị dành cho Admin:
                 </h4>
 
                 {/* Mode 2: Re-issue PIN for single student */}
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                <div className="p-3.5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] flex items-center justify-between gap-3">
                   <div>
-                    <span className="font-bold text-slate-800 block">Cấp lại mã PIN riêng</span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="font-bold text-[#181C24] block">Cấp lại mã PIN riêng</span>
+                    <span className="text-[11px] text-[#525866]">
                       Tạo PIN 8 số mới cho riêng học sinh này. Không đổi PIN các bạn khác.
                     </span>
                   </div>
                   <button
                     disabled={isReissuingPin}
                     onClick={() => handleReissueSinglePin(selectedStudent)}
-                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded font-bold text-xs transition-colors shrink-0 flex items-center gap-1"
+                    className="px-3.5 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] disabled:opacity-50 text-white rounded-xl font-semibold text-xs transition-all active:scale-[0.98] shrink-0 flex items-center gap-1 cursor-pointer"
                   >
                     {isReissuingPin ? (
                       <>
@@ -1347,10 +1372,10 @@ function ClassesManagementContent() {
                 </div>
 
                 {/* Transfer Class */}
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+                <div className="p-3.5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-2.5">
                   <div>
-                    <span className="font-bold text-slate-800 block">Chuyển sang lớp khác</span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="font-bold text-[#181C24] block">Chuyển sang lớp khác</span>
+                    <span className="text-[11px] text-[#525866]">
                       Chuyển học sinh sang lớp đích. Lớp nguồn vẫn lưu học sinh trong đợt để xuất CSV tổng kết.
                     </span>
                   </div>
@@ -1358,7 +1383,7 @@ function ClassesManagementContent() {
                     <select
                       value={targetTransferClassId}
                       onChange={(e) => setTargetTransferClassId(e.target.value)}
-                      className="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white"
+                      className="flex-1 px-3 py-2 text-xs text-[#181C24] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 transition-all"
                     >
                       <option value="">-- Chọn lớp chuyển tới --</option>
                       {classes
@@ -1384,7 +1409,7 @@ function ClassesManagementContent() {
                           setAlertNotice({ text: res.message, isError: true });
                         }
                       }}
-                      className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white rounded font-bold text-xs flex items-center gap-1"
+                      className="px-3.5 py-2 bg-[#1F2430] hover:bg-[#11151C] disabled:opacity-40 text-white rounded-xl font-semibold text-xs transition-all active:scale-[0.98] flex items-center gap-1 cursor-pointer"
                     >
                       {isTransferring ? (
                         <>
@@ -1399,10 +1424,10 @@ function ClassesManagementContent() {
                 </div>
 
                 {/* Reset Progress */}
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                <div className="p-3.5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] flex items-center justify-between gap-3">
                   <div>
-                    <span className="font-bold text-slate-800 block">Đặt lại kết quả (Reset)</span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="font-bold text-[#181C24] block">Đặt lại kết quả (Reset)</span>
+                    <span className="text-[11px] text-[#525866]">
                       Xóa toàn bộ điểm quiz và bài nộp thực hành của em này.
                     </span>
                   </div>
@@ -1422,11 +1447,11 @@ function ClassesManagementContent() {
                         }
                       }
                     }}
-                    className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded font-bold text-xs flex items-center gap-1"
+                    className="px-3.5 py-2 bg-[#FEF7E6] hover:bg-[#FCEFC7] text-[#8F5B0A] border border-[#F6DF9F] disabled:opacity-50 rounded-xl font-semibold text-xs transition-all active:scale-[0.98] shrink-0 flex items-center gap-1 cursor-pointer"
                   >
                     {isResetting ? (
                       <>
-                        <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span className="w-3 h-3 border-2 border-[#8F5B0A]/30 border-t-[#8F5B0A] rounded-full animate-spin" />
                         <span>Đang reset...</span>
                       </>
                     ) : (
@@ -1436,12 +1461,12 @@ function ClassesManagementContent() {
                 </div>
 
                 {/* Archive / Restore Student */}
-                <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
+                <div className="p-3.5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] flex items-center justify-between gap-3">
                   <div>
-                    <span className="font-bold text-slate-800 block">
+                    <span className="font-bold text-[#181C24] block">
                       {selectedStudent.status === 'archived' ? 'Khôi phục tài khoản' : 'Lưu trữ tài khoản'}
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[#525866]">
                       {selectedStudent.status === 'archived'
                         ? 'Mở lại quyền đăng nhập cho học sinh.'
                         : 'Khóa quyền đăng nhập và các phiên cũ.'}
@@ -1462,11 +1487,11 @@ function ClassesManagementContent() {
                           setAlertNotice({ text: res.message, isError: true });
                         }
                       }}
-                      className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded font-bold text-xs flex items-center gap-1"
+                      className="px-3.5 py-2 bg-[#ECFDF3] hover:bg-[#DCFCE7] text-[#0F6B43] border border-[#BFEAD2] disabled:opacity-50 rounded-xl font-semibold text-xs transition-all active:scale-[0.98] shrink-0 flex items-center gap-1 cursor-pointer"
                     >
                       {isArchivingStudent ? (
                         <>
-                          <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <span className="w-3 h-3 border-2 border-[#0F6B43]/30 border-t-[#0F6B43] rounded-full animate-spin" />
                           <span>Đang mở...</span>
                         </>
                       ) : (
@@ -1488,11 +1513,11 @@ function ClassesManagementContent() {
                           setAlertNotice({ text: res.message, isError: true });
                         }
                       }}
-                      className="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white rounded font-bold text-xs flex items-center gap-1"
+                      className="px-3.5 py-2 bg-[#FEF2F2] hover:bg-[#FDE2E1] text-[#B42318] border border-[#F8C9C5] disabled:opacity-50 rounded-xl font-semibold text-xs transition-all active:scale-[0.98] shrink-0 flex items-center gap-1 cursor-pointer"
                     >
                       {isArchivingStudent ? (
                         <>
-                          <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                          <span className="w-3 h-3 border-2 border-[#B42318]/30 border-t-[#B42318] rounded-full animate-spin" />
                           <span>Đang khóa...</span>
                         </>
                       ) : (
@@ -1515,25 +1540,25 @@ function ClassesManagementContent() {
         maxWidth="lg"
       >
         <div className="space-y-4 text-xs">
-          <div className="p-3 bg-amber-50 border border-amber-300 rounded-lg text-amber-900 leading-relaxed">
+          <div className="p-3.5 bg-[#FEF7E6] border border-[#F6DF9F] rounded-xl text-[#8F5B0A] leading-relaxed">
             <span className="font-bold block mb-1">Lưu ý bảo mật mã PIN:</span>
             Tệp CSV này chỉ hiển thị một lần để Admin tải về và gửi cho giáo viên phát cho học sinh. Hệ thống không lưu lại mã PIN gốc sau khi đóng cửa sổ này.
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-[#181C24] mb-1.5">
               Xem trước nội dung tệp CSV một lần:
             </label>
-            <pre className="p-3 bg-slate-900 text-emerald-400 font-mono text-[11px] rounded-lg overflow-x-auto max-h-48 whitespace-pre-wrap">
+            <pre className="p-3.5 bg-[#0d1117] text-[#c3e88d] border border-[#262f3d] font-mono text-[11px] rounded-xl overflow-x-auto max-h-48 whitespace-pre-wrap">
               {pinCsvData?.content}
             </pre>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
             <button
               type="button"
               onClick={() => setPinCsvModalOpen(false)}
-              className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] rounded-xl text-xs font-semibold text-[#181C24] transition-colors cursor-pointer"
             >
               Đóng
             </button>
@@ -1545,7 +1570,7 @@ function ClassesManagementContent() {
                   setPinCsvModalOpen(false);
                 }
               }}
-              className="px-4 py-2 bg-blue-600 text-white font-bold rounded-lg text-xs hover:bg-blue-700 flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white font-semibold rounded-xl text-xs transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
             >
               <IconDownload className="w-4 h-4" />
               <span>Tải file CSV về máy</span>
@@ -1592,14 +1617,14 @@ function ClassesManagementContent() {
           className="space-y-4 text-xs"
         >
           {createClassError && (
-            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs flex items-center gap-2">
               <IconAlertCircle className="w-4 h-4 shrink-0" />
               <span className="font-semibold flex-1">{createClassError}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="create-class-code" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="create-class-code" className="block font-semibold text-[#181C24] mb-1.5">
               Mã lớp học (Ví dụ: ROB-K14-04)
             </label>
             <input
@@ -1610,12 +1635,12 @@ function ClassesManagementContent() {
               value={newClassCode}
               onChange={(e) => setNewClassCode(e.target.value)}
               placeholder="ROB-K14-04"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2 text-sm text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl font-mono focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="create-class-name" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="create-class-name" className="block font-semibold text-[#181C24] mb-1.5">
               Tên lớp học
             </label>
             <input
@@ -1626,12 +1651,12 @@ function ClassesManagementContent() {
               value={newClassName}
               onChange={(e) => setNewClassName(e.target.value)}
               placeholder="Lớp Robotics K14 Chiều Thứ 5"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2 text-sm text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
             />
           </div>
 
           <div>
-            <label htmlFor="create-class-teacher" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="create-class-teacher" className="block font-semibold text-[#181C24] mb-1.5">
               Phân công giáo viên phụ trách (tùy chọn)
             </label>
             <select
@@ -1639,7 +1664,7 @@ function ClassesManagementContent() {
               disabled={isCreatingClass}
               value={newClassTeacherId}
               onChange={(e) => setNewClassTeacherId(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2 text-sm text-[#181C24] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
             >
               <option value="">-- Chưa phân công giáo viên --</option>
               {teachers.map((tea) => (
@@ -1651,7 +1676,7 @@ function ClassesManagementContent() {
           </div>
 
           <div>
-            <label htmlFor="create-class-course" className="block font-semibold text-slate-700 mb-1">
+            <label htmlFor="create-class-course" className="block font-semibold text-[#181C24] mb-1.5">
               Gán khóa học 14 buổi (tùy chọn)
             </label>
             <select
@@ -1659,7 +1684,7 @@ function ClassesManagementContent() {
               disabled={isCreatingClass}
               value={newClassCourseId}
               onChange={(e) => setNewClassCourseId(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2 text-sm text-[#181C24] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
             >
               <option value="">-- Chưa gán khóa học --</option>
               {courses.map((crs) => (
@@ -1670,7 +1695,7 @@ function ClassesManagementContent() {
             </select>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-2 border-t">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
             <button
               type="button"
               disabled={isCreatingClass}
@@ -1678,14 +1703,14 @@ function ClassesManagementContent() {
                 setCreateClassModalOpen(false);
                 setCreateClassError(null);
               }}
-              className="px-4 py-2 border border-slate-300 rounded-lg font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 min-h-[44px]"
+              className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] rounded-xl font-semibold text-[#181C24] disabled:opacity-50 min-h-[44px] transition-colors cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={isCreatingClass}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B62D6]/40 cursor-pointer"
             >
               {isCreatingClass ? (
                 <>
@@ -1735,14 +1760,14 @@ function ClassesManagementContent() {
             className="space-y-4 text-xs"
           >
             {updateClassError && (
-              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs flex items-center gap-2">
                 <IconAlertCircle className="w-4 h-4 shrink-0" />
                 <span className="font-semibold flex-1">{updateClassError}</span>
               </div>
             )}
 
             <div>
-              <label htmlFor="edit-class-code" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-class-code" className="block font-semibold text-[#181C24] mb-1.5">
                 Mã lớp học
               </label>
               <input
@@ -1753,12 +1778,12 @@ function ClassesManagementContent() {
                 value={editClassCode}
                 onChange={(e) => setEditClassCode(e.target.value)}
                 placeholder="Ví dụ: ROB-K14-04"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+                className="w-full px-3.5 py-2 text-sm text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl font-mono focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
               />
             </div>
 
             <div>
-              <label htmlFor="edit-class-name" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-class-name" className="block font-semibold text-[#181C24] mb-1.5">
                 Tên lớp học
               </label>
               <input
@@ -1769,12 +1794,12 @@ function ClassesManagementContent() {
                 value={editClassName}
                 onChange={(e) => setEditClassName(e.target.value)}
                 placeholder="Ví dụ: Lớp Robotics K14 Chiều Thứ 5"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+                className="w-full px-3.5 py-2 text-sm text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
               />
             </div>
 
             <div>
-              <label htmlFor="edit-class-teacher" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-class-teacher" className="block font-semibold text-[#181C24] mb-1.5">
                 Phân công giáo viên phụ trách
               </label>
               <select
@@ -1782,7 +1807,7 @@ function ClassesManagementContent() {
                 disabled={isUpdatingClass}
                 value={editClassTeacherId}
                 onChange={(e) => setEditClassTeacherId(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+                className="w-full px-3.5 py-2 text-sm text-[#181C24] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
               >
                 <option value="">-- Chưa phân công giáo viên (Để trống) --</option>
                 {teachers.map((tea) => (
@@ -1791,13 +1816,13 @@ function ClassesManagementContent() {
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-[#6B7280] mt-1">
                 Chọn giáo viên phụ trách lớp từ danh sách tài khoản đã kích hoạt. Chọn trống để hủy phân công.
               </p>
             </div>
 
             <div>
-              <label htmlFor="edit-class-course-info" className="block font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-class-course-info" className="block font-semibold text-[#181C24] mb-1.5">
                 Khóa học liên kết (14 buổi)
               </label>
               <select
@@ -1805,7 +1830,7 @@ function ClassesManagementContent() {
                 disabled={isUpdatingClass}
                 value={editClassCourseId}
                 onChange={(e) => setEditClassCourseId(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:opacity-70 min-h-[44px]"
+                className="w-full px-3.5 py-2 text-sm text-[#181C24] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 disabled:bg-[#F3F4F6] disabled:text-[#6B7280] disabled:opacity-70 min-h-[44px] transition-all"
               >
                 <option value="">-- Chưa gán khóa học (Để trống) --</option>
                 {courses.map((crs) => (
@@ -1814,12 +1839,12 @@ function ClassesManagementContent() {
                   </option>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-[11px] text-[#6B7280] mt-1">
                 Chọn khóa học 14 buổi áp dụng cho lớp (ví dụ sau khi đồng bộ lớp mới từ Teaching).
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E5E7EB]">
               <button
                 type="button"
                 disabled={isUpdatingClass}
@@ -1827,14 +1852,14 @@ function ClassesManagementContent() {
                   setEditClassModalOpen(false);
                   setUpdateClassError(null);
                 }}
-                className="px-4 py-2 border border-slate-300 rounded-lg font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 min-h-[44px]"
+                className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] rounded-xl font-semibold text-[#181C24] disabled:opacity-50 min-h-[44px] transition-colors cursor-pointer"
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={isUpdatingClass}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B62D6]/40 cursor-pointer"
               >
                 {isUpdatingClass ? (
                   <>
@@ -1868,7 +1893,7 @@ function ClassesManagementContent() {
 
 export default function ClassesManagementPage() {
   return (
-    <React.Suspense fallback={<div className="p-8 text-center text-slate-500 text-sm">Đang tải dữ liệu lớp học...</div>}>
+    <React.Suspense fallback={<div className="p-8 text-center text-[#6B7280] text-sm">Đang tải dữ liệu lớp học...</div>}>
       <ClassesManagementContent />
     </React.Suspense>
   );
