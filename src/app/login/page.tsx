@@ -134,28 +134,28 @@ function LoginFormContent() {
     <>
       <div className="min-h-[calc(100vh-170px)] flex flex-col justify-center items-center py-8 px-4 mindx-enter">
         {/* Main Login Card */}
-      <div className="w-full max-w-[440px] bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_12px_36px_rgba(24,28,36,0.06)] p-7 sm:p-9">
+      <div className="w-full max-w-[440px] bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_12px_36px_rgba(24,28,36,0.06)] p-7 sm:p-9">
         {/* Brand Shield Mark */}
         <div
           className={`w-12 h-12 mx-auto mb-4 rounded-2xl border flex items-center justify-center transition-colors ${
             isStudentTab
-              ? 'bg-[#FDF2F1] border-[#F5CFCB] text-[#B83227]'
-              : 'bg-[#EEF3FE] border-[#CBD9FA] text-[#3B62D6]'
+              ? 'bg-[#FEECEB] border-[#F5C2BE] text-[#B83227]'
+              : 'bg-[#E8F0FE] border-[#BBD0FA] text-[#2F54C6]'
           }`}
         >
           <IconShield className="w-5 h-5" />
         </div>
 
         {/* Headings */}
-        <h1 className="text-xl font-extrabold text-[#181C24] text-center tracking-tight">
+        <h1 className="text-xl font-extrabold text-[#0F172A] text-center tracking-tight">
           Đăng nhập MINDX LEARN
         </h1>
-        <p className="text-xs text-[#6B7280] text-center mt-1.5 mb-6 font-normal">
+        <p className="text-xs text-[#475569] text-center mt-1.5 mb-6 font-normal">
           Hệ thống học tập và quản lý lớp học
         </p>
 
         {/* Segmented Pill Switcher */}
-        <div className="bg-[#F3F4F6] p-1 rounded-xl flex gap-1 mb-6 border border-[#E5E7EB]/80">
+        <div className="bg-[#F3F4F6] p-1 rounded-xl flex gap-1 mb-6 border border-[#CBD5E1]/80">
           <button
             type="button"
             onClick={() => {
@@ -165,7 +165,7 @@ function LoginFormContent() {
             className={`flex-1 py-2 px-4 rounded-lg text-xs font-bold transition-all text-center min-h-[38px] ${
               isStudentTab
                 ? 'bg-[#B83227] text-white shadow-[0_1px_4px_rgba(184,50,39,0.22)]'
-                : 'text-[#525866] hover:text-[#181C24]'
+                : 'text-[#334155] hover:text-[#0F172A]'
             }`}
           >
             Học sinh
@@ -179,7 +179,7 @@ function LoginFormContent() {
             className={`flex-1 py-2 px-4 rounded-lg text-xs font-bold transition-all text-center min-h-[38px] ${
               !isStudentTab
                 ? 'bg-[#1F2430] text-white shadow-[0_1px_4px_rgba(31,36,48,0.18)]'
-                : 'text-[#525866] hover:text-[#181C24]'
+                : 'text-[#334155] hover:text-[#0F172A]'
             }`}
           >
             Giáo viên / Admin
@@ -188,15 +188,15 @@ function LoginFormContent() {
 
         {/* Status Alerts */}
         {errorMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs font-medium flex items-start gap-2">
-            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+          <div className="mb-4 p-3 rounded-xl bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] text-xs font-medium flex items-start gap-2">
+            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#A51D14]" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43] text-xs font-medium flex items-start gap-2">
-            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6B43]" />
+          <div className="mb-4 p-3 rounded-xl bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A] text-xs font-medium flex items-start gap-2">
+            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0C5E3A]" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -205,9 +205,9 @@ function LoginFormContent() {
           <div
             role="status"
             aria-live="polite"
-            className="mb-4 p-3 rounded-xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs font-medium flex items-start gap-2"
+            className="mb-4 p-3 rounded-xl bg-[#FEF3D6] border border-[#EFD07E] text-[#7D4E07] text-xs font-medium flex items-start gap-2"
           >
-            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#8F5B0A]" />
+            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#7D4E07]" />
             <span>{logoutWarning}</span>
           </div>
         )}
@@ -218,7 +218,7 @@ function LoginFormContent() {
             <div>
               <label
                 htmlFor="login-student-code"
-                className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+                className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
               >
                 Mã học sinh
               </label>
@@ -233,7 +233,7 @@ function LoginFormContent() {
                   value={studentCode}
                   onChange={(e) => setStudentCode(e.target.value)}
                   placeholder="Ví dụ: HS_ROB_001"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#B83227] focus:ring-2 focus:ring-[#B83227]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#B83227] focus:ring-2 focus:ring-[#B83227]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                   autoComplete="off"
                 />
               </div>
@@ -242,7 +242,7 @@ function LoginFormContent() {
             <div>
               <label
                 htmlFor="login-student-pin"
-                className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+                className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
               >
                 Mã PIN cá nhân
               </label>
@@ -258,7 +258,7 @@ function LoginFormContent() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
                   placeholder="8 chữ số bảo mật (ví dụ: 88889999)"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#B83227] focus:ring-2 focus:ring-[#B83227]/15 text-[#181C24] placeholder:text-[#9CA3AF] font-mono tracking-wider min-h-[44px] transition-all"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#B83227] focus:ring-2 focus:ring-[#B83227]/15 text-[#0F172A] placeholder:text-[#9CA3AF] font-mono tracking-wider min-h-[44px] transition-all"
                   autoComplete="new-password"
                 />
               </div>
@@ -280,7 +280,7 @@ function LoginFormContent() {
             </button>
 
             <div className="text-center pt-2">
-              <span className="text-xs text-[#6B7280] leading-relaxed">
+              <span className="text-xs text-[#475569] leading-relaxed">
                 Bạn chưa có PIN hoặc quên PIN? Liên hệ Giáo viên / Admin
               </span>
             </div>
@@ -291,7 +291,7 @@ function LoginFormContent() {
             <div>
               <label
                 htmlFor="login-staff-email"
-                className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+                className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
               >
                 Email
               </label>
@@ -306,7 +306,7 @@ function LoginFormContent() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Nhập email của bạn"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                   autoComplete="off"
                 />
               </div>
@@ -316,7 +316,7 @@ function LoginFormContent() {
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="login-staff-password"
-                  className="text-xs font-bold text-[#181C24] uppercase tracking-wider"
+                  className="text-xs font-bold text-[#0F172A] uppercase tracking-wider"
                 >
                   Mật khẩu
                 </label>
@@ -328,7 +328,7 @@ function LoginFormContent() {
                     setForgotSuccess(null);
                     setForgotEmail(email);
                   }}
-                  className="text-xs text-[#3B62D6] hover:text-[#2F50B5] hover:underline font-semibold"
+                  className="text-xs text-[#2F54C6] hover:text-[#2F50B5] hover:underline font-semibold"
                 >
                   Quên mật khẩu?
                 </button>
@@ -344,7 +344,7 @@ function LoginFormContent() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Nhập mật khẩu"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                   autoComplete="new-password"
                 />
               </div>
@@ -376,13 +376,13 @@ function LoginFormContent() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="forgot-modal-title"
-            className="bg-white rounded-2xl max-w-[420px] w-full p-6 border border-[#E5E7EB] shadow-[0_20px_50px_rgba(24,28,36,0.12)] relative"
+            className="bg-white rounded-2xl max-w-[420px] w-full p-6 border border-[#CBD5E1] shadow-[0_24px_60px_rgba(15,23,42,0.18)] relative"
           >
             {/* Header row */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-[#ECEEF2]">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#D5DDE8]">
               <h2
                 id="forgot-modal-title"
-                className="text-base font-extrabold text-[#181C24] tracking-tight"
+                className="text-base font-extrabold text-[#0F172A] tracking-tight"
               >
                 Quên mật khẩu
               </h2>
@@ -390,13 +390,13 @@ function LoginFormContent() {
                 type="button"
                 onClick={() => setForgotModalOpen(false)}
                 aria-label="Đóng"
-                className="text-[#6B7280] hover:text-[#181C24] p-1 rounded-lg border border-transparent hover:border-[#E5E7EB] hover:bg-[#F6F7F9] transition-colors"
+                className="text-[#475569] hover:text-[#0F172A] p-1 rounded-lg border border-transparent hover:border-[#CBD5E1] hover:bg-[#F1F5F9] transition-colors"
               >
                 <IconX className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#525866] mt-3.5 mb-4 leading-relaxed">
+            <p className="text-xs text-[#334155] mt-3.5 mb-4 leading-relaxed">
               Nhập email của bạn để nhận liên kết đặt lại mật khẩu.
             </p>
 
@@ -404,7 +404,7 @@ function LoginFormContent() {
               <div>
                 <label
                   htmlFor="forgot-password-email"
-                  className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
                 >
                   Email đăng ký
                 </label>
@@ -415,7 +415,7 @@ function LoginFormContent() {
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="Nhập email của bạn..."
-                  className="w-full py-2.5 px-3.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                  className="w-full py-2.5 px-3.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                   autoComplete="email"
                 />
               </div>
@@ -424,8 +424,8 @@ function LoginFormContent() {
                 <div
                   className={`p-3 rounded-xl text-xs leading-relaxed border ${
                     forgotSuccess
-                      ? 'bg-[#ECFDF3] border-[#BFEAD2] text-[#0F6B43]'
-                      : 'bg-[#FEF2F2] border-[#F8C9C5] text-[#B42318]'
+                      ? 'bg-[#E8FAEF] border-[#9EE0BC] text-[#0C5E3A]'
+                      : 'bg-[#FEECEB] border-[#F5B7B1] text-[#A51D14]'
                   }`}
                 >
                   {forgotStatus}
@@ -436,7 +436,7 @@ function LoginFormContent() {
                 <button
                   type="button"
                   onClick={() => setForgotModalOpen(false)}
-                  className="px-4 py-2 min-h-[40px] text-xs font-semibold text-[#525866] hover:text-[#181C24] bg-white border border-[#E5E7EB] hover:bg-[#F6F7F9] rounded-xl transition-colors"
+                  className="px-4 py-2 min-h-[40px] text-xs font-semibold text-[#334155] hover:text-[#0F172A] bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] rounded-xl transition-colors"
                 >
                   Đóng
                 </button>
@@ -466,14 +466,14 @@ function LoginFormContent() {
 function LoginPageFallback() {
   return (
     <div className="min-h-[calc(100vh-170px)] flex flex-col justify-center items-center py-8 px-4">
-      <div className="w-full max-w-[440px] bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_12px_36px_rgba(24,28,36,0.06)] p-7 sm:p-9 text-center">
-        <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#FDF2F1] border border-[#F5CFCB] flex items-center justify-center text-[#B83227]">
+      <div className="w-full max-w-[440px] bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_12px_36px_rgba(24,28,36,0.06)] p-7 sm:p-9 text-center">
+        <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#FEECEB] border border-[#F5C2BE] flex items-center justify-center text-[#B83227]">
           <IconShield className="w-5 h-5" />
         </div>
-        <h1 className="text-xl font-extrabold text-[#181C24] tracking-tight">
+        <h1 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
           Đăng nhập MINDX LEARN
         </h1>
-        <p className="text-xs text-[#6B7280] mt-1.5">Đang tải biểu mẫu đăng nhập...</p>
+        <p className="text-xs text-[#475569] mt-1.5">Đang tải biểu mẫu đăng nhập...</p>
       </div>
     </div>
   );

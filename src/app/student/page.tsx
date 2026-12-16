@@ -19,12 +19,12 @@ export default function StudentDashboardPage() {
 
   if (!currentUser || currentUser.role !== 'student') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Trang dành cho Học sinh</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Trang dành cho Học sinh</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Bạn đang đăng nhập với vai trò {currentUser?.role || 'khách'}. Vui lòng chuyển sang tài khoản Học sinh để vào góc học tập.
         </p>
         <button
@@ -45,18 +45,18 @@ export default function StudentDashboardPage() {
   // Check account status
   if (studentProfile?.status === 'archived') {
     return (
-      <div className="max-w-lg mx-auto my-12 bg-white rounded-3xl border border-[#F8C9C5] p-8 text-center shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-lg mx-auto my-12 bg-white rounded-3xl border border-[#F5B7B1] p-8 text-center shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEECEB] text-[#A51D14] border border-[#F5B7B1] flex items-center justify-center mx-auto mb-4">
           <IconLock className="w-6 h-6" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Tài khoản học sinh tạm thời bị khóa</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Tài khoản học sinh tạm thời bị khóa</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Hồ sơ của bạn hiện đang ở trạng thái Lưu trữ. Bạn không thể nộp bài hoặc làm trắc nghiệm lúc này.
           Vui lòng liên hệ với Giáo viên phụ trách hoặc Ban Quản Trị cơ sở để được kiểm tra và kích hoạt lại.
         </p>
         <Link
           href="/account"
-          className="inline-flex items-center justify-center px-5 py-2.5 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold transition-all"
+          className="inline-flex items-center justify-center px-5 py-2.5 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] rounded-xl text-xs font-semibold transition-all"
         >
           Xem thông tin tài khoản
         </Link>
@@ -67,12 +67,12 @@ export default function StudentDashboardPage() {
   // Check class course assignment
   if (!studentCourse) {
     return (
-      <div className="max-w-lg mx-auto my-12 bg-white rounded-3xl border border-[#F6DF9F] p-8 text-center shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-lg mx-auto my-12 bg-white rounded-3xl border border-[#EFD07E] p-8 text-center shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-6 h-6" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Lớp chưa được gán khóa học</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Lớp chưa được gán khóa học</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Lớp của bạn ({studentClass ? studentClass.code : 'Chưa xếp lớp'}) hiện chưa được phân công chương
           trình học 14 buổi. Vui lòng liên hệ Giáo viên phụ trách hoặc Admin để cập nhật khóa học.
         </p>
@@ -95,29 +95,29 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Welcome Card & Progress */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#FEECEB] text-[#B83227] border border-[#F5C2BE]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B83227]" />
             <span>Góc học tập Học sinh</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#181C24] tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
             Chào mừng bạn, {currentUser.name}!
           </h1>
-          <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[#525866]">
-            <span className="px-2.5 py-1 rounded-lg bg-[#F6F7F9] border border-[#E5E7EB] text-[#181C24] font-mono font-semibold">
+          <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[#334155]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] border border-[#CBD5E1] text-[#0F172A] font-mono font-semibold">
               Mã HS: {currentUser.studentCode}
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#F6F7F9] border border-[#E5E7EB] text-[#525866] font-medium">
-              Lớp: <strong className="font-mono font-semibold text-[#181C24]">{studentClass?.code}</strong> ({studentClass?.name})
+            <span className="px-2.5 py-1 rounded-lg bg-[#F1F5F9] border border-[#CBD5E1] text-[#334155] font-medium">
+              Lớp: <strong className="font-mono font-semibold text-[#0F172A]">{studentClass?.code}</strong> ({studentClass?.name})
             </span>
           </div>
         </div>
 
         {/* Fixed 14-Session Progress Widget */}
-        <div className="bg-[#F6F7F9] border border-[#E5E7EB] p-5 rounded-2xl w-full md:w-auto md:min-w-[290px]">
+        <div className="bg-[#F1F5F9] border border-[#CBD5E1] p-5 rounded-2xl w-full md:w-auto md:min-w-[290px]">
           <div className="flex items-center justify-between mb-2.5">
-            <span className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#475569] uppercase tracking-wider">
               Tiến độ toàn khóa
             </span>
             <span className="text-xl font-extrabold text-[#B83227] tabular-nums">{progress.percentage}%</span>
@@ -131,10 +131,10 @@ export default function StudentDashboardPage() {
           </div>
 
           <div className="flex items-center justify-between text-xs gap-3">
-            <span className="font-bold text-[#181C24]">
+            <span className="font-bold text-[#0F172A]">
               Hoàn thành {progress.completedSessionsCount}/14 buổi
             </span>
-            <span className="text-[11px] text-[#6B7280] font-medium">
+            <span className="text-[11px] text-[#475569] font-medium">
               Đủ 14/14 buổi = 100%
             </span>
           </div>
@@ -142,16 +142,16 @@ export default function StudentDashboardPage() {
       </div>
 
       {/* Current Course Information */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
+      <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#CBD5E1]">
           <div className="space-y-1.5">
             <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#B83227] block">
               Khóa học hiện tại của lớp
             </span>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#181C24] tracking-tight">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#0F172A] tracking-tight">
               {studentCourse.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#525866] leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#334155] leading-relaxed max-w-2xl">
               {studentCourse.description}
             </p>
           </div>
@@ -165,17 +165,17 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Recent Published Lessons List */}
-        <div className="rounded-2xl border border-[#E5E7EB] overflow-hidden bg-white">
-          <div className="bg-[#F6F7F9] px-5 py-3.5 border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-            <span className="font-bold text-[#181C24]">Các bài học đã mở gần đây</span>
-            <span className="text-[#6B7280] font-medium text-[11px]">
+        <div className="rounded-2xl border border-[#CBD5E1] overflow-hidden bg-white">
+          <div className="bg-[#F1F5F9] px-5 py-3.5 border-b border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+            <span className="font-bold text-[#0F172A]">Các bài học đã mở gần đây</span>
+            <span className="text-[#475569] font-medium text-[11px]">
               Học sinh được mở học bất kỳ bài nào đã xuất bản
             </span>
           </div>
 
-          <div className="divide-y divide-[#ECEEF2] text-xs bg-white">
+          <div className="divide-y divide-[#D5DDE8] text-xs bg-white">
             {publishedLessons.length === 0 ? (
-              <div className="p-8 text-center text-[#6B7280]">
+              <div className="p-8 text-center text-[#475569]">
                 Hiện chưa có bài học nào được xuất bản cho khóa học này.
               </div>
             ) : (
@@ -185,21 +185,21 @@ export default function StudentDashboardPage() {
                 return (
                   <div
                     key={les.id}
-                    className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFBFC] transition-colors"
+                    className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F1F5F9] transition-colors"
                   >
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono font-bold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] px-2.5 py-0.5 rounded-lg text-[11px]">
+                        <span className="font-mono font-bold bg-[#FEECEB] text-[#B83227] border border-[#F5C2BE] px-2.5 py-0.5 rounded-lg text-[11px]">
                           Buổi {les.sessionNumber}
                         </span>
-                        <span className="font-bold text-[#181C24] text-sm">{les.title}</span>
+                        <span className="font-bold text-[#0F172A] text-sm">{les.title}</span>
                       </div>
-                      <div className="text-[#6B7280] text-[11px] flex flex-wrap items-center gap-3 pl-0.5">
+                      <div className="text-[#475569] text-[11px] flex flex-wrap items-center gap-3 pl-0.5">
                         {les.hasQuiz && (
                           <span className="inline-flex items-center gap-1">
                             <span>Quiz:</span>
                             <strong
-                              className={summary?.quizPassed ? 'text-[#0F6B43]' : 'text-[#181C24]'}
+                              className={summary?.quizPassed ? 'text-[#0C5E3A]' : 'text-[#0F172A]'}
                             >
                               {summary?.quizScore !== null ? `${summary?.quizScore}%` : 'Chưa làm'}
                             </strong>
@@ -211,12 +211,12 @@ export default function StudentDashboardPage() {
                             <strong
                               className={
                                 summary?.practiceStatus === 'approved'
-                                  ? 'text-[#0F6B43]'
+                                  ? 'text-[#0C5E3A]'
                                   : summary?.practiceStatus === 'needs_revision'
-                                  ? 'text-[#B42318]'
+                                  ? 'text-[#A51D14]'
                                   : summary?.practiceStatus === 'submitted'
-                                  ? 'text-[#8F5B0A]'
-                                  : 'text-[#525866]'
+                                  ? 'text-[#7D4E07]'
+                                  : 'text-[#334155]'
                               }
                             >
                               {summary?.practiceStatus === 'approved'
@@ -234,12 +234,12 @@ export default function StudentDashboardPage() {
 
                     <div className="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
                       {summary?.isCompleted ? (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                           <IconCheckCircle className="w-3.5 h-3.5" />
                           <span>Đã hoàn thành</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E]">
                           <IconClock className="w-3.5 h-3.5" />
                           <span>Chưa hoàn tất</span>
                         </span>
@@ -247,7 +247,7 @@ export default function StudentDashboardPage() {
 
                       <Link
                         href={`/student/lessons/${les.id}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] font-semibold hover:bg-[#B83227] hover:text-white hover:border-[#B83227] transition-all active:scale-[0.98]"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FEECEB] text-[#B83227] border border-[#F5C2BE] font-semibold hover:bg-[#B83227] hover:text-white hover:border-[#B83227] transition-all active:scale-[0.98]"
                       >
                         <span>Vào học</span>
                         <IconExternalLink className="w-3.5 h-3.5" />

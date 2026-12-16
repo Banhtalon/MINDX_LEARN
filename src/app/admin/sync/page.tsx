@@ -174,12 +174,12 @@ export default function AdminSyncPage() {
 
   if (!currentUser || currentUser.role !== 'admin') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Chỉ có Admin mới có quyền truy cập trang đồng bộ danh sách học sinh.
         </p>
         <button
@@ -462,24 +462,24 @@ export default function AdminSyncPage() {
   return (
     <div className="space-y-6">
       {/* Title & Current Roster Summary Card */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F7F9] text-[#1F2430] border border-[#E5E7EB]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F1F5F9] text-[#1F2430] border border-[#CBD5E1]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B83227]" />
             <span>Quản trị Đồng bộ (Admin)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
             Đồng bộ Danh sách Học sinh từ Teaching MindX
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#525866] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-[13px] text-[#334155] max-w-2xl leading-relaxed">
             Cập nhật danh sách lớp học (Lập trình JSB/JSA/JSI/CSB/CSA/CSI, C4K, PT &amp; Robotics) và học sinh đang học từ Teaching MindX, có bước xem trước trước khi lưu.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3.5 bg-[#F6F7F9] border border-[#E5E7EB] rounded-2xl px-4 py-3 text-xs shrink-0">
+        <div className="flex flex-wrap items-center gap-3.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded-2xl px-4 py-3 text-xs shrink-0">
           <div>
-            <span className="text-[#6B7280] block text-[11px] font-medium">Danh sách hiện có trên hệ thống:</span>
-            <span className="font-extrabold text-[#181C24]">
+            <span className="text-[#475569] block text-[11px] font-medium">Danh sách hiện có trên hệ thống:</span>
+            <span className="font-extrabold text-[#0F172A]">
               {classes.length} lớp • {students.length} học sinh ({activeStudentsCount} đang học, {transferredStudentsCount} chuyển lớp, {archivedStudentsCount} lưu trữ)
             </span>
           </div>
@@ -488,7 +488,7 @@ export default function AdminSyncPage() {
               type="button"
               disabled={isMutating}
               onClick={handleRequestResetSandbox}
-              className="px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#FAFBFC] disabled:opacity-50 text-[#181C24] font-semibold text-xs transition-all cursor-pointer"
+              className="px-3.5 py-2 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#94A3B8] hover:bg-[#F1F5F9] disabled:opacity-50 text-[#0F172A] font-semibold text-xs transition-all cursor-pointer"
             >
               {isResetting ? 'Đang khôi phục...' : '↺ Khôi phục dữ liệu mẫu ban đầu'}
             </button>
@@ -500,12 +500,12 @@ export default function AdminSyncPage() {
         <div
           role="alertdialog"
           aria-label="Xác nhận khôi phục dữ liệu mẫu ban đầu"
-          className="p-5 rounded-2xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs space-y-3 shadow-[0_1px_2px_rgba(24,28,36,0.04)]"
+          className="p-5 rounded-2xl bg-[#FEF3D6] border border-[#EFD07E] text-[#7D4E07] text-xs space-y-3 shadow-[0_2px_8px_rgba(15,23,42,0.06)]"
         >
-          <div className="font-extrabold text-[#8F5B0A] text-sm">
+          <div className="font-extrabold text-[#7D4E07] text-sm">
             ⚠ Xác nhận khôi phục dữ liệu mẫu ban đầu trên TEST
           </div>
-          <p className="leading-relaxed text-[#8F5B0A]">
+          <p className="leading-relaxed text-[#7D4E07]">
             Thao tác này sẽ xóa toàn bộ học sinh và lớp học mới đồng bộ từ fixture Mốc 4, khôi phục họ tên gốc trước đồng bộ và xóa vĩnh viễn các kết quả trắc nghiệm, bài nộp thực hành cùng tệp đã tải lên của học sinh đồng bộ Mốc 4 (không thể hoàn tác).
           </p>
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -521,7 +521,7 @@ export default function AdminSyncPage() {
               type="button"
               disabled={isMutating}
               onClick={handleCancelResetSandbox}
-              className="px-4 py-2 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#F6F7F9] disabled:opacity-50 text-[#181C24] font-semibold text-xs transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#94A3B8] hover:bg-[#F1F5F9] disabled:opacity-50 text-[#0F172A] font-semibold text-xs transition-all cursor-pointer"
             >
               Hủy khôi phục
             </button>
@@ -531,7 +531,7 @@ export default function AdminSyncPage() {
 
       {/* Segmented Source Selector Tab (shown in test/sandbox mode) */}
       {!isLiveMode && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 p-1.5 bg-[#F6F7F9] border border-[#E5E7EB] rounded-2xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 p-1.5 bg-[#F1F5F9] border border-[#CBD5E1] rounded-2xl">
           <button
             type="button"
             disabled={isMutating}
@@ -542,8 +542,8 @@ export default function AdminSyncPage() {
             }}
             className={`py-3 px-4 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer ${
               activeTab === 'mock_fixture'
-                ? 'bg-white text-[#181C24] border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.06)]'
-                : 'text-[#525866] hover:text-[#181C24]'
+                ? 'bg-white text-[#0F172A] border border-[#CBD5E1] shadow-[0_1px_2px_rgba(24,28,36,0.06)]'
+                : 'text-[#334155] hover:text-[#0F172A]'
             }`}
           >
             1. Nguồn Dữ liệu giả TEST (Fixture DataTables Nhiều Trang — Áp dụng TEST)
@@ -559,7 +559,7 @@ export default function AdminSyncPage() {
             className={`py-3 px-4 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 cursor-pointer ${
               activeTab === 'real_source'
                 ? 'bg-[#1F2430] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
-                : 'text-[#525866] hover:text-[#181C24]'
+                : 'text-[#334155] hover:text-[#0F172A]'
             }`}
           >
             2. Nguồn Teaching MindX Thật (Xem trước Tổng hợp &amp; Đồng bộ Snapshot)
@@ -570,23 +570,23 @@ export default function AdminSyncPage() {
       {/* TAB 1: Multi-Page Synthetic Fixture Preview & TEST Apply */}
       {activeTab === 'mock_fixture' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-5">
+          <div className="bg-white rounded-2xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] space-y-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h3 className="text-base font-extrabold text-[#181C24] tracking-tight">
+                <h3 className="text-base font-extrabold text-[#0F172A] tracking-tight">
                   Kiểm chứng phân trang DataTables & Đối chiếu danh sách trên bộ Fixture giả TEST
                 </h3>
-                <p className="text-xs text-[#525866] mt-1 leading-relaxed">
+                <p className="text-xs text-[#334155] mt-1 leading-relaxed">
                   Đọc tuần tự từng trang theo{' '}
-                  <code className="font-mono text-[#3B62D6] bg-[#EEF3FE] px-1.5 py-0.5 rounded font-semibold">
+                  <code className="font-mono text-[#2F54C6] bg-[#E8F0FE] px-1.5 py-0.5 rounded font-semibold">
                     length=15
                   </code>{' '}
                   và{' '}
-                  <code className="font-mono text-[#3B62D6] bg-[#EEF3FE] px-1.5 py-0.5 rounded font-semibold">
+                  <code className="font-mono text-[#2F54C6] bg-[#E8F0FE] px-1.5 py-0.5 rounded font-semibold">
                     recordsFiltered=35
                   </code>{' '}
                   (3 trang: 15 + 15 + 5 dòng cuối) từ{' '}
-                  <code className="font-mono text-[#3B62D6] bg-[#EEF3FE] px-1.5 py-0.5 rounded font-semibold">
+                  <code className="font-mono text-[#2F54C6] bg-[#E8F0FE] px-1.5 py-0.5 rounded font-semibold">
                     /public/fixtures/teaching_mock.json
                   </code>
                   . Tuyệt đối không dùng tên/mã học sinh thật.
@@ -607,9 +607,9 @@ export default function AdminSyncPage() {
             </div>
 
             {/* Filter & Identity Options */}
-            <div className="pt-4 border-t border-[#ECEEF2] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="pt-4 border-t border-[#D5DDE8] flex flex-wrap items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-bold text-[#181C24]">Chế độ lọc mã lớp ROB:</span>
+                <span className="font-bold text-[#0F172A]">Chế độ lọc mã lớp ROB:</span>
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="radio"
@@ -619,7 +619,7 @@ export default function AdminSyncPage() {
                     onChange={() => handleRobFilterModeChange('include_rob')}
                     className="accent-[#1F2430]"
                   />
-                  <span className="font-semibold text-[#181C24]">
+                  <span className="font-semibold text-[#0F172A]">
                     Chỉ nhận lớp có mã ROB (không phân biệt hoa/thường)
                   </span>
                 </label>
@@ -632,20 +632,20 @@ export default function AdminSyncPage() {
                     onChange={() => handleRobFilterModeChange('exclude_rob')}
                     className="accent-[#1F2430]"
                   />
-                  <span className="text-[#525866]">
+                  <span className="text-[#334155]">
                     Đối chứng đảo ngược (Loại trừ ROB như bản thử HTML 13/10)
                   </span>
                 </label>
               </div>
 
-              <div className="px-3 py-1.5 rounded-xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] font-semibold text-[11px]">
+              <div className="px-3 py-1.5 rounded-xl bg-[#FEF3D6] border border-[#EFD07E] text-[#7D4E07] font-semibold text-[11px]">
                 Quy tắc đổi lớp & trùng tên: Luôn giữ ở Cần Admin đối chiếu (không tự gộp hay chuyển nhầm)
               </div>
             </div>
 
             {/* Scenario Test Buttons (Multi-page, Identity Conflict, Atomic Aborts) */}
-            <div className="pt-4 border-t border-[#ECEEF2] space-y-2.5 text-xs">
-              <div className="font-bold text-[#525866]">
+            <div className="pt-4 border-t border-[#D5DDE8] space-y-2.5 text-xs">
+              <div className="font-bold text-[#334155]">
                 Bộ kịch bản kiểm tra bắt buộc Mốc 4 (Đủ trang, trang cuối, đổi lớp/trùng tên, mất phiên, sai cấu trúc):
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -655,8 +655,8 @@ export default function AdminSyncPage() {
                   onClick={() => loadScenarioFixture('valid_multipage')}
                   className={`px-3 py-1.5 rounded-xl font-semibold border transition-all disabled:opacity-50 cursor-pointer ${
                     selectedScenario === 'valid_multipage' && diffReport
-                      ? 'bg-[#3B62D6] text-white border-[#3B62D6]'
-                      : 'bg-[#EEF3FE] text-[#3B62D6] hover:bg-[#E1EAFC] border-[#CBD9FA]'
+                      ? 'bg-[#2F54C6] text-white border-[#2F54C6]'
+                      : 'bg-[#E8F0FE] text-[#2F54C6] hover:bg-[#E1EAFC] border-[#BBD0FA]'
                   }`}
                 >
                   ✓ Đủ 3 trang chuẩn (15+15+5 = 35 dòng)
@@ -668,7 +668,7 @@ export default function AdminSyncPage() {
                   className={`px-3 py-1.5 rounded-xl font-semibold border transition-all disabled:opacity-50 cursor-pointer ${
                     selectedScenario === 'class_transfer_id_check' && diffReport
                       ? 'bg-[#5B38B5] text-white border-[#5B38B5]'
-                      : 'bg-[#EFEAFD] text-[#5B38B5] hover:bg-[#E4DCFB] border-[#DDD3FA]'
+                      : 'bg-[#EAE2FD] text-[#512DA8] hover:bg-[#E4DCFB] border-[#C9B6FA]'
                   }`}
                 >
                   🔍 Kiểm chứng đổi lớp & Cùng tên khác mã ID
@@ -677,7 +677,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('session_expired_mid_pagination')}
-                  className="px-3 py-1.5 rounded-xl bg-[#EFEAFD] text-[#5B38B5] hover:bg-[#E4DCFB] font-semibold border border-[#DDD3FA] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#EAE2FD] text-[#512DA8] hover:bg-[#E4DCFB] font-semibold border border-[#C9B6FA] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Mất phiên ở Trang 2 (401/Login)
                 </button>
@@ -685,7 +685,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('total_changed_between_pages')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF7E6] text-[#8F5B0A] hover:bg-[#FDEEC9] font-semibold border border-[#F6DF9F] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEF3D6] text-[#7D4E07] hover:bg-[#FDEEC9] font-semibold border border-[#EFD07E] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Tổng thay đổi giữa các trang
                 </button>
@@ -693,7 +693,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('draw_mismatch')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF7E6] text-[#8F5B0A] hover:bg-[#FDEEC9] font-semibold border border-[#F6DF9F] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEF3D6] text-[#7D4E07] hover:bg-[#FDEEC9] font-semibold border border-[#EFD07E] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Sai lệch tham số Draw
                 </button>
@@ -701,7 +701,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('last_page_mismatch')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF2F2] text-[#B42318] hover:bg-[#FDE2E1] font-semibold border border-[#F8C9C5] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEECEB] text-[#A51D14] hover:bg-[#FDE2E1] font-semibold border border-[#F5B7B1] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Lệch số dòng Trang cuối
                 </button>
@@ -709,7 +709,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('duplicate_id_across_pages')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF2F2] text-[#B42318] hover:bg-[#FDE2E1] font-semibold border border-[#F8C9C5] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEECEB] text-[#A51D14] hover:bg-[#FDE2E1] font-semibold border border-[#F5B7B1] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Trùng mã ID học sinh
                 </button>
@@ -717,7 +717,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('missing_id_on_page')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF2F2] text-[#B42318] hover:bg-[#FDE2E1] font-semibold border border-[#F8C9C5] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEECEB] text-[#A51D14] hover:bg-[#FDE2E1] font-semibold border border-[#F5B7B1] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Thiếu mã ID học sinh
                 </button>
@@ -725,7 +725,7 @@ export default function AdminSyncPage() {
                   type="button"
                   disabled={isMutating}
                   onClick={() => loadScenarioFixture('malformed_structure')}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF2F2] text-[#B42318] hover:bg-[#FDE2E1] font-semibold border border-[#F8C9C5] disabled:opacity-50 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#FEECEB] text-[#A51D14] hover:bg-[#FDE2E1] font-semibold border border-[#F5B7B1] disabled:opacity-50 transition-all cursor-pointer"
                 >
                   ✕ Sai cấu trúc dòng DataTables
                 </button>
@@ -738,14 +738,14 @@ export default function AdminSyncPage() {
             <div
               className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 ${
                 statusMessage.isError
-                  ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
-                  : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
+                  ? 'bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14]'
+                  : 'bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A]'
               }`}
             >
               {statusMessage.isError ? (
-                <IconAlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#B42318]" />
+                <IconAlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#A51D14]" />
               ) : (
-                <IconCheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#0F6B43]" />
+                <IconCheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-[#0C5E3A]" />
               )}
               <span className="font-semibold flex-1 leading-relaxed">{statusMessage.text}</span>
             </div>
@@ -755,19 +755,19 @@ export default function AdminSyncPage() {
           {abortError && (
             <div
               role="alert"
-              className="p-5 rounded-2xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs space-y-2.5"
+              className="p-5 rounded-2xl bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] text-xs space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-extrabold text-sm text-[#B42318]">
-                  <IconAlertCircle className="w-5 h-5 shrink-0 text-[#B42318]" />
+                <div className="flex items-center gap-2 font-extrabold text-sm text-[#A51D14]">
+                  <IconAlertCircle className="w-5 h-5 shrink-0 text-[#A51D14]" />
                   <span>HỦY TOÀN BỘ LƯỢT ĐỌC ({abortError.code}) — KHÔNG ÁP DỤNG MỘT PHẦN</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-lg bg-white text-[#B42318] border border-[#F8C9C5] font-mono font-bold text-[11px]">
+                <span className="px-2.5 py-0.5 rounded-lg bg-white text-[#A51D14] border border-[#F5B7B1] font-mono font-bold text-[11px]">
                   partialApplied: false (0 bản ghi được ghi)
                 </span>
               </div>
               <p className="leading-relaxed font-medium">{abortError.message}</p>
-              <div className="pt-2.5 border-t border-[#F8C9C5] flex flex-wrap gap-4 text-[11px] text-[#B42318] font-semibold">
+              <div className="pt-2.5 border-t border-[#F5B7B1] flex flex-wrap gap-4 text-[11px] text-[#A51D14] font-semibold">
                 <span>• Trang phát hiện lỗi: Trang {abortError.failedAtPage ?? 1}</span>
                 <span>• Số trang trước đó đã bị hủy bỏ: {abortError.pagesRead ?? 0} trang</span>
                 <span>• Cam kết toàn vẹn: Toàn bộ dữ liệu lớp và học sinh hiện tại được giữ nguyên 100%.</span>
@@ -777,19 +777,19 @@ export default function AdminSyncPage() {
 
           {/* Diff Preview Report */}
           {diffReport && !abortError && !isLoading && (
-            <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] overflow-hidden space-y-6 p-6 sm:p-8">
+            <div className="bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] overflow-hidden space-y-6 p-6 sm:p-8">
               {/* Top Confirmation Bar */}
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-[#ECEEF2] gap-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-[#D5DDE8] gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-extrabold text-[#181C24] tracking-tight">
+                    <h3 className="text-base font-extrabold text-[#0F172A] tracking-tight">
                       Báo cáo Xem trước Chênh lệch (Diff Preview Mốc 4)
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA]">
                       Đã đọc đủ {diffReport.pagination.pagesRead} trang ({diffReport.pagination.recordsFiltered}/{diffReport.pagination.recordsTotal} dòng)
                     </span>
                   </div>
-                  <p className="text-xs text-[#525866] mt-1">
+                  <p className="text-xs text-[#334155] mt-1">
                     Kiểm tra kỹ danh sách thêm mới, cập nhật và các trường hợp cần Admin đối chiếu trước khi xác nhận áp dụng vào TEST.
                   </p>
                 </div>
@@ -799,7 +799,7 @@ export default function AdminSyncPage() {
                     type="button"
                     disabled={isMutating}
                     onClick={handleCancelPreview}
-                    className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold disabled:opacity-50 flex items-center gap-1 transition-all cursor-pointer"
+                    className="px-4 py-2 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] rounded-xl text-xs font-semibold disabled:opacity-50 flex items-center gap-1 transition-all cursor-pointer"
                   >
                     <IconX className="w-4 h-4" />
                     <span>Hủy bỏ (Không thay đổi)</span>
@@ -829,61 +829,61 @@ export default function AdminSyncPage() {
 
               {/* 6 Summary Metric Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-[#ECFDF3] border border-[#BFEAD2]">
-                  <div className="text-[#0F6B43] font-semibold text-[11px]">+ Thêm mới hợp lệ</div>
-                  <div className="text-lg font-extrabold text-[#0F6B43] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#E8FAEF] border border-[#9EE0BC]">
+                  <div className="text-[#0C5E3A] font-semibold text-[11px]">+ Thêm mới hợp lệ</div>
+                  <div className="text-lg font-extrabold text-[#0C5E3A] mt-0.5">
                     {diffReport.counts.addedCount} HS
                   </div>
-                  <div className="text-[10px] text-[#0F6B43]/80">
+                  <div className="text-[10px] text-[#0C5E3A]/80">
                     +{diffReport.counts.newClassesCount} lớp mới chờ gán khóa
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#EEF3FE] border border-[#CBD9FA]">
-                  <div className="text-[#3B62D6] font-semibold text-[11px]">↻ Cập nhật hồ sơ</div>
-                  <div className="text-lg font-extrabold text-[#3B62D6] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#E8F0FE] border border-[#BBD0FA]">
+                  <div className="text-[#2F54C6] font-semibold text-[11px]">↻ Cập nhật hồ sơ</div>
+                  <div className="text-lg font-extrabold text-[#2F54C6] mt-0.5">
                     {diffReport.counts.updatedCount} HS
                   </div>
-                  <div className="text-[10px] text-[#3B62D6]/80">Bảo toàn PIN & điểm</div>
+                  <div className="text-[10px] text-[#2F54C6]/80">Bảo toàn PIN & điểm</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
-                  <div className="text-[#525866] font-semibold text-[11px]">✓ Giữ nguyên (Khớp)</div>
-                  <div className="text-lg font-extrabold text-[#181C24] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1]">
+                  <div className="text-[#334155] font-semibold text-[11px]">✓ Giữ nguyên (Khớp)</div>
+                  <div className="text-lg font-extrabold text-[#0F172A] mt-0.5">
                     {diffReport.counts.unchangedCount} HS
                   </div>
-                  <div className="text-[10px] text-[#6B7280]">Không tạo bản ghi trùng</div>
+                  <div className="text-[10px] text-[#475569]">Không tạo bản ghi trùng</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#FEF7E6] border border-[#F6DF9F]">
-                  <div className="text-[#8F5B0A] font-semibold text-[11px]">⚠ Cần Admin đối chiếu</div>
-                  <div className="text-lg font-extrabold text-[#8F5B0A] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#FEF3D6] border border-[#EFD07E]">
+                  <div className="text-[#7D4E07] font-semibold text-[11px]">⚠ Cần Admin đối chiếu</div>
+                  <div className="text-lg font-extrabold text-[#7D4E07] mt-0.5">
                     {diffReport.counts.needsReviewCount} dòng
                   </div>
-                  <div className="text-[10px] text-[#8F5B0A]/80">Không tự gộp theo tên</div>
+                  <div className="text-[10px] text-[#7D4E07]/80">Không tự gộp theo tên</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
-                  <div className="text-[#525866] font-semibold text-[11px]">⊘ Bỏ qua theo quy tắc</div>
-                  <div className="text-lg font-extrabold text-[#525866] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1]">
+                  <div className="text-[#334155] font-semibold text-[11px]">⊘ Bỏ qua theo quy tắc</div>
+                  <div className="text-lg font-extrabold text-[#334155] mt-0.5">
                     {diffReport.counts.ignoredCount} dòng
                   </div>
-                  <div className="text-[10px] text-[#6B7280]">Ngoài ROB / Nghỉ / Đóng</div>
+                  <div className="text-[10px] text-[#475569]">Ngoài ROB / Nghỉ / Đóng</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#EFEAFD] border border-[#DDD3FA]">
-                  <div className="text-[#5B38B5] font-semibold text-[11px]">🛡 Vắng mặt (Bảo toàn)</div>
-                  <div className="text-lg font-extrabold text-[#5B38B5] mt-0.5">
+                <div className="p-3.5 rounded-xl bg-[#EAE2FD] border border-[#C9B6FA]">
+                  <div className="text-[#512DA8] font-semibold text-[11px]">🛡 Vắng mặt (Bảo toàn)</div>
+                  <div className="text-lg font-extrabold text-[#512DA8] mt-0.5">
                     {diffReport.counts.absentPreservedCount} HS
                   </div>
-                  <div className="text-[10px] text-[#5B38B5]/80">Không tự động xóa</div>
+                  <div className="text-[10px] text-[#512DA8]/80">Không tự động xóa</div>
                 </div>
               </div>
 
               {/* Warnings Banner if NeedsReview > 0 */}
               {diffReport.warnings.length > 0 && (
-                <div className="p-4 rounded-xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs flex items-start gap-2.5">
-                  <IconAlertTriangle className="w-5 h-5 shrink-0 text-[#8F5B0A] mt-0.5" />
+                <div className="p-4 rounded-xl bg-[#FEF3D6] border border-[#EFD07E] text-[#7D4E07] text-xs flex items-start gap-2.5">
+                  <IconAlertTriangle className="w-5 h-5 shrink-0 text-[#7D4E07] mt-0.5" />
                   <div className="space-y-1">
                     {diffReport.warnings.map((w, idx) => (
                       <div key={idx} className="font-semibold">
@@ -897,28 +897,28 @@ export default function AdminSyncPage() {
               {/* New Classes Waiting for Admin Course Assignment */}
               {diffReport.newClassesToCreate.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold text-[#5B38B5] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#512DA8] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#5B38B5]" />
                     <span>
                       Lớp ROB mới sẽ được tạo ở trạng thái chờ Admin gán khóa học ({diffReport.newClassesToCreate.length})
                     </span>
                   </h4>
-                  <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto bg-white">
+                  <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-4 py-2.5">Mã lớp mới</th>
                           <th className="px-4 py-2.5">Tên lớp mặc định</th>
                           <th className="px-4 py-2.5">Trạng thái gán khóa</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2]">
+                      <tbody className="divide-y divide-[#D5DDE8]">
                         {diffReport.newClassesToCreate.map((cls) => (
-                          <tr key={cls.code} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#5B38B5]">{cls.code}</td>
-                            <td className="px-4 py-2.5 font-medium text-[#181C24]">{cls.name}</td>
+                          <tr key={cls.code} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#512DA8]">{cls.code}</td>
+                            <td className="px-4 py-2.5 font-medium text-[#0F172A]">{cls.name}</td>
                             <td className="px-4 py-2.5">
-                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E]">
                                 Chờ Admin gán khóa 14 buổi
                               </span>
                             </td>
@@ -933,15 +933,15 @@ export default function AdminSyncPage() {
               {/* Needs Review Table (Identity Conflicts, Class Change, Unknown Status, Archived) */}
               {diffReport.needsReview.length > 0 && (
                 <div>
-                  <h4 className="text-xs font-bold text-[#8F5B0A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#7D4E07] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#8F5B0A]" />
                     <span>
                       Danh sách Cần Admin Đối Chiếu Thủ Công — Giữ nguyên hồ sơ hiện tại ({diffReport.needsReview.length})
                     </span>
                   </h4>
-                  <div className="border border-[#F6DF9F] rounded-2xl overflow-x-auto bg-white">
+                  <div className="border border-[#EFD07E] rounded-2xl overflow-x-auto bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#FEF7E6] text-[#8F5B0A] font-bold border-b border-[#F6DF9F] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#FEF3D6] text-[#7D4E07] font-bold border-b border-[#EFD07E] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-4 py-2.5">Mã ID nguồn</th>
                           <th className="px-4 py-2.5">Họ và tên</th>
@@ -950,16 +950,16 @@ export default function AdminSyncPage() {
                           <th className="px-4 py-2.5">Lý do dừng chờ Admin đối chiếu</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2]">
+                      <tbody className="divide-y divide-[#D5DDE8]">
                         {diffReport.needsReview.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#8F5B0A]">{item.id}</td>
-                            <td className="px-4 py-2.5 font-semibold text-[#181C24]">{item.name}</td>
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#525866]">{item.classCode}</td>
-                            <td className="px-4 py-2.5 text-[#525866]">
+                          <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#7D4E07]">{item.id}</td>
+                            <td className="px-4 py-2.5 font-semibold text-[#0F172A]">{item.name}</td>
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#334155]">{item.classCode}</td>
+                            <td className="px-4 py-2.5 text-[#334155]">
                               {item.status} / {item.classStatus}
                             </td>
-                            <td className="px-4 py-2.5 text-[#8F5B0A] font-medium">{item.reason}</td>
+                            <td className="px-4 py-2.5 text-[#7D4E07] font-medium">{item.reason}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -970,18 +970,18 @@ export default function AdminSyncPage() {
 
               {/* Added Students Table */}
               <div>
-                <h4 className="text-xs font-bold text-[#0F6B43] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold text-[#0C5E3A] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#0F6B43]" />
                   <span>Học sinh mới hợp lệ cần thêm ({diffReport.added.length})</span>
                 </h4>
                 {diffReport.added.length === 0 ? (
-                  <div className="p-3.5 rounded-xl border border-[#E5E7EB] bg-[#F6F7F9] text-xs text-[#6B7280]">
+                  <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] text-xs text-[#475569]">
                     Không có học sinh mới cần thêm trong lượt xem trước này (0 bản ghi mới).
                   </div>
                 ) : (
-                  <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto bg-white">
+                  <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-4 py-2.5">Mã học sinh nguồn (ID)</th>
                           <th className="px-4 py-2.5">Họ và tên</th>
@@ -989,14 +989,14 @@ export default function AdminSyncPage() {
                           <th className="px-4 py-2.5">Hành động dự kiến</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2]">
+                      <tbody className="divide-y divide-[#D5DDE8]">
                         {diffReport.added.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#3B62D6]">{item.id}</td>
-                            <td className="px-4 py-2.5 font-semibold text-[#181C24]">{item.name}</td>
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#525866]">{item.classCode}</td>
+                          <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#2F54C6]">{item.id}</td>
+                            <td className="px-4 py-2.5 font-semibold text-[#0F172A]">{item.name}</td>
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#334155]">{item.classCode}</td>
                             <td className="px-4 py-2.5">
-                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                                 {item.action}
                               </span>
                             </td>
@@ -1010,18 +1010,18 @@ export default function AdminSyncPage() {
 
               {/* Updated Students Table */}
               <div>
-                <h4 className="text-xs font-bold text-[#3B62D6] uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#3B62D6]" />
+                <h4 className="text-xs font-bold text-[#2F54C6] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#2F54C6]" />
                   <span>Hồ sơ hiện có cần cập nhật ({diffReport.updated.length})</span>
                 </h4>
                 {diffReport.updated.length === 0 ? (
-                  <div className="p-3.5 rounded-xl border border-[#E5E7EB] bg-[#F6F7F9] text-xs text-[#6B7280]">
+                  <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9] text-xs text-[#475569]">
                     Không có hồ sơ hiện có nào thay đổi thông tin (0 cập nhật).
                   </div>
                 ) : (
-                  <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto bg-white">
+                  <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-4 py-2.5">Mã ID</th>
                           <th className="px-4 py-2.5">Họ tên hiện tại</th>
@@ -1030,14 +1030,14 @@ export default function AdminSyncPage() {
                           <th className="px-4 py-2.5">Hành động</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2]">
+                      <tbody className="divide-y divide-[#D5DDE8]">
                         {diffReport.updated.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-4 py-2.5 font-mono font-bold text-[#3B62D6]">{item.id}</td>
-                            <td className="px-4 py-2.5 text-[#6B7280]">{item.previousName}</td>
-                            <td className="px-4 py-2.5 font-bold text-[#181C24]">{item.name}</td>
-                            <td className="px-4 py-2.5 font-mono text-[#525866]">{item.classCode}</td>
-                            <td className="px-4 py-2.5 text-[#3B62D6] font-medium">{item.action}</td>
+                          <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-4 py-2.5 font-mono font-bold text-[#2F54C6]">{item.id}</td>
+                            <td className="px-4 py-2.5 text-[#475569]">{item.previousName}</td>
+                            <td className="px-4 py-2.5 font-bold text-[#0F172A]">{item.name}</td>
+                            <td className="px-4 py-2.5 font-mono text-[#334155]">{item.classCode}</td>
+                            <td className="px-4 py-2.5 text-[#2F54C6] font-medium">{item.action}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1049,23 +1049,23 @@ export default function AdminSyncPage() {
               {/* Unchanged & Absent Preserved Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div>
-                  <h4 className="text-xs font-bold text-[#525866] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#334155] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#6B7280]" />
                     <span>Hồ sơ đang học không thay đổi ({diffReport.unchanged.length})</span>
                   </h4>
-                  <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto max-h-48 bg-white">
+                  <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto max-h-48 bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-3.5 py-2">Mã ID</th>
                           <th className="px-3.5 py-2">Họ tên</th>
                           <th className="px-3.5 py-2">Lớp</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2] text-[#525866]">
+                      <tbody className="divide-y divide-[#D5DDE8] text-[#334155]">
                         {diffReport.unchanged.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-3.5 py-2 font-mono font-semibold text-[#181C24]">{item.id}</td>
+                          <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-3.5 py-2 font-mono font-semibold text-[#0F172A]">{item.id}</td>
                             <td className="px-3.5 py-2">{item.name}</td>
                             <td className="px-3.5 py-2 font-mono">{item.classCode}</td>
                           </tr>
@@ -1076,25 +1076,25 @@ export default function AdminSyncPage() {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold text-[#5B38B5] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#512DA8] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#5B38B5]" />
                     <span>Hồ sơ vắng mặt trong lần đọc — Bảo toàn, không xóa ({diffReport.absentPreserved.length})</span>
                   </h4>
-                  <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto max-h-48 bg-white">
+                  <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto max-h-48 bg-white">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                      <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                         <tr>
                           <th className="px-3.5 py-2">Mã ID</th>
                           <th className="px-3.5 py-2">Họ tên</th>
                           <th className="px-3.5 py-2">Cam kết bảo toàn</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEF2] text-[#525866]">
+                      <tbody className="divide-y divide-[#D5DDE8] text-[#334155]">
                         {diffReport.absentPreserved.map((item) => (
-                          <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                            <td className="px-3.5 py-2 font-mono font-semibold text-[#5B38B5]">{item.id}</td>
-                            <td className="px-3.5 py-2 text-[#181C24]">{item.name}</td>
-                            <td className="px-3.5 py-2 text-[#5B38B5]">{item.note}</td>
+                          <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                            <td className="px-3.5 py-2 font-mono font-semibold text-[#512DA8]">{item.id}</td>
+                            <td className="px-3.5 py-2 text-[#0F172A]">{item.name}</td>
+                            <td className="px-3.5 py-2 text-[#512DA8]">{item.note}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1105,13 +1105,13 @@ export default function AdminSyncPage() {
 
               {/* Ignored / Filtered Out Table */}
               <div>
-                <h4 className="text-xs font-bold text-[#525866] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <h4 className="text-xs font-bold text-[#334155] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-[#6B7280]" />
                   <span>Dòng bị bỏ qua theo quy tắc lọc ROB & trạng thái nghỉ/đóng lớp ({diffReport.ignored.length})</span>
                 </h4>
-                <div className="border border-[#E5E7EB] rounded-2xl overflow-x-auto max-h-60 bg-white">
+                <div className="border border-[#CBD5E1] rounded-2xl overflow-x-auto max-h-60 bg-white">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+                    <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
                       <tr>
                         <th className="px-4 py-2.5">Mã</th>
                         <th className="px-4 py-2.5">Tên</th>
@@ -1120,16 +1120,16 @@ export default function AdminSyncPage() {
                         <th className="px-4 py-2.5">Lý do bỏ qua</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEEF2] text-[#525866]">
+                    <tbody className="divide-y divide-[#D5DDE8] text-[#334155]">
                       {diffReport.ignored.map((item) => (
-                        <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
+                        <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
                           <td className="px-4 py-2.5 font-mono">{item.id}</td>
                           <td className="px-4 py-2.5">{item.name}</td>
                           <td className="px-4 py-2.5 font-mono">{item.classCode}</td>
                           <td className="px-4 py-2.5">
                             {item.status} / {item.classStatus}
                           </td>
-                          <td className="px-4 py-2.5 text-[#B42318] font-medium">{item.reason}</td>
+                          <td className="px-4 py-2.5 text-[#A51D14] font-medium">{item.reason}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1138,8 +1138,8 @@ export default function AdminSyncPage() {
               </div>
 
               {/* Safety Commitments */}
-              <div className="p-4 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] text-[11px] text-[#525866] space-y-1">
-                <span className="font-bold text-[#181C24] block">Cam kết an toàn đồng bộ Mốc 4:</span>
+              <div className="p-4 bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] text-[11px] text-[#334155] space-y-1">
+                <span className="font-bold text-[#0F172A] block">Cam kết an toàn đồng bộ Mốc 4:</span>
                 <div>• Đồng bộ KHÔNG tự động cấp mã PIN và KHÔNG tạo/tải tệp CSV PIN (việc cấp PIN thực hiện riêng tại trang Quản lý Lớp &amp; Học sinh).</div>
                 <div>• Đồng bộ KHÔNG tự xóa các học sinh vắng mặt trong lần đọc này ({diffReport.counts.absentPreservedCount} hồ sơ vắng mặt được giữ nguyên).</div>
                 <div>• Không hợp nhất học sinh theo tên; không tự mở khóa tài khoản đã lưu trữ; không ghi đè mật khẩu, mã PIN hay điểm bài học bằng các trường nguồn không liên quan.</div>
@@ -1151,35 +1151,35 @@ export default function AdminSyncPage() {
 
       {/* TAB 2: Real Teaching Source */}
       {activeTab === 'real_source' && (
-        <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] space-y-6">
+        <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] space-y-6">
           <div className="flex items-start gap-4">
-            <div className="p-3.5 bg-[#F6F7F9] text-[#1F2430] border border-[#E5E7EB] rounded-2xl shrink-0">
+            <div className="p-3.5 bg-[#F1F5F9] text-[#1F2430] border border-[#CBD5E1] rounded-2xl shrink-0">
               <IconShield className="w-7 h-7" />
             </div>
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                   Đồng bộ Chính thức (Có Xem Trước &amp; Xác Nhận)
                 </span>
                 {!isLiveMode && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E]">
                     Chỉ đọc — Không ghi dữ liệu thật vào TEST (Chờ Mốc 6)
                   </span>
                 )}
               </div>
-              <h3 className="text-base sm:text-lg font-extrabold text-[#181C24] tracking-tight">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] tracking-tight">
                 Đồng bộ danh sách từ trang Teaching MindX của bạn
               </h3>
-              <p className="text-xs sm:text-[13px] text-[#525866] leading-relaxed">
+              <p className="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
                 Hỗ trợ đồng bộ tất cả các lớp Lập trình (JSB, JSA, JSI, CSB, CSA, CSI, C4K, PT...) và Robotics (ROB), hoặc lọc riêng từng mã lớp (ví dụ: VT-JSB16). Giữ nguyên mã PIN và điểm số hiện có của học sinh, đồng thời dừng lại báo Admin kiểm tra nếu phát hiện học sinh đổi lớp hoặc trùng tên.
               </p>
               {!isLiveMode && (
-                <ul className="list-disc list-inside text-xs text-[#525866] space-y-1 pl-1">
+                <ul className="list-disc list-inside text-xs text-[#334155] space-y-1 pl-1">
                   <li>
-                    <strong className="text-[#181C24]">Không hỏi mật khẩu hay cookie:</strong> Ứng dụng không bao giờ yêu cầu, lưu trữ hoặc gửi mật khẩu/cookie của Teaching lên bất kỳ máy chủ nào.
+                    <strong className="text-[#0F172A]">Không hỏi mật khẩu hay cookie:</strong> Ứng dụng không bao giờ yêu cầu, lưu trữ hoặc gửi mật khẩu/cookie của Teaching lên bất kỳ máy chủ nào.
                   </li>
                   <li>
-                    <strong className="text-[#181C24]">Không cần F12, JSON hay lệnh Terminal:</strong> Owner chỉ tự đăng nhập Teaching bình thường trên Chrome và bấm nút giao diện/tiện ích dấu trang đã kiểm tra.
+                    <strong className="text-[#0F172A]">Không cần F12, JSON hay lệnh Terminal:</strong> Owner chỉ tự đăng nhập Teaching bình thường trên Chrome và bấm nút giao diện/tiện ích dấu trang đã kiểm tra.
                   </li>
                 </ul>
               )}
@@ -1189,13 +1189,13 @@ export default function AdminSyncPage() {
           {/* Direct Webapp-to-Teaching Probe & Aggregate Preview Verification (Test/Diagnostic mode only) */}
           {!isLiveMode && (
             <>
-              <div className="p-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-4">
+              <div className="p-5 bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h4 className="text-sm font-extrabold text-[#181C24] tracking-tight">
+                    <h4 className="text-sm font-extrabold text-[#0F172A] tracking-tight">
                       Bước 1: Kiểm tra đọc từ trình duyệt &amp; Xem mẫu báo cáo tổng hợp Mốc 4
                     </h4>
-                    <p className="text-xs text-[#525866] mt-0.5">
+                    <p className="text-xs text-[#334155] mt-0.5">
                       Kiểm chứng quy tắc cùng nguồn (Same-Origin Policy / CORS) ngay trên trình duyệt hoặc xem định dạng báo cáo tổng hợp Mốc 4 (0 dữ liệu cá nhân).
                     </p>
                   </div>
@@ -1211,7 +1211,7 @@ export default function AdminSyncPage() {
                       type="button"
                       disabled={isLoadingSampleAggregate}
                       onClick={handlePreviewAggregateOnlyDemo}
-                      className="px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
+                      className="px-4 py-2 bg-[#2F54C6] hover:bg-[#2443A3] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-pointer"
                     >
                       {isLoadingSampleAggregate
                         ? 'Đang tạo mẫu...'
@@ -1223,77 +1223,77 @@ export default function AdminSyncPage() {
                 {liveProbeResult && (
                   <div
                     role="alert"
-                    className="p-4 rounded-2xl bg-[#FEF7E6] border border-[#F6DF9F] text-[#8F5B0A] text-xs space-y-1.5"
+                    className="p-4 rounded-2xl bg-[#FEF3D6] border border-[#EFD07E] text-[#7D4E07] text-xs space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-extrabold text-[#8F5B0A]">
+                      <span className="font-extrabold text-[#7D4E07]">
                         ⚠ {liveProbeResult.title} ({liveProbeResult.code})
                       </span>
-                      <span className="font-mono text-[10px] text-[#8F5B0A]/80">{liveProbeResult.timestamp}</span>
+                      <span className="font-mono text-[10px] text-[#7D4E07]/80">{liveProbeResult.timestamp}</span>
                     </div>
                     <p className="leading-relaxed">{liveProbeResult.message}</p>
                   </div>
                 )}
 
                 {sampleAggregatePreview && (
-                  <div className="p-4 rounded-2xl bg-[#ECFDF3] border border-[#BFEAD2] text-xs space-y-3">
+                  <div className="p-4 rounded-2xl bg-[#E8FAEF] border border-[#9EE0BC] text-xs space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-extrabold text-[#0F6B43]">
+                      <span className="font-extrabold text-[#0C5E3A]">
                         ✓ MẪU ĐỊNH DẠNG BÁO CÁO TỔNG HỢP MỐC 4 (MINH HỌA BẰNG DỮ LIỆU GIẢ — CHỈ CÓ CON SỐ, KHÔNG LƯU TÊN/MÃ HỌC SINH)
                       </span>
-                      <span className="px-2 py-0.5 rounded-lg bg-white text-[#0F6B43] border border-[#BFEAD2] font-mono font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded-lg bg-white text-[#0C5E3A] border border-[#9EE0BC] font-mono font-bold text-[10px]">
                         Nguồn mẫu: dữ liệu giả (Synthetic Fixture) • piiStoredOrSent: false • realApplyAllowedInM4: false
                       </span>
                     </div>
-                    <p className="text-[#0F6B43]">
+                    <p className="text-[#0C5E3A]">
                       {sampleAggregatePreview.message} (Lưu ý: Đây là bản minh họa cấu trúc báo cáo tổng hợp từ dữ liệu giả. Để đọc phiên Teaching thật, vui lòng bấm dấu trang cục bộ ở Bước 2 ngay trên tab Teaching đã đăng nhập).
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Số trang đã đọc hết</div>
-                        <div className="text-sm font-extrabold text-[#181C24] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Số trang đã đọc hết</div>
+                        <div className="text-sm font-extrabold text-[#0F172A] mt-0.5">
                           {sampleAggregatePreview.pagesRead} trang (cỡ {sampleAggregatePreview.pageLength})
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Tổng bản ghi (Total / Filtered)</div>
-                        <div className="text-sm font-extrabold text-[#181C24] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Tổng bản ghi (Total / Filtered)</div>
+                        <div className="text-sm font-extrabold text-[#0F172A] mt-0.5">
                           {sampleAggregatePreview.recordsTotal} / {sampleAggregatePreview.recordsFiltered}
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Số dòng trang cuối / Mã ID duy nhất</div>
-                        <div className="text-sm font-extrabold text-[#181C24] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Số dòng trang cuối / Mã ID duy nhất</div>
+                        <div className="text-sm font-extrabold text-[#0F172A] mt-0.5">
                           {sampleAggregatePreview.lastPageRowCount ?? 0} dòng / {sampleAggregatePreview.uniqueIdCount} mã
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Dòng lớp ROB / Ngoài ROB</div>
-                        <div className="text-sm font-extrabold text-[#181C24] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Dòng lớp ROB / Ngoài ROB</div>
+                        <div className="text-sm font-extrabold text-[#0F172A] mt-0.5">
                           {sampleAggregatePreview.robClassRowCount} / {sampleAggregatePreview.nonRobClassRowCount}
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Hợp lệ (ROB + Đang học + Running)</div>
-                        <div className="text-sm font-extrabold text-[#0F6B43] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Hợp lệ (ROB + Đang học + Running)</div>
+                        <div className="text-sm font-extrabold text-[#0C5E3A] mt-0.5">
                           {sampleAggregatePreview.eligibleActiveRobCount} học sinh
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Bỏ qua (Nghỉ / Đóng lớp)</div>
-                        <div className="text-sm font-extrabold text-[#525866] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Bỏ qua (Nghỉ / Đóng lớp)</div>
+                        <div className="text-sm font-extrabold text-[#334155] mt-0.5">
                           {sampleAggregatePreview.inactiveStatusRowCount} dòng
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Trạng thái lạ cần xem xét</div>
-                        <div className="text-sm font-extrabold text-[#8F5B0A] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Trạng thái lạ cần xem xét</div>
+                        <div className="text-sm font-extrabold text-[#7D4E07] mt-0.5">
                           {sampleAggregatePreview.unknownStatusRowCount} dòng
                         </div>
                       </div>
-                      <div className="p-3 bg-white rounded-xl border border-[#E5E7EB]">
-                        <div className="text-[10px] text-[#6B7280]">Trùng tên khác mã ID cần đối chiếu</div>
-                        <div className="text-sm font-extrabold text-[#8F5B0A] mt-0.5">
+                      <div className="p-3 bg-white rounded-xl border border-[#CBD5E1]">
+                        <div className="text-[10px] text-[#475569]">Trùng tên khác mã ID cần đối chiếu</div>
+                        <div className="text-sm font-extrabold text-[#7D4E07] mt-0.5">
                           {sampleAggregatePreview.sameNameDifferentIdCount} dòng
                         </div>
                       </div>
@@ -1302,24 +1302,24 @@ export default function AdminSyncPage() {
                 )}
               </div>
 
-              <div className="p-5 bg-[#EEF3FE]/55 rounded-2xl border border-[#CBD9FA] text-xs text-[#525866] space-y-3">
+              <div className="p-5 bg-[#E8F0FE]/55 rounded-2xl border border-[#BBD0FA] text-xs text-[#334155] space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white text-[#3B62D6] border border-[#CBD9FA] inline-block mb-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white text-[#2F54C6] border border-[#BBD0FA] inline-block mb-1.5">
                       Tiện ích Cục bộ Mốc 1 &amp; Mốc 4 [Chỉ đọc trên tab Teaching của Owner]
                     </span>
-                    <h4 className="text-sm font-extrabold text-[#181C24] tracking-tight">
+                    <h4 className="text-sm font-extrabold text-[#0F172A] tracking-tight">
                       Bước 2: Mở Hướng dẫn &amp; Nút Dấu trang Đọc thử toàn bộ phân trang trên Teaching
                     </h4>
-                    <p className="text-xs text-[#525866] mt-0.5">
-                      Khi Owner đang mở tab <code className="font-mono font-semibold text-[#181C24]">https://teachingmindx.top/hocsinh.php</code> đã đăng nhập, bấm dấu trang cục bộ để đọc kiểm tra hết các trang DataTables và hiển thị báo cáo số lượng tổng hợp ngay tại chỗ.
+                    <p className="text-xs text-[#334155] mt-0.5">
+                      Khi Owner đang mở tab <code className="font-mono font-semibold text-[#0F172A]">https://teachingmindx.top/hocsinh.php</code> đã đăng nhập, bấm dấu trang cục bộ để đọc kiểm tra hết các trang DataTables và hiển thị báo cáo số lượng tổng hợp ngay tại chỗ.
                     </p>
                   </div>
                   <a
                     href="/teaching-readonly/index.html"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-4 py-2 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap"
+                    className="inline-flex items-center justify-center px-4 py-2 bg-[#2F54C6] hover:bg-[#2443A3] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap"
                   >
                     Mở Hướng dẫn Tiện ích ↗
                   </a>
@@ -1329,30 +1329,30 @@ export default function AdminSyncPage() {
           )}
 
           {/* Official PROD Real Teaching Sync Card */}
-          <div className="p-5 sm:p-6 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] text-xs text-[#525866] space-y-4">
+          <div className="p-5 sm:p-6 bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] text-xs text-[#334155] space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <h4 className="text-sm font-extrabold text-[#181C24] tracking-tight">
+                <h4 className="text-sm font-extrabold text-[#0F172A] tracking-tight">
                   Các bước đồng bộ Danh sách Lớp Học &amp; Học sinh từ Teaching
                 </h4>
-                <p className="text-xs text-[#525866] leading-relaxed">
-                  <strong className="text-[#181C24]">Bước 1:</strong> Kéo nút xanh{' '}
-                  <strong className="text-[#181C24]">&ldquo;⚡ Đọc Teaching &amp; Tải Snapshot Đồng Bộ&rdquo;</strong> lên thanh Dấu trang (Bookmarks Bar) của Chrome, mở trang{' '}
+                <p className="text-xs text-[#334155] leading-relaxed">
+                  <strong className="text-[#0F172A]">Bước 1:</strong> Kéo nút xanh{' '}
+                  <strong className="text-[#0F172A]">&ldquo;⚡ Đọc Teaching &amp; Tải Snapshot Đồng Bộ&rdquo;</strong> lên thanh Dấu trang (Bookmarks Bar) của Chrome, mở trang{' '}
                   <a
                     href="https://teachingmindx.top/hocsinh.php"
                     target="_blank"
                     rel="opener"
-                    className="font-mono font-semibold text-[#3B62D6] hover:text-[#2F50B5] underline underline-offset-2"
+                    className="font-mono font-semibold text-[#2F54C6] hover:text-[#2F50B5] underline underline-offset-2"
                   >
                     teachingmindx.top/hocsinh.php ↗
                   </a>{' '}
                   đã đăng nhập rồi bấm dấu trang để đọc danh sách.<br />
-                  <strong className="text-[#181C24]">Bước 2:</strong> Chọn tệp{' '}
-                  <code className="font-mono font-semibold text-[#181C24] bg-white px-1.5 py-0.5 rounded border border-[#E5E7EB]">
+                  <strong className="text-[#0F172A]">Bước 2:</strong> Chọn tệp{' '}
+                  <code className="font-mono font-semibold text-[#0F172A] bg-white px-1.5 py-0.5 rounded border border-[#CBD5E1]">
                     teaching-snapshot.json
                   </code>{' '}
                   vừa tải về (hoặc nhận tự động) để kiểm tra danh sách chênh lệch rồi bấm{' '}
-                  <strong className="text-[#181C24]">Xác nhận Áp dụng Danh sách Thật</strong>.
+                  <strong className="text-[#0F172A]">Xác nhận Áp dụng Danh sách Thật</strong>.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1368,12 +1368,12 @@ export default function AdminSyncPage() {
                       'Hãy kéo nút này thả lên thanh Dấu trang (Bookmarks Bar) của Chrome, sau đó bấm vào dấu trang khi đang ở tab https://teachingmindx.top/hocsinh.php!'
                     );
                   }}
-                  className="px-4 py-2.5 bg-[#3B62D6] hover:bg-[#2F50B5] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-grab"
+                  className="px-4 py-2.5 bg-[#2F54C6] hover:bg-[#2443A3] text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] cursor-grab"
                   title="Kéo thả nút này lên thanh Dấu trang (Bookmarks Bar) của Chrome"
                 >
                   ⚡ Đọc Teaching &amp; Tải Snapshot Đồng Bộ
                 </a>
-                <label className="px-4 py-2.5 bg-white hover:bg-[#FAFBFC] hover:border-[#D1D5DB] text-[#181C24] border border-[#E5E7EB] rounded-xl text-xs font-semibold shadow-[0_1px_2px_rgba(24,28,36,0.04)] transition-all cursor-pointer">
+                <label className="px-4 py-2.5 bg-white hover:bg-[#F1F5F9] hover:border-[#94A3B8] text-[#0F172A] border border-[#CBD5E1] rounded-xl text-xs font-semibold shadow-[0_2px_8px_rgba(15,23,42,0.06)] transition-all cursor-pointer">
                   <span>{isLoadingRealPreview ? 'Đang đọc...' : '📂 Chọn tệp Snapshot (.json) để Xem trước'}</span>
                   <input
                     type="file"
@@ -1387,9 +1387,9 @@ export default function AdminSyncPage() {
             </div>
 
             {/* Bộ lọc nhóm lớp & mã lớp cụ thể khi đồng bộ từ Teaching */}
-            <div className="p-4 bg-white rounded-2xl border border-[#E5E7EB] grid grid-cols-1 md:grid-cols-2 gap-3.5 items-end">
+            <div className="p-4 bg-white rounded-2xl border border-[#CBD5E1] grid grid-cols-1 md:grid-cols-2 gap-3.5 items-end">
               <div>
-                <label htmlFor="real-sync-filter-mode" className="block text-[11px] font-bold text-[#181C24] mb-1.5">
+                <label htmlFor="real-sync-filter-mode" className="block text-[11px] font-bold text-[#0F172A] mb-1.5">
                   Nhóm lớp cần đồng bộ:
                 </label>
                 <select
@@ -1408,14 +1408,14 @@ export default function AdminSyncPage() {
                       );
                     }
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-xs font-semibold text-[#181C24] focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#2F54C6] focus:ring-4 focus:ring-[#3B62D6]/10 transition-all"
                 >
                   <option value="all_classes">Tất cả lớp Lập trình &amp; Robotics (JSB, JSA, JSI, CSB, CSA, CSI, C4K, PT, ROB...)</option>
                   <option value="include_rob">Chỉ lấy các lớp Robotics (ROB)</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="real-sync-target-class-code" className="block text-[11px] font-bold text-[#181C24] mb-1.5">
+                <label htmlFor="real-sync-target-class-code" className="block text-[11px] font-bold text-[#0F172A] mb-1.5">
                   Lọc riêng 1 mã lớp cụ thể (tùy chọn — VD: VT-JSB16):
                 </label>
                 <div className="flex items-center gap-2">
@@ -1437,7 +1437,7 @@ export default function AdminSyncPage() {
                         );
                       }
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] bg-white text-xs font-mono font-semibold text-[#181C24] uppercase placeholder:normal-case placeholder:font-sans placeholder:text-[#6B7280] focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-mono font-semibold text-[#0F172A] uppercase placeholder:normal-case placeholder:font-sans placeholder:text-[#475569] focus:outline-none focus:border-[#2F54C6] focus:ring-4 focus:ring-[#3B62D6]/10 transition-all"
                   />
                   {realTargetClassCode && (
                     <button
@@ -1453,7 +1453,7 @@ export default function AdminSyncPage() {
                           );
                         }
                       }}
-                      className="px-3 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] text-xs font-semibold shrink-0 transition-all cursor-pointer"
+                      className="px-3 py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] text-xs font-semibold shrink-0 transition-all cursor-pointer"
                     >
                       Xóa lọc
                     </button>
@@ -1466,14 +1466,14 @@ export default function AdminSyncPage() {
               <div
                 className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 ${
                   realStatusMessage.isError
-                    ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
-                    : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
+                    ? 'bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14]'
+                    : 'bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A]'
                 }`}
               >
                 {realStatusMessage.isError ? (
-                  <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+                  <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#A51D14]" />
                 ) : (
-                  <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6B43]" />
+                  <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0C5E3A]" />
                 )}
                 <span className="font-semibold leading-relaxed">{realStatusMessage.text}</span>
               </div>
@@ -1482,9 +1482,9 @@ export default function AdminSyncPage() {
             {realAbortError && (
               <div
                 role="alert"
-                className="p-4 rounded-2xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs space-y-1.5"
+                className="p-4 rounded-2xl bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] text-xs space-y-1.5"
               >
-                <div className="font-extrabold text-[#B42318]">
+                <div className="font-extrabold text-[#A51D14]">
                   ✕ ĐÃ DỪNG LƯỢT ĐỌC DO DỮ LIỆU CHƯA ĐỒNG NHẤT ({realAbortError.code}) — CHƯA LƯU THAY ĐỔI
                 </div>
                 <p>{realAbortError.message}</p>
@@ -1492,18 +1492,18 @@ export default function AdminSyncPage() {
             )}
 
             {realDiffReport && !realAbortError && !isLoadingRealPreview && (
-              <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] p-5 sm:p-6 space-y-5">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-[#ECEEF2] gap-3">
+              <div className="bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] p-5 sm:p-6 space-y-5">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-[#D5DDE8] gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold text-sm text-[#181C24] tracking-tight">
+                      <span className="font-extrabold text-sm text-[#0F172A] tracking-tight">
                         Báo cáo Xem trước Chênh lệch Danh sách Thật
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                         {realSnapshotSourceLabel || 'Snapshot Teaching'} • {realDiffReport.pagination.pagesRead} trang ({realDiffReport.pagination.recordsFiltered} dòng)
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#525866] mt-1">
+                    <p className="text-[11px] text-[#334155] mt-1">
                       Kiểm tra danh sách lớp mới, học sinh thêm mới và các trường hợp cần đối chiếu trước khi lưu.
                     </p>
                   </div>
@@ -1512,7 +1512,7 @@ export default function AdminSyncPage() {
                       type="button"
                       disabled={isMutating}
                       onClick={handleCancelRealPreview}
-                      className="px-3.5 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl text-xs font-semibold disabled:opacity-50 transition-all cursor-pointer"
+                      className="px-3.5 py-2 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] rounded-xl text-xs font-semibold disabled:opacity-50 transition-all cursor-pointer"
                     >
                       Hủy xem trước thật
                     </button>
@@ -1530,39 +1530,39 @@ export default function AdminSyncPage() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-                  <div className="p-3 rounded-xl bg-[#ECFDF3] border border-[#BFEAD2]">
-                    <div className="text-[#0F6B43] font-semibold text-[10px]">+ Thêm mới</div>
-                    <div className="text-base font-extrabold text-[#0F6B43] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#E8FAEF] border border-[#9EE0BC]">
+                    <div className="text-[#0C5E3A] font-semibold text-[10px]">+ Thêm mới</div>
+                    <div className="text-base font-extrabold text-[#0C5E3A] mt-0.5">
                       {realDiffReport.counts.addedCount} HS (+{realDiffReport.counts.newClassesCount} lớp)
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#EEF3FE] border border-[#CBD9FA]">
-                    <div className="text-[#3B62D6] font-semibold text-[10px]">↻ Cập nhật tên</div>
-                    <div className="text-base font-extrabold text-[#3B62D6] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#E8F0FE] border border-[#BBD0FA]">
+                    <div className="text-[#2F54C6] font-semibold text-[10px]">↻ Cập nhật tên</div>
+                    <div className="text-base font-extrabold text-[#2F54C6] mt-0.5">
                       {realDiffReport.counts.updatedCount} HS
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
-                    <div className="text-[#525866] font-semibold text-[10px]">✓ Giữ nguyên</div>
-                    <div className="text-base font-extrabold text-[#181C24] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1]">
+                    <div className="text-[#334155] font-semibold text-[10px]">✓ Giữ nguyên</div>
+                    <div className="text-base font-extrabold text-[#0F172A] mt-0.5">
                       {realDiffReport.counts.unchangedCount} HS
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#FEF7E6] border border-[#F6DF9F]">
-                    <div className="text-[#8F5B0A] font-semibold text-[10px]">⚠ Cần Admin đối chiếu</div>
-                    <div className="text-base font-extrabold text-[#8F5B0A] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#FEF3D6] border border-[#EFD07E]">
+                    <div className="text-[#7D4E07] font-semibold text-[10px]">⚠ Cần Admin đối chiếu</div>
+                    <div className="text-base font-extrabold text-[#7D4E07] mt-0.5">
                       {realDiffReport.counts.needsReviewCount} dòng
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#F6F7F9] border border-[#E5E7EB]">
-                    <div className="text-[#525866] font-semibold text-[10px]">⊘ Bỏ qua ngoài bộ lọc/nghỉ</div>
-                    <div className="text-base font-extrabold text-[#525866] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#F1F5F9] border border-[#CBD5E1]">
+                    <div className="text-[#334155] font-semibold text-[10px]">⊘ Bỏ qua ngoài bộ lọc/nghỉ</div>
+                    <div className="text-base font-extrabold text-[#334155] mt-0.5">
                       {realDiffReport.counts.ignoredCount} dòng
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#EFEAFD] border border-[#DDD3FA]">
-                    <div className="text-[#5B38B5] font-semibold text-[10px]">🛡 Vắng mặt bảo toàn</div>
-                    <div className="text-base font-extrabold text-[#5B38B5] mt-0.5">
+                  <div className="p-3 rounded-xl bg-[#EAE2FD] border border-[#C9B6FA]">
+                    <div className="text-[#512DA8] font-semibold text-[10px]">🛡 Vắng mặt bảo toàn</div>
+                    <div className="text-base font-extrabold text-[#512DA8] mt-0.5">
                       {realDiffReport.counts.absentPreservedCount} HS
                     </div>
                   </div>
@@ -1570,14 +1570,14 @@ export default function AdminSyncPage() {
 
                 {realDiffReport.newClassesToCreate.length > 0 && (
                   <div className="pt-2">
-                    <div className="text-xs font-bold text-[#5B38B5] mb-2">
+                    <div className="text-xs font-bold text-[#512DA8] mb-2">
                       Lớp mới sẽ được tạo ({realDiffReport.newClassesToCreate.length}):
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {realDiffReport.newClassesToCreate.map((cls) => (
                         <span
                           key={cls.code}
-                          className="px-2.5 py-1 rounded-lg bg-[#EFEAFD] border border-[#DDD3FA] text-[#5B38B5] font-mono font-bold text-xs"
+                          className="px-2.5 py-1 rounded-lg bg-[#EAE2FD] border border-[#C9B6FA] text-[#512DA8] font-mono font-bold text-xs"
                         >
                           {cls.code}
                         </span>
@@ -1588,12 +1588,12 @@ export default function AdminSyncPage() {
 
                 {realDiffReport.needsReview.length > 0 && (
                   <div className="pt-2">
-                    <div className="text-xs font-bold text-[#8F5B0A] mb-2">
+                    <div className="text-xs font-bold text-[#7D4E07] mb-2">
                       Cần Admin kiểm tra thủ công ({realDiffReport.needsReview.length}):
                     </div>
-                    <div className="border border-[#F6DF9F] rounded-2xl overflow-x-auto max-h-48 bg-white">
+                    <div className="border border-[#EFD07E] rounded-2xl overflow-x-auto max-h-48 bg-white">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#FEF7E6] text-[#8F5B0A] font-bold border-b border-[#F6DF9F] uppercase tracking-wider text-[11px]">
+                        <thead className="bg-[#FEF3D6] text-[#7D4E07] font-bold border-b border-[#EFD07E] uppercase tracking-wider text-[11px]">
                           <tr>
                             <th className="px-3.5 py-2">Mã HS</th>
                             <th className="px-3.5 py-2">Họ và tên</th>
@@ -1601,13 +1601,13 @@ export default function AdminSyncPage() {
                             <th className="px-3.5 py-2">Lý do</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#ECEEF2]">
+                        <tbody className="divide-y divide-[#D5DDE8]">
                           {realDiffReport.needsReview.map((item) => (
-                            <tr key={item.id} className="hover:bg-[#FAFBFC] transition-colors">
-                              <td className="px-3.5 py-2 font-mono font-bold text-[#8F5B0A]">{item.id}</td>
-                              <td className="px-3.5 py-2 font-semibold text-[#181C24]">{item.name}</td>
-                              <td className="px-3.5 py-2 font-mono text-[#525866]">{item.classCode}</td>
-                              <td className="px-3.5 py-2 text-[#8F5B0A]">{item.reason}</td>
+                            <tr key={item.id} className="hover:bg-[#F1F5F9] transition-colors">
+                              <td className="px-3.5 py-2 font-mono font-bold text-[#7D4E07]">{item.id}</td>
+                              <td className="px-3.5 py-2 font-semibold text-[#0F172A]">{item.name}</td>
+                              <td className="px-3.5 py-2 font-mono text-[#334155]">{item.classCode}</td>
+                              <td className="px-3.5 py-2 text-[#7D4E07]">{item.reason}</td>
                             </tr>
                           ))}
                         </tbody>

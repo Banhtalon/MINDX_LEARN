@@ -33,12 +33,12 @@ export default function AdminTeachersPage() {
 
   if (!currentUser || currentUser.role !== 'admin') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Chỉ có Admin mới có quyền quản lý danh sách và phân công giáo viên.
         </p>
         <button
@@ -98,16 +98,16 @@ export default function AdminTeachersPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F6F7F9] text-[#1F2430] border border-[#E5E7EB]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#F1F5F9] text-[#1F2430] border border-[#CBD5E1]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#B83227]" />
             <span>Quản trị Giáo viên (Admin)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
             Quản lý Giáo viên &amp; Phân công lớp
           </h1>
-          <p className="text-xs sm:text-[13px] text-[#525866] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-[13px] text-[#334155] max-w-2xl leading-relaxed">
             Kết nối tài khoản giáo viên bằng email, cập nhật hồ sơ và phân công các lớp học phụ trách.
           </p>
         </div>
@@ -130,14 +130,14 @@ export default function AdminTeachersPage() {
         <div
           className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 ${
             alertNotice.isError
-              ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
-              : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
+              ? 'bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14]'
+              : 'bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A]'
           }`}
         >
           {alertNotice.isError ? (
-            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#A51D14]" />
           ) : (
-            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6B43]" />
+            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0C5E3A]" />
           )}
           <span className="font-semibold flex-1 leading-relaxed">{alertNotice.text}</span>
           <button
@@ -152,17 +152,17 @@ export default function AdminTeachersPage() {
       )}
 
       {/* Teacher List Table */}
-      <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] overflow-hidden">
-        <div className="px-6 py-5 border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] overflow-hidden">
+        <div className="px-6 py-5 border-b border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA] flex items-center justify-center">
               <IconUsers className="w-4 h-4" />
             </div>
-            <h3 className="text-base font-extrabold text-[#181C24] tracking-tight">
+            <h3 className="text-base font-extrabold text-[#0F172A] tracking-tight">
               Danh sách Giáo viên ({teachers.length})
             </h3>
           </div>
-          <span className="text-xs text-[#6B7280] font-medium">
+          <span className="text-xs text-[#475569] font-medium">
             {availableClasses.length > 0
               ? `${availableClasses.length} lớp đang hoạt động chờ phân công`
               : 'Tất cả lớp đang hoạt động đã có giáo viên phụ trách'}
@@ -171,7 +171,7 @@ export default function AdminTeachersPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F6F7F9] text-[#525866] font-bold border-b border-[#E5E7EB] uppercase tracking-wider text-[11px]">
+            <thead className="bg-[#F1F5F9] text-[#334155] font-bold border-b border-[#CBD5E1] uppercase tracking-wider text-[11px]">
               <tr>
                 <th className="px-6 py-3.5">Họ và tên</th>
                 <th className="px-6 py-3.5">Email tài khoản</th>
@@ -179,10 +179,10 @@ export default function AdminTeachersPage() {
                 <th className="px-6 py-3.5">Trạng thái</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ECEEF2]">
+            <tbody className="divide-y divide-[#D5DDE8]">
               {teachers.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="px-6 py-10 text-center text-[#6B7280] italic">
+                  <td colSpan={4} className="px-6 py-10 text-center text-[#475569] italic">
                     Chưa có giáo viên nào được kết nối. Bấm &ldquo;Kết nối giáo viên&rdquo; để bắt đầu.
                   </td>
                 </tr>
@@ -191,29 +191,29 @@ export default function AdminTeachersPage() {
                   const assigned = classes.filter((c) => (tea.assignedClassIds || []).includes(c.id));
 
                   return (
-                    <tr key={tea.id} className="hover:bg-[#FAFBFC] transition-colors">
-                      <td className="px-6 py-4 font-bold text-[#181C24]">{tea.name}</td>
-                      <td className="px-6 py-4 font-mono text-[#525866]">{tea.email}</td>
+                    <tr key={tea.id} className="hover:bg-[#F1F5F9] transition-colors">
+                      <td className="px-6 py-4 font-bold text-[#0F172A]">{tea.name}</td>
+                      <td className="px-6 py-4 font-mono text-[#334155]">{tea.email}</td>
                       <td className="px-6 py-4">
                         {assigned.length > 0 ? (
                           <div className="flex flex-wrap gap-1.5">
                             {assigned.map((cls) => (
                               <span
                                 key={cls.id}
-                                className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]"
+                                className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA]"
                               >
                                 {cls.code}
                               </span>
                             ))}
                           </div>
                         ) : (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E]">
                             Chưa phân công lớp nào
                           </span>
                         )}
                       </td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                           Đang hoạt động
                         </span>
                       </td>
@@ -238,37 +238,37 @@ export default function AdminTeachersPage() {
               role="alert"
               aria-live="assertive"
               id="teacher-modal-error"
-              className="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs flex items-center gap-2"
+              className="p-3.5 rounded-xl bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] text-xs flex items-center gap-2"
             >
-              <IconAlertCircle className="w-4 h-4 shrink-0 text-[#B42318]" />
+              <IconAlertCircle className="w-4 h-4 shrink-0 text-[#A51D14]" />
               <span className="font-semibold flex-1 leading-relaxed">{modalError}</span>
             </div>
           )}
 
           {/* Concise Step-by-Step Instructions */}
-          <div className="p-4 bg-[#F6F7F9] border border-[#E5E7EB] rounded-2xl space-y-2 text-[#525866]">
-            <div className="font-bold text-[#181C24] flex items-center gap-1.5 text-xs">
-              <IconShield className="w-4 h-4 shrink-0 text-[#3B62D6]" />
+          <div className="p-4 bg-[#F1F5F9] border border-[#CBD5E1] rounded-2xl space-y-2 text-[#334155]">
+            <div className="font-bold text-[#0F172A] flex items-center gap-1.5 text-xs">
+              <IconShield className="w-4 h-4 shrink-0 text-[#2F54C6]" />
               <span>Quy trình tạo tài khoản trước khi kết nối:</span>
             </div>
             <ol className="list-decimal list-inside space-y-1 leading-relaxed text-xs">
               <li>
-                Truy cập <strong className="text-[#181C24]">Supabase → Authentication → Users → Add user → Create new user</strong>.
+                Truy cập <strong className="text-[#0F172A]">Supabase → Authentication → Users → Add user → Create new user</strong>.
               </li>
               <li>
-                Nhập email và mật khẩu tại đó và bật <strong className="text-[#181C24]">Auto Confirm User</strong>.
+                Nhập email và mật khẩu tại đó và bật <strong className="text-[#0F172A]">Auto Confirm User</strong>.
               </li>
               <li>
                 Sau đó nhập chính xác địa chỉ email và họ tên đó tại biểu mẫu dưới đây để kết nối vai trò Giáo viên và phân công lớp.
               </li>
             </ol>
-            <p className="text-[11px] text-[#6B7280] italic pt-0.5">
+            <p className="text-[11px] text-[#475569] italic pt-0.5">
               Hệ thống không thu thập mật khẩu tại ứng dụng và không gửi email kích hoạt tự động.
             </p>
           </div>
 
           <div>
-            <label htmlFor="teacher-name-input" className="block font-bold text-[#181C24] mb-1.5">
+            <label htmlFor="teacher-name-input" className="block font-bold text-[#0F172A] mb-1.5">
               Họ và tên giáo viên <span className="text-[#B83227]">*</span>
             </label>
             <input
@@ -279,12 +279,12 @@ export default function AdminTeachersPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ví dụ: Thầy Trần Quốc Tuấn"
-              className="w-full px-3.5 py-2.5 text-sm text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9] disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#475569] border border-[#CBD5E1] rounded-xl bg-white focus:outline-none focus:border-[#2F54C6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F1F5F9] disabled:opacity-70 min-h-[44px]"
             />
           </div>
 
           <div>
-            <label htmlFor="teacher-email-input" className="block font-bold text-[#181C24] mb-1.5">
+            <label htmlFor="teacher-email-input" className="block font-bold text-[#0F172A] mb-1.5">
               Email tài khoản Supabase <span className="text-[#B83227]">*</span>
             </label>
             <input
@@ -296,28 +296,28 @@ export default function AdminTeachersPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="tuantran@mindx.edu.vn"
               aria-describedby="teacher-email-hint"
-              className="w-full px-3.5 py-2.5 text-sm text-[#181C24] placeholder:text-[#6B7280] border border-[#E5E7EB] rounded-xl bg-white font-mono focus:outline-none focus:border-[#3B62D6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F6F7F9] disabled:opacity-70 min-h-[44px]"
+              className="w-full px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#475569] border border-[#CBD5E1] rounded-xl bg-white font-mono focus:outline-none focus:border-[#2F54C6] focus:ring-4 focus:ring-[#3B62D6]/10 disabled:bg-[#F1F5F9] disabled:opacity-70 min-h-[44px]"
             />
-            <p id="teacher-email-hint" className="text-[11px] text-[#6B7280] mt-1">
+            <p id="teacher-email-hint" className="text-[11px] text-[#475569] mt-1">
               Địa chỉ email phải trùng khớp với tài khoản đã tạo trên Supabase Auth.
             </p>
           </div>
 
           <div>
-            <label id="teacher-classes-label" className="block font-bold text-[#181C24] mb-0.5">
+            <label id="teacher-classes-label" className="block font-bold text-[#0F172A] mb-0.5">
               Phân công lớp phụ trách (Tùy chọn)
             </label>
-            <p id="teacher-classes-hint" className="text-[11px] text-[#6B7280] mb-2">
+            <p id="teacher-classes-hint" className="text-[11px] text-[#475569] mb-2">
               Chỉ hiển thị các lớp đang hoạt động chưa có giáo viên phụ trách. Thay đổi sau này thực hiện tại Quản lý lớp.
             </p>
             <div
               role="group"
               aria-labelledby="teacher-classes-label"
               aria-describedby="teacher-classes-hint"
-              className="space-y-1.5 max-h-40 overflow-y-auto border border-[#E5E7EB] p-3 rounded-2xl bg-[#F6F7F9]"
+              className="space-y-1.5 max-h-40 overflow-y-auto border border-[#CBD5E1] p-3 rounded-2xl bg-[#F1F5F9]"
             >
               {availableClasses.length === 0 ? (
-                <p className="text-[#6B7280] italic py-2 text-center">
+                <p className="text-[#475569] italic py-2 text-center">
                   Không có lớp học chưa phân công nào đang hoạt động.
                 </p>
               ) : (
@@ -336,10 +336,10 @@ export default function AdminTeachersPage() {
                         disabled={isSaving}
                         checked={isChecked}
                         onChange={() => toggleClassSelect(cls.id)}
-                        className="w-4 h-4 accent-[#3B62D6] rounded border-[#D1D5DB] focus:ring-[#3B62D6]"
+                        className="w-4 h-4 accent-[#3B62D6] rounded border-[#94A3B8] focus:ring-[#3B62D6]"
                       />
-                      <span className="font-mono font-bold text-[#181C24]">{cls.code}</span>
-                      <span className="text-[#525866]">— {cls.name}</span>
+                      <span className="font-mono font-bold text-[#0F172A]">{cls.code}</span>
+                      <span className="text-[#334155]">— {cls.name}</span>
                     </label>
                   );
                 })
@@ -347,12 +347,12 @@ export default function AdminTeachersPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#ECEEF2]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#D5DDE8]">
             <button
               type="button"
               disabled={isSaving}
               onClick={handleCloseModal}
-              className="px-4 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] rounded-xl font-semibold disabled:opacity-50 min-h-[44px] transition-all cursor-pointer"
+              className="px-4 py-2 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] rounded-xl font-semibold disabled:opacity-50 min-h-[44px] transition-all cursor-pointer"
             >
               Hủy
             </button>

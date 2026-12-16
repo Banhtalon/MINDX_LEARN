@@ -71,28 +71,28 @@ export default function SetupPasswordPage() {
 
   return (
     <div className="min-h-[calc(100vh-180px)] flex flex-col justify-center items-center py-8 px-4 mindx-enter">
-      <div className="w-full max-w-[440px] bg-white rounded-3xl shadow-[0_12px_36px_rgba(24,28,36,0.06)] border border-[#E5E7EB] p-7 sm:p-9">
-        <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#EEF3FE] border border-[#CBD9FA] flex items-center justify-center text-[#3B62D6]">
+      <div className="w-full max-w-[440px] bg-white rounded-3xl shadow-[0_12px_36px_rgba(24,28,36,0.06)] border border-[#CBD5E1] p-7 sm:p-9">
+        <div className="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#E8F0FE] border border-[#BBD0FA] flex items-center justify-center text-[#2F54C6]">
           <IconLock className="w-5 h-5" />
         </div>
 
-        <h1 className="text-xl font-extrabold text-[#181C24] text-center tracking-tight">
+        <h1 className="text-xl font-extrabold text-[#0F172A] text-center tracking-tight">
           Thiết lập Mật khẩu Mới
         </h1>
-        <p className="text-xs text-[#6B7280] text-center mt-1.5 mb-6">
+        <p className="text-xs text-[#475569] text-center mt-1.5 mb-6">
           Dành cho Giáo viên / Quản trị viên thiết lập mật khẩu an toàn
         </p>
 
         {errorMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] text-xs font-medium flex items-start gap-2">
-            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+          <div className="mb-4 p-3 rounded-xl bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] text-xs font-medium flex items-start gap-2">
+            <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#A51D14]" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43] text-xs font-medium flex items-start gap-2">
-            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0F6B43]" />
+          <div className="mb-4 p-3 rounded-xl bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A] text-xs font-medium flex items-start gap-2">
+            <IconCheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0C5E3A]" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -101,7 +101,7 @@ export default function SetupPasswordPage() {
           <div>
             <label
               htmlFor="setup-new-password"
-              className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+              className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
             >
               Mật khẩu mới (Tối thiểu 8 ký tự)
             </label>
@@ -117,7 +117,7 @@ export default function SetupPasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Nhập mật khẩu mới an toàn"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                 autoComplete="new-password"
               />
             </div>
@@ -126,7 +126,7 @@ export default function SetupPasswordPage() {
           <div>
             <label
               htmlFor="setup-confirm-password"
-              className="block text-xs font-bold text-[#181C24] uppercase tracking-wider mb-1.5"
+              className="block text-xs font-bold text-[#0F172A] uppercase tracking-wider mb-1.5"
             >
               Xác nhận mật khẩu mới
             </label>
@@ -142,15 +142,15 @@ export default function SetupPasswordPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Nhập lại mật khẩu mới"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#FAFBFC] focus:bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#181C24] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-[#F1F5F9] focus:bg-white border border-[#CBD5E1] rounded-xl focus:outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/15 text-[#0F172A] placeholder:text-[#9CA3AF] min-h-[44px] transition-all"
                 autoComplete="new-password"
               />
             </div>
           </div>
 
-          <div className="p-3.5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] text-xs text-[#525866] space-y-1">
-            <div className="font-bold text-[#181C24] flex items-center gap-1.5">
-              <IconShield className="w-4 h-4 text-[#3B62D6]" />
+          <div className="p-3.5 bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] text-xs text-[#334155] space-y-1">
+            <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
+              <IconShield className="w-4 h-4 text-[#2F54C6]" />
               <span>Lưu ý bảo mật</span>
             </div>
             <div>• Mật khẩu do chính bạn tự nhập trực tiếp, không dùng mật khẩu mặc định.</div>

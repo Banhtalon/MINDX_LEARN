@@ -8,6 +8,22 @@
 
 ## Phần 1 — Nhật ký Phát triển Sản phẩm (Theo thứ tự mới nhất ở trên)
 
+### [2026-12-16] — Nâng Độ Sắc Nét Toàn Hệ thống (Crisp Clarity) & Làm Rõ Thông tin Trang chủ
+- **Mục tiêu:** Theo phản hồi thực tế của Owner sau khi xem bản đầu tiên trên web thật, khắc phục tình trạng nền/viền/chữ quá nhạt khó phân tách khối trên màn hình laptop, đồng thời làm rõ thông tin và bố cục trên Trang chủ `/` mà vẫn giữ nguyên dáng hiện đại của bộ chuẩn **MINDX LEARN 2026**.
+- **Thay đổi đã thực hiện:**
+  1. **Tách nền rõ ràng theo tuyến trang ([`src/components/app-shell.tsx`](./src/components/app-shell.tsx), [`src/app/layout.tsx`](./src/app/layout.tsx), [`src/app/globals.css`](./src/app/globals.css)):**
+     - Trang chủ `/` giữ nền trắng tinh (`#FFFFFF`) để khung xám và 3 thẻ lộ trình bật hẳn lên; toàn bộ các trang làm việc & Đăng nhập (`/login`, `/student/*`, `/manage/*`, `/teacher/*`, `/admin/*`, `/account`) dùng nền xám mát (`#EEF2F6`) để mọi thẻ trắng (`#FFFFFF`) nổi bật tức thì.
+     - Nâng độ sắc nét toàn cục cho 19 màn hình: viền thẻ/ô nhập `#CBD5E1` (hover `#94A3B8`), đường phân cách `#D5DDE8`, chữ chính `#0F172A`, chữ phụ `#334155`/`#475569`, tiêu đề bảng `#E8EEF5` kèm viền đáy `1.5px solid #CBD5E1`, màu giảng dạy `#2F54C6` đậm nét hơn, thanh điều hướng có bóng tách nền nhẹ và đồng bộ 100% sang [`DESIGN.md`](./DESIGN.md) & [`design-system/mindx-learn/MASTER.md`](./design-system/mindx-learn/MASTER.md).
+  2. **Làm rõ bố cục & nội dung Trang chủ ([`src/app/page.tsx`](./src/app/page.tsx)):**
+     - Tách cân đối tiêu đề 2 dòng **`Học hôm nay.`** / **`Sáng tạo ngày mai.`** (hết rớt chữ lẻ), bổ sung nút phụ `Xem lộ trình 14 buổi` và 3 điểm giá trị ngắn gọn ngay dưới nút chính.
+     - Làm đậm nền khung **Bắt đầu hành trình của bạn** (`#F1F5F9` + viền `#CBD5E1`), bổ sung nhãn cách đăng nhập rõ ràng trên 2 thẻ (`Mã HS + PIN 8 số` cho Học sinh, `Email Giáo viên / Admin` cho Giáo viên).
+     - Nâng sắc độ & viền cho 3 thẻ **Lộ trình học tập** (`Basic` `#E3EFFD`/`#9EC5F8`, `Advanced` `#FCEFC7`/`#E4BE57`, `Intensive` `#EAE2FD`/`#BCA3F7`), thêm nhãn `Cấp 1 · Khởi đầu` / `Cấp 2 · Nâng cao` / `Cấp 3 · Chuyên sâu`, mô tả ngắn mục tiêu từng cấp và các mã môn học tiêu biểu (`ROBB · JSB · CSB`, `ROBA · JSA · PTA`, `ROBI · JSI · PTI`).
+- **Kiểm thử & Nghiệm thu:**
+  - `npm run typecheck`: `0` lỗi; `npm run build`: thành công sạch (`16/16` trang); `8` bộ kiểm thử UI/hộp thoại/luồng học/Quiz/quy tắc: **`60 / 60 PASS`** (`2` bỏ qua do không cài PostgreSQL cục bộ).
+  - Kiểm tra ảnh chụp trực tiếp bằng Playwright Chromium tại `1440×900`, `1280×720`, `390×844` (Trang chủ & Đăng nhập): sắc nét rõ khối, `0` lỗi, `0px` tràn ngang.
+
+---
+
 ### [2026-12-15] — Nâng cấp Hệ thống Thiết kế MINDX LEARN 2026 (`DESIGN.md` + `MASTER.md`) & Đồng bộ Giao diện Toàn Hệ thống
 - **Mục tiêu:**
   1. Thiết lập bộ chuẩn thiết kế **MINDX LEARN 2026** kết hợp **`VoltAgent/awesome-design-md`** (định dạng chuẩn 9 phần tại gốc kho), **`UI UX Pro Max`** và **`Taste Skill v2.5`**, hướng đến không gian học tập công nghệ tối giản, nền sáng dịu (`#FAFBFC`), dễ đọc tiếng Việt (`Be Vietnam Pro`), căn lề thẳng hàng `1160px` từ thanh điều hướng đến chân trang và phân tách màu sắc trực quan theo từng vai trò.

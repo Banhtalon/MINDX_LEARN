@@ -49,18 +49,18 @@ export function DemoDataState({ children }: DemoDataStateProps) {
   // 1. Trạng thái Đang tải (Loading)
   if (isLoadingActive) {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] mindx-enter text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] flex items-center justify-center mb-4">
-          <IconRefreshCw className="w-5 h-5 animate-spin text-[#3B62D6]" />
+      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] mindx-enter text-center">
+        <div className="w-12 h-12 rounded-2xl bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA] flex items-center justify-center mb-4">
+          <IconRefreshCw className="w-5 h-5 animate-spin text-[#2F54C6]" />
         </div>
-        <h2 className="text-base font-bold text-[#181C24] mb-1.5">Đang tải dữ liệu mô phỏng...</h2>
-        <p className="text-[13px] text-[#525866] max-w-sm leading-relaxed mb-4">
+        <h2 className="text-base font-bold text-[#0F172A] mb-1.5">Đang tải dữ liệu mô phỏng...</h2>
+        <p className="text-[13px] text-[#334155] max-w-sm leading-relaxed mb-4">
           Hệ thống đang mô phỏng độ trễ mạng trong 2 giây. Nội dung trang sẽ tự động hiển thị ngay sau khi tải xong.
         </p>
         <button
           type="button"
           onClick={() => setIsLoadingActive(false)}
-          className="text-xs text-[#3B62D6] hover:text-[#2F50B5] font-semibold hover:underline"
+          className="text-xs text-[#2F54C6] hover:text-[#2F50B5] font-semibold hover:underline"
         >
           Bỏ qua thời gian chờ
         </button>
@@ -72,9 +72,9 @@ export function DemoDataState({ children }: DemoDataStateProps) {
   if (qaState.scenario === 'empty_data') {
     return (
       <div className="space-y-4">
-        <div className="p-4 bg-[#FEF7E6] border border-[#F6DF9F] rounded-2xl text-[#8F5B0A] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 bg-[#FEF3D6] border border-[#EFD07E] rounded-2xl text-[#7D4E07] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-2.5">
-            <IconDatabase className="w-4 h-4 shrink-0 text-[#8F5B0A] mt-0.5 sm:mt-0" />
+            <IconDatabase className="w-4 h-4 shrink-0 text-[#7D4E07] mt-0.5 sm:mt-0" />
             <span className="leading-relaxed">
               <strong>Tình huống đang chọn:</strong> Danh sách trống (Empty State). Hệ thống mô phỏng cơ sở
               dữ liệu chưa có khóa học, lớp học hoặc bài nộp nào.
@@ -96,12 +96,12 @@ export function DemoDataState({ children }: DemoDataStateProps) {
   // 3. Trạng thái Mất kết nối (Network Error)
   if (qaState.scenario === 'network_error') {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] flex items-center justify-center mb-4">
+      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] text-center">
+        <div className="w-12 h-12 rounded-2xl bg-[#FEECEB] text-[#A51D14] border border-[#F5B7B1] flex items-center justify-center mb-4">
           <IconAlertTriangle className="w-5 h-5" />
         </div>
-        <h2 className="text-base font-bold text-[#181C24] mb-1.5">Mất kết nối máy chủ (Mô phỏng)</h2>
-        <p className="text-[13px] text-[#525866] max-w-md leading-relaxed mb-6">
+        <h2 className="text-base font-bold text-[#0F172A] mb-1.5">Mất kết nối máy chủ (Mô phỏng)</h2>
+        <p className="text-[13px] text-[#334155] max-w-md leading-relaxed mb-6">
           Hệ thống đang mô phỏng tình huống gián đoạn đường truyền mạng đến máy chủ. Vui lòng kiểm tra lại
           kết nối hoặc nhấn nút bên dưới để thử lại.
         </p>
@@ -120,12 +120,12 @@ export function DemoDataState({ children }: DemoDataStateProps) {
   // 4. Trạng thái Hết phiên làm việc (Session Expired)
   if (qaState.scenario === 'session_expired') {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#EFEAFD] text-[#5B38B5] border border-[#DDD3FA] flex items-center justify-center mb-4">
+      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] text-center">
+        <div className="w-12 h-12 rounded-2xl bg-[#EAE2FD] text-[#512DA8] border border-[#C9B6FA] flex items-center justify-center mb-4">
           <IconLock className="w-5 h-5" />
         </div>
-        <h2 className="text-base font-bold text-[#181C24] mb-1.5">Phiên làm việc đã hết hạn (Mô phỏng)</h2>
-        <p className="text-[13px] text-[#525866] max-w-md leading-relaxed mb-6">
+        <h2 className="text-base font-bold text-[#0F172A] mb-1.5">Phiên làm việc đã hết hạn (Mô phỏng)</h2>
+        <p className="text-[13px] text-[#334155] max-w-md leading-relaxed mb-6">
           Phiên đăng nhập tạm thời đã kết thúc để kiểm tra tình huống bảo mật. Nội dung trang được bảo vệ và
           tạm ẩn. Vui lòng bấm đăng nhập lại để tiếp tục.
         </p>
@@ -147,12 +147,12 @@ export function DemoDataState({ children }: DemoDataStateProps) {
   // 5. Trạng thái Không đủ quyền (Forbidden)
   if (qaState.scenario === 'forbidden') {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] flex items-center justify-center mb-4">
+      <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] text-center">
+        <div className="w-12 h-12 rounded-2xl bg-[#FEECEB] text-[#B83227] border border-[#F5C2BE] flex items-center justify-center mb-4">
           <IconShield className="w-5 h-5" />
         </div>
-        <h2 className="text-base font-bold text-[#181C24] mb-1.5">Không đủ quyền truy cập (Mô phỏng)</h2>
-        <p className="text-[13px] text-[#525866] max-w-md leading-relaxed mb-6">
+        <h2 className="text-base font-bold text-[#0F172A] mb-1.5">Không đủ quyền truy cập (Mô phỏng)</h2>
+        <p className="text-[13px] text-[#334155] max-w-md leading-relaxed mb-6">
           Tài khoản hiện tại ({currentUser?.role || 'Khách'}) không có quyền thao tác trên trang này theo
           mô phỏng phân quyền. Bạn có thể quay lại khu vực làm việc của mình hoặc đặt lại tình huống.
         </p>
@@ -172,7 +172,7 @@ export function DemoDataState({ children }: DemoDataStateProps) {
           <button
             type="button"
             onClick={() => setQAScenario('normal')}
-            className="px-4 py-2.5 border border-[#E5E7EB] bg-white text-[#181C24] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-xs font-semibold rounded-xl transition-colors"
+            className="px-4 py-2.5 border border-[#CBD5E1] bg-white text-[#0F172A] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-xs font-semibold rounded-xl transition-colors"
           >
             Đặt lại tình huống bình thường
           </button>

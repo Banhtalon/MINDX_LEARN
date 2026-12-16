@@ -34,19 +34,19 @@ export function Navbar() {
     switch (currentUser.role) {
       case 'admin':
         return (
-          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#F3F4F6] text-[#1F2430] border border-[#E5E7EB] rounded-full whitespace-nowrap">
+          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#F3F4F6] text-[#1F2430] border border-[#CBD5E1] rounded-full whitespace-nowrap">
             Quản trị viên
           </span>
         );
       case 'teacher':
         return (
-          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] rounded-full whitespace-nowrap">
+          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA] rounded-full whitespace-nowrap">
             Giáo viên
           </span>
         );
       case 'student':
         return (
-          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#FDF2F1] text-[#B83227] border border-[#F5CFCB] rounded-full whitespace-nowrap">
+          <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#FEECEB] text-[#B83227] border border-[#F5C2BE] rounded-full whitespace-nowrap">
             Học sinh
           </span>
         );
@@ -105,10 +105,10 @@ export function Navbar() {
       case 'student':
         return 'border-[#B83227] text-[#B83227] font-bold';
       case 'teacher':
-        return 'border-[#3B62D6] text-[#3B62D6] font-bold';
+        return 'border-[#2F54C6] text-[#2F54C6] font-bold';
       case 'admin':
       default:
-        return 'border-[#1F2430] text-[#181C24] font-bold';
+        return 'border-[#1F2430] text-[#0F172A] font-bold';
     }
   };
 
@@ -116,39 +116,39 @@ export function Navbar() {
     `h-[72px] inline-flex items-center px-0.5 border-b-2 text-xs transition-colors whitespace-nowrap ${
       isActive
         ? activeAccentClass()
-        : 'border-transparent text-[#525866] hover:text-[#181C24] font-medium'
+        : 'border-transparent text-[#334155] hover:text-[#0F172A] font-medium'
     }`;
 
   const mobileTabClass = (isActive: boolean) =>
     `inline-flex items-center py-2.5 px-1 border-b-2 text-xs transition-colors whitespace-nowrap shrink-0 ${
       isActive
         ? activeAccentClass()
-        : 'border-transparent text-[#525866] hover:text-[#181C24] font-medium'
+        : 'border-transparent text-[#334155] hover:text-[#0F172A] font-medium'
     }`;
 
   const accountButtonClass = () => {
     if (pathname !== '/account') {
-      return 'border-[#E5E7EB] bg-white text-[#525866] hover:border-[#D1D5DB] hover:text-[#181C24] hover:bg-[#F6F7F9]';
+      return 'border-[#CBD5E1] bg-white text-[#334155] hover:border-[#94A3B8] hover:text-[#0F172A] hover:bg-[#F1F5F9]';
     }
     if (currentUser?.role === 'student') {
-      return 'border-[#F5CFCB] bg-[#FDF2F1] text-[#B83227]';
+      return 'border-[#F5C2BE] bg-[#FEECEB] text-[#B83227]';
     }
     if (currentUser?.role === 'teacher') {
-      return 'border-[#CBD9FA] bg-[#EEF3FE] text-[#3B62D6]';
+      return 'border-[#BBD0FA] bg-[#E8F0FE] text-[#2F54C6]';
     }
-    return 'border-[#D1D5DB] bg-[#F3F4F6] text-[#181C24]';
+    return 'border-[#94A3B8] bg-[#F3F4F6] text-[#0F172A]';
   };
 
   const roleNavItems = getRoleNavItems();
   const isDenseRoleNav = roleNavItems.length > 4;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#CBD5E1] shadow-[0_1px_4px_rgba(15,23,42,0.06)]">
       {/* Only show simulation banner in offline/demo mode */}
       {!isLiveMode && (
-        <div className="bg-[#FEF7E6] text-[#8F5B0A] py-1.5 text-xs font-semibold border-b border-[#F6DF9F]">
+        <div className="bg-[#FEF3D6] text-[#7D4E07] py-1.5 text-xs font-semibold border-b border-[#EFD07E]">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
-            <IconAlertTriangle className="w-4 h-4 text-[#8F5B0A] shrink-0" />
+            <IconAlertTriangle className="w-4 h-4 text-[#7D4E07] shrink-0" />
             <span>Chế độ mô phỏng cục bộ (Offline Demo)</span>
             {qaState.scenario !== 'normal' && (
               <span className="ml-auto bg-[#1F2430] text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider shrink-0">
@@ -161,9 +161,9 @@ export function Navbar() {
 
       {/* Bootstrap Error Alert in Live Mode */}
       {isLiveMode && bootstrapError && (
-        <div className="bg-[#FEF2F2] border-b border-[#F8C9C5] py-2 text-xs text-[#B42318]">
+        <div className="bg-[#FEECEB] border-b border-[#F5B7B1] py-2 text-xs text-[#A51D14]">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2.5">
-            <IconAlertCircle className="w-4 h-4 text-[#B42318] shrink-0" />
+            <IconAlertCircle className="w-4 h-4 text-[#A51D14] shrink-0" />
             <span className="font-semibold flex-1">{bootstrapError}</span>
             <button
               type="button"
@@ -184,9 +184,9 @@ export function Navbar() {
             <Link href="/" className="flex flex-col justify-center shrink-0 group">
               <span className="text-[18px] sm:text-[20px] font-extrabold tracking-[-0.025em] leading-tight">
                 <span className="text-[#B83227]">mindX</span>{' '}
-                <span className="text-[#181C24]">LEARN</span>
+                <span className="text-[#0F172A]">LEARN</span>
               </span>
-              <span className="text-[10.5px] sm:text-[11px] text-[#6B7280] font-medium leading-tight mt-0.5">
+              <span className="text-[10.5px] sm:text-[11px] text-[#475569] font-medium leading-tight mt-0.5">
                 Tech &amp; AI Learning Space
               </span>
             </Link>
@@ -213,7 +213,7 @@ export function Navbar() {
                   <div className="flex items-center gap-1.5">
                     <span
                       title={currentUser.name}
-                      className={`text-xs font-bold text-[#181C24] truncate ${
+                      className={`text-xs font-bold text-[#0F172A] truncate ${
                         isDenseRoleNav ? 'max-w-[124px]' : 'max-w-[160px]'
                       }`}
                     >
@@ -223,7 +223,7 @@ export function Navbar() {
                   </div>
                   <span
                     title={currentUser.email || currentUser.studentCode || undefined}
-                    className={`text-[11px] text-[#6B7280] font-mono truncate ${
+                    className={`text-[11px] text-[#475569] font-mono truncate ${
                       isDenseRoleNav ? 'max-w-[208px]' : 'max-w-[220px]'
                     }`}
                   >
@@ -243,7 +243,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="p-2 rounded-xl border border-[#E5E7EB] bg-white text-[#525866] hover:text-[#B83227] hover:bg-[#FDF2F1] hover:border-[#F5CFCB] transition-colors"
+                  className="p-2 rounded-xl border border-[#CBD5E1] bg-white text-[#334155] hover:text-[#B83227] hover:bg-[#FEECEB] hover:border-[#F5C2BE] transition-colors"
                   title="Đăng xuất"
                   aria-label="Đăng xuất"
                 >
@@ -253,7 +253,7 @@ export function Navbar() {
             ) : isLoginPage ? (
               <Link
                 href="/"
-                className="text-xs sm:text-[13px] font-medium text-[#525866] hover:text-[#181C24] px-3 py-1.5 rounded-xl hover:bg-[#F6F7F9] transition-colors"
+                className="text-xs sm:text-[13px] font-medium text-[#334155] hover:text-[#0F172A] px-3 py-1.5 rounded-xl hover:bg-[#F1F5F9] transition-colors"
               >
                 Trang chủ
               </Link>
@@ -263,15 +263,15 @@ export function Navbar() {
                   href="/"
                   className={`hidden sm:inline-flex text-[13px] transition-colors whitespace-nowrap ${
                     pathname === '/'
-                      ? 'text-[#181C24] font-semibold'
-                      : 'text-[#525866] hover:text-[#181C24] font-medium'
+                      ? 'text-[#0F172A] font-semibold'
+                      : 'text-[#334155] hover:text-[#0F172A] font-medium'
                   }`}
                 >
                   Trang chủ
                 </Link>
                 <Link
                   href="/#lo-trinh"
-                  className="text-xs sm:text-[13px] font-medium text-[#525866] hover:text-[#181C24] transition-colors whitespace-nowrap"
+                  className="text-xs sm:text-[13px] font-medium text-[#334155] hover:text-[#0F172A] transition-colors whitespace-nowrap"
                 >
                   Lộ trình
                 </Link>
@@ -289,7 +289,7 @@ export function Navbar() {
 
       {/* Compact Responsive Sub-Nav for Authenticated Mobile, Tablet & Compact Laptop (<1280px) Viewports */}
       {!isLoginPage && currentUser && (
-        <div className="xl:hidden border-t border-[#ECEEF2] bg-[#FAFBFC]/90">
+        <div className="xl:hidden border-t border-[#D5DDE8] bg-[#F1F5F9]/90">
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8">
             <nav
               aria-label="Điều hướng di động"

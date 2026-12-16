@@ -35,12 +35,12 @@ export default function TeacherSubmissionsPage() {
 
   if (!currentUser || currentUser.role === 'student') {
     return (
-      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] flex items-center justify-center mx-auto mb-4">
+      <div className="max-w-md mx-auto my-12 text-center p-8 bg-white rounded-3xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)]">
+        <div className="w-14 h-14 rounded-2xl bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] flex items-center justify-center mx-auto mb-4">
           <IconAlertCircle className="w-7 h-7" />
         </div>
-        <h2 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
-        <p className="text-xs text-[#525866] mb-6 leading-relaxed">
+        <h2 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">Quyền truy cập hạn chế</h2>
+        <p className="text-xs text-[#334155] mb-6 leading-relaxed">
           Hàng đợi chấm bài thực hành chỉ dành cho Giáo viên và Ban Quản Trị.
         </p>
         <button
@@ -113,29 +113,29 @@ export default function TeacherSubmissionsPage() {
   return (
     <div className="space-y-6">
       {/* Header Card */}
-      <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 sm:p-8 shadow-[0_1px_2px_rgba(24,28,36,0.04)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl border border-[#CBD5E1] p-6 sm:p-8 shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3B62D6]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2F54C6]" />
             <span>Khu vực Chấm bài Giáo viên</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-[#181C24] tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
             Hàng đợi &amp; Khung chấm bài thực hành
           </h1>
-          <p className="text-xs text-[#525866] max-w-2xl leading-relaxed">
+          <p className="text-xs text-[#334155] max-w-2xl leading-relaxed">
             Duyệt bài nộp của học sinh, nhận xét chi tiết, xếp loại Đạt hoặc Cần làm lại, và mở lại quyền
             nộp bài nếu cần.
           </p>
         </div>
 
         {/* Segmented Filter Pills */}
-        <div className="inline-flex flex-wrap items-center gap-1 self-start md:self-auto bg-[#F6F7F9] p-1.5 rounded-2xl border border-[#E5E7EB] text-xs font-semibold shrink-0">
+        <div className="inline-flex flex-wrap items-center gap-1 self-start md:self-auto bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#CBD5E1] text-xs font-semibold shrink-0">
           <button
             onClick={() => setFilterStatus('all')}
             className={`px-3.5 py-2 rounded-xl transition-all active:scale-[0.98] cursor-pointer tabular-nums ${
               filterStatus === 'all'
-                ? 'bg-[#3B62D6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
-                : 'text-[#525866] hover:text-[#181C24] hover:bg-white'
+                ? 'bg-[#2F54C6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
+                : 'text-[#334155] hover:text-[#0F172A] hover:bg-white'
             }`}
           >
             Tất cả ({relevantSubmissions.length})
@@ -144,8 +144,8 @@ export default function TeacherSubmissionsPage() {
             onClick={() => setFilterStatus('submitted')}
             className={`px-3.5 py-2 rounded-xl transition-all active:scale-[0.98] cursor-pointer tabular-nums ${
               filterStatus === 'submitted'
-                ? 'bg-[#3B62D6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
-                : 'text-[#525866] hover:text-[#181C24] hover:bg-white'
+                ? 'bg-[#2F54C6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
+                : 'text-[#334155] hover:text-[#0F172A] hover:bg-white'
             }`}
           >
             Chờ chấm ({relevantSubmissions.filter((s) => s.status === 'submitted').length})
@@ -154,8 +154,8 @@ export default function TeacherSubmissionsPage() {
             onClick={() => setFilterStatus('approved')}
             className={`px-3.5 py-2 rounded-xl transition-all active:scale-[0.98] cursor-pointer tabular-nums ${
               filterStatus === 'approved'
-                ? 'bg-[#3B62D6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
-                : 'text-[#525866] hover:text-[#181C24] hover:bg-white'
+                ? 'bg-[#2F54C6] text-white shadow-[0_1px_2px_rgba(24,28,36,0.08)]'
+                : 'text-[#334155] hover:text-[#0F172A] hover:bg-white'
             }`}
           >
             Đã đạt ({relevantSubmissions.filter((s) => s.status === 'approved').length})
@@ -168,8 +168,8 @@ export default function TeacherSubmissionsPage() {
         <div
           className={`p-4 rounded-2xl text-xs flex items-start gap-2.5 animate-in fade-in ${
             actionAlert.isError
-              ? 'bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318]'
-              : 'bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43]'
+              ? 'bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14]'
+              : 'bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A]'
           }`}
         >
           {actionAlert.isError ? (
@@ -180,7 +180,7 @@ export default function TeacherSubmissionsPage() {
           <span className="font-semibold flex-1 leading-relaxed">{actionAlert.text}</span>
           <button
             onClick={() => setActionAlert(null)}
-            className="text-[#6B7280] hover:text-[#181C24] cursor-pointer transition-colors"
+            className="text-[#475569] hover:text-[#0F172A] cursor-pointer transition-colors"
           >
             ✕
           </button>
@@ -190,17 +190,17 @@ export default function TeacherSubmissionsPage() {
       {/* Main 2-Column Desktop Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Submissions Queue List (5 cols) */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#E5E7EB] bg-[#F6F7F9] flex items-center justify-between">
-            <h3 className="text-[11px] font-bold text-[#525866] uppercase tracking-wider tabular-nums">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#CBD5E1] bg-[#F1F5F9] flex items-center justify-between">
+            <h3 className="text-[11px] font-bold text-[#334155] uppercase tracking-wider tabular-nums">
               Danh sách bài nộp ({filteredSubmissions.length})
             </h3>
-            {!isLiveMode && <span className="text-[11px] text-[#6B7280] font-mono">Dữ liệu giả lập</span>}
+            {!isLiveMode && <span className="text-[11px] text-[#475569] font-mono">Dữ liệu giả lập</span>}
           </div>
 
-          <div className="divide-y divide-[#ECEEF2] max-h-[640px] overflow-y-auto">
+          <div className="divide-y divide-[#D5DDE8] max-h-[640px] overflow-y-auto">
             {filteredSubmissions.length === 0 ? (
-              <div className="p-10 text-center text-[#6B7280] text-xs">
+              <div className="p-10 text-center text-[#475569] text-xs">
                 Không có bài nộp nào phù hợp trong hàng đợi này.
               </div>
             ) : (
@@ -218,38 +218,38 @@ export default function TeacherSubmissionsPage() {
                     }}
                     className={`w-full text-left p-4 sm:px-5 transition-colors text-xs cursor-pointer ${
                       isSelected
-                        ? 'bg-[#EEF3FE]/65 border-l-4 border-[#3B62D6]'
-                        : 'hover:bg-[#FAFBFC] border-l-4 border-transparent'
+                        ? 'bg-[#E8F0FE]/65 border-l-4 border-[#2F54C6]'
+                        : 'hover:bg-[#F1F5F9] border-l-4 border-transparent'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="font-bold text-[#181C24] text-sm">{stu?.fullName}</span>
-                      <span className="font-mono text-[11px] font-semibold text-[#3B62D6] bg-[#EEF3FE] px-2 py-0.5 rounded-lg border border-[#CBD9FA] shrink-0">
+                      <span className="font-bold text-[#0F172A] text-sm">{stu?.fullName}</span>
+                      <span className="font-mono text-[11px] font-semibold text-[#2F54C6] bg-[#E8F0FE] px-2 py-0.5 rounded-lg border border-[#BBD0FA] shrink-0">
                         {stu?.studentCode}
                       </span>
                     </div>
 
-                    <div className="text-[#525866] font-medium mb-2.5">
+                    <div className="text-[#334155] font-medium mb-2.5">
                       Buổi {les?.sessionNumber}: {les?.title}
                     </div>
 
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#6B7280] font-mono tabular-nums">
+                      <span className="text-[#475569] font-mono tabular-nums">
                         {new Date(sub.submittedAt).toLocaleDateString('vi-VN')}
                       </span>
 
                       {sub.status === 'submitted' && (
-                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F]">
+                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E]">
                           Chờ chấm
                         </span>
                       )}
                       {sub.status === 'approved' && (
-                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2]">
+                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC]">
                           Đã đạt
                         </span>
                       )}
                       {sub.status === 'needs_revision' && (
-                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5]">
+                        <span className="px-2.5 py-0.5 rounded-full font-semibold bg-[#FEECEB] text-[#A51D14] border border-[#F5B7B1]">
                           Cần làm lại
                         </span>
                       )}
@@ -262,38 +262,38 @@ export default function TeacherSubmissionsPage() {
         </div>
 
         {/* Right Column: Selected Submission Grading Pane (7 cols) */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_1px_2px_rgba(24,28,36,0.04)] p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-[#CBD5E1] shadow-[0_2px_8px_rgba(15,23,42,0.06)] p-6 sm:p-8 space-y-6">
           {activeSub && activeStudent && activeLesson ? (
             <>
               {/* Submission Header */}
-              <div className="border-b border-[#E5E7EB] pb-5">
+              <div className="border-b border-[#CBD5E1] pb-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] font-bold text-[#3B62D6] uppercase tracking-wider block mb-1">
+                    <span className="text-[11px] font-bold text-[#2F54C6] uppercase tracking-wider block mb-1">
                       Chi tiết bài nộp — Buổi {activeLesson.sessionNumber}
                     </span>
-                    <h2 className="text-xl font-extrabold text-[#181C24] tracking-tight">
+                    <h2 className="text-xl font-extrabold text-[#0F172A] tracking-tight">
                       {activeStudent.fullName}
                     </h2>
-                    <p className="text-xs text-[#525866] font-mono mt-1">
-                      Mã: <strong className="text-[#181C24]">{activeStudent.studentCode}</strong> | Lớp:{' '}
-                      <strong className="text-[#181C24]">{activeClass?.code}</strong> ({activeClass?.name})
+                    <p className="text-xs text-[#334155] font-mono mt-1">
+                      Mã: <strong className="text-[#0F172A]">{activeStudent.studentCode}</strong> | Lớp:{' '}
+                      <strong className="text-[#0F172A]">{activeClass?.code}</strong> ({activeClass?.name})
                     </p>
                   </div>
 
                   <div className="self-start sm:self-auto">
                     {activeSub.status === 'submitted' && (
-                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FEF7E6] text-[#8F5B0A] border border-[#F6DF9F] inline-block">
+                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FEF3D6] text-[#7D4E07] border border-[#EFD07E] inline-block">
                         Đang chờ giáo viên chấm
                       </span>
                     )}
                     {activeSub.status === 'approved' && (
-                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF3] text-[#0F6B43] border border-[#BFEAD2] inline-block">
+                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8FAEF] text-[#0C5E3A] border border-[#9EE0BC] inline-block">
                         Đã được duyệt Đạt
                       </span>
                     )}
                     {activeSub.status === 'needs_revision' && (
-                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FEF2F2] text-[#B42318] border border-[#F8C9C5] inline-block">
+                      <span className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FEECEB] text-[#A51D14] border border-[#F5B7B1] inline-block">
                         Yêu cầu làm lại
                       </span>
                     )}
@@ -302,10 +302,10 @@ export default function TeacherSubmissionsPage() {
               </div>
 
               {/* Submission Content */}
-              <div className="p-5 bg-[#F6F7F9] rounded-2xl border border-[#E5E7EB] space-y-3 text-xs">
+              <div className="p-5 bg-[#F1F5F9] rounded-2xl border border-[#CBD5E1] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#525866]">Hình thức nộp:</span>
-                  <span className="font-mono uppercase font-bold text-[#181C24] bg-white px-2.5 py-1 rounded-lg border border-[#E5E7EB]">
+                  <span className="font-semibold text-[#334155]">Hình thức nộp:</span>
+                  <span className="font-mono uppercase font-bold text-[#0F172A] bg-white px-2.5 py-1 rounded-lg border border-[#CBD5E1]">
                     {activeSub.type === 'link'
                       ? 'Liên kết ngoài (URL)'
                       : activeSub.type === 'text'
@@ -314,12 +314,12 @@ export default function TeacherSubmissionsPage() {
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-white rounded-xl border border-[#E5E7EB] flex items-center justify-between gap-2">
+                <div className="p-3.5 bg-white rounded-xl border border-[#CBD5E1] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 overflow-hidden">
-                    <div className="w-8 h-8 rounded-lg bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA] flex items-center justify-center shrink-0">
                       <IconFileText className="w-4 h-4" />
                     </div>
-                    <span className="font-mono font-semibold text-[#181C24] truncate">
+                    <span className="font-mono font-semibold text-[#0F172A] truncate">
                       {activeSub.type === 'file' ? (activeSub.content.split('/').pop() || activeSub.content) : activeSub.content}
                     </span>
                   </div>
@@ -329,13 +329,13 @@ export default function TeacherSubmissionsPage() {
                       href={activeSub.content}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-[#EEF3FE] text-[#3B62D6] border border-[#CBD9FA] font-semibold hover:bg-[#3B62D6] hover:text-white hover:border-[#3B62D6] transition-all active:scale-[0.98] shrink-0 flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-xl bg-[#E8F0FE] text-[#2F54C6] border border-[#BBD0FA] font-semibold hover:bg-[#2F54C6] hover:text-white hover:border-[#2F54C6] transition-all active:scale-[0.98] shrink-0 flex items-center gap-1.5"
                     >
                       <span>Mở link</span>
                       <IconExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ) : activeSub.type === 'text' ? (
-                    <span className="px-2.5 py-1 bg-[#F6F7F9] text-[#525866] border border-[#E5E7EB] rounded-lg text-xs font-semibold shrink-0">
+                    <span className="px-2.5 py-1 bg-[#F1F5F9] text-[#334155] border border-[#CBD5E1] rounded-lg text-xs font-semibold shrink-0">
                       Bài nộp dạng văn bản
                     </span>
                   ) : (
@@ -351,8 +351,8 @@ export default function TeacherSubmissionsPage() {
                 </div>
 
                 {activeSub.notes && (
-                  <div className="text-[#525866] pt-1">
-                    <span className="font-semibold text-[#181C24]">Ghi chú của học sinh: </span>
+                  <div className="text-[#334155] pt-1">
+                    <span className="font-semibold text-[#0F172A]">Ghi chú của học sinh: </span>
                     <span className="italic">&ldquo;{activeSub.notes}&rdquo;</span>
                   </div>
                 )}
@@ -361,7 +361,7 @@ export default function TeacherSubmissionsPage() {
               {/* Grading Input */}
               <div className="space-y-4 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-[#181C24] mb-2">
+                  <label className="block text-xs font-bold text-[#0F172A] mb-2">
                     Nhận xét / Đóng góp ý kiến của Giáo viên:
                   </label>
                   <textarea
@@ -369,7 +369,7 @@ export default function TeacherSubmissionsPage() {
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value)}
                     placeholder="Nhập nhận xét chi tiết để học sinh nắm rõ ưu điểm hoặc phần cần khắc phục..."
-                    className="w-full px-4 py-3 text-xs text-[#181C24] placeholder:text-[#6B7280] bg-white border border-[#E5E7EB] rounded-2xl focus:outline-none focus:border-[#3B62D6] focus:ring-2 focus:ring-[#3B62D6]/20 transition-all leading-relaxed"
+                    className="w-full px-4 py-3 text-xs text-[#0F172A] placeholder:text-[#475569] bg-white border border-[#CBD5E1] rounded-2xl focus:outline-none focus:border-[#2F54C6] focus:ring-2 focus:ring-[#3B62D6]/20 transition-all leading-relaxed"
                   />
                 </div>
 
@@ -380,7 +380,7 @@ export default function TeacherSubmissionsPage() {
                       type="button"
                       disabled={isSaving}
                       onClick={() => handleGrade('needs_revision')}
-                      className="min-h-[40px] px-4 py-2.5 bg-[#FEF2F2] hover:bg-[#FDE2E1] text-[#B42318] border border-[#F8C9C5] disabled:opacity-50 rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-4 py-2.5 bg-[#FEECEB] hover:bg-[#FDE2E1] text-[#A51D14] border border-[#F5B7B1] disabled:opacity-50 rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                     >
                       {isSaving && gradingAction === 'needs_revision' ? (
                         <>
@@ -395,7 +395,7 @@ export default function TeacherSubmissionsPage() {
                       type="button"
                       disabled={isSaving}
                       onClick={() => handleGrade('approved')}
-                      className="min-h-[40px] px-5 py-2.5 bg-[#3B62D6] hover:bg-[#2F50B5] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-5 py-2.5 bg-[#2F54C6] hover:bg-[#2443A3] disabled:opacity-50 text-white rounded-xl text-xs font-semibold transition-all active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
                     >
                       {isSaving && gradingAction === 'approved' ? (
                         <>
@@ -417,7 +417,7 @@ export default function TeacherSubmissionsPage() {
                       type="button"
                       disabled={isReopening}
                       onClick={handleReopen}
-                      className="min-h-[40px] px-3.5 py-2 bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] hover:bg-[#F6F7F9] text-[#181C24] disabled:opacity-50 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 bg-white border border-[#CBD5E1] hover:border-[#94A3B8] hover:bg-[#F1F5F9] text-[#0F172A] disabled:opacity-50 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer"
                       title="Mở lại quyền nộp bài cho học sinh"
                     >
                       {isReopening ? (
@@ -427,7 +427,7 @@ export default function TeacherSubmissionsPage() {
                         </>
                       ) : (
                         <>
-                          <IconRotateCcw className="w-3.5 h-3.5 text-[#3B62D6]" />
+                          <IconRotateCcw className="w-3.5 h-3.5 text-[#2F54C6]" />
                           <span>Mở lại quyền nộp bài</span>
                         </>
                       )}
@@ -437,7 +437,7 @@ export default function TeacherSubmissionsPage() {
               </div>
             </>
           ) : (
-            <div className="py-20 text-center text-[#6B7280] text-xs">
+            <div className="py-20 text-center text-[#475569] text-xs">
               Vui lòng chọn một bài nộp ở cột danh sách bên trái để tiến hành chấm bài.
             </div>
           )}

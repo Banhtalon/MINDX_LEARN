@@ -4,58 +4,58 @@
 
 @layer base {
   :root {
-    /* MINDX LEARN 2026 — Surfaces & Neutrals */
-    --mindx-canvas: #fafbfc;
+    /* MINDX LEARN 2026 Crisp Clarity — Surfaces & Neutrals */
+    --mindx-canvas: #eef2f6;
     --mindx-white: #ffffff;
-    --mindx-panel: #f6f7f9;
-    --mindx-media: #f3f4f6;
-    --mindx-ink: #181c24;
-    --mindx-ink-secondary: #525866;
-    --mindx-ink-muted: #6b7280;
-    --mindx-border: #e5e7eb;
-    --mindx-border-hover: #d1d5db;
-    --mindx-divider: #eceef2;
+    --mindx-panel: #f1f5f9;
+    --mindx-media: #eef2f6;
+    --mindx-ink: #0f172a;
+    --mindx-ink-secondary: #334155;
+    --mindx-ink-muted: #475569;
+    --mindx-border: #cbd5e1;
+    --mindx-border-hover: #94a3b8;
+    --mindx-divider: #d5dde8;
 
     /* MINDX LEARN 2026 — Brand & Role Interactive Accents */
     --mindx-red: #b83227;
-    --mindx-red-hover: #9e2a21;
-    --mindx-red-soft: #fdf2f1;
-    --mindx-red-border: #f5cfcb;
+    --mindx-red-hover: #99251c;
+    --mindx-red-soft: #feeceb;
+    --mindx-red-border: #f5c2be;
 
-    --mindx-blue: #3b62d6;
-    --mindx-blue-hover: #2f50b5;
-    --mindx-blue-soft: #eef3fe;
-    --mindx-blue-border: #cbd9fa;
+    --mindx-blue: #2f54c6;
+    --mindx-blue-hover: #2443a3;
+    --mindx-blue-soft: #e8f0fe;
+    --mindx-blue-border: #bbd0fa;
 
-    --mindx-charcoal: #1f2430;
-    --mindx-charcoal-hover: #11151c;
-    --mindx-charcoal-soft: #f3f4f6;
+    --mindx-charcoal: #1e2430;
+    --mindx-charcoal-hover: #0f172a;
+    --mindx-charcoal-soft: #eef2f6;
 
     /* MINDX LEARN 2026 — Curriculum Roadmap Pastels (Basic -> Advanced -> Intensive) */
-    --mindx-basic-bg: #ebf3fd;
-    --mindx-basic-text: #2e5a88;
-    --mindx-basic-border: #d6e6fb;
+    --mindx-basic-bg: #e3effd;
+    --mindx-basic-text: #1e4e8c;
+    --mindx-basic-border: #b6d4fa;
 
-    --mindx-advanced-bg: #fdf3d7;
-    --mindx-advanced-text: #8a5e14;
-    --mindx-advanced-border: #f6e3ad;
+    --mindx-advanced-bg: #fcefc7;
+    --mindx-advanced-text: #7a4f0b;
+    --mindx-advanced-border: #ebce78;
 
-    --mindx-intensive-bg: #efeafd;
-    --mindx-intensive-text: #5b38b5;
-    --mindx-intensive-border: #ddd3fa;
+    --mindx-intensive-bg: #eae2fd;
+    --mindx-intensive-text: #512da8;
+    --mindx-intensive-border: #c9b6fa;
 
     /* MINDX LEARN 2026 — Semantic Status */
-    --mindx-success-bg: #ecfdf3;
-    --mindx-success-text: #0f6b43;
-    --mindx-success-border: #bfead2;
+    --mindx-success-bg: #e8faef;
+    --mindx-success-text: #0c5e3a;
+    --mindx-success-border: #9ee0bc;
 
-    --mindx-warning-bg: #fef7e6;
-    --mindx-warning-text: #8f5b0a;
-    --mindx-warning-border: #f6df9f;
+    --mindx-warning-bg: #fef3d6;
+    --mindx-warning-text: #7d4e07;
+    --mindx-warning-border: #efd07e;
 
-    --mindx-error-bg: #fef2f2;
-    --mindx-error-text: #b42318;
-    --mindx-error-border: #f8c9c5;
+    --mindx-error-bg: #feeceb;
+    --mindx-error-text: #a51d14;
+    --mindx-error-border: #f5b7b1;
   }
 
   html {
@@ -79,21 +79,29 @@
 
   /* Crisp light table baseline (zero-specificity so utility overrides always win) */
   :where(table thead) {
-    background-color: var(--mindx-panel);
-    border-bottom: 1px solid var(--mindx-border);
-    color: var(--mindx-ink-secondary);
+    background-color: #e8eef5;
+    border-bottom: 1.5px solid var(--mindx-border);
+    color: #1e293b;
   }
 
   :where(table thead th) {
-    color: var(--mindx-ink-secondary);
+    color: #1e293b;
     font-weight: 700;
   }
 
-  /* Subtle input / select / textarea focus rings (zero-specificity baseline) */
+  /* Crisp input / select / textarea borders & focus rings (zero-specificity baseline) */
   :where(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) {
     border-color: var(--mindx-border);
     color: var(--mindx-ink);
     transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  :where(
+      input:not([type='checkbox']):not([type='radio']):not([type='file']):hover,
+      select:hover,
+      textarea:hover
+    ) {
+    border-color: var(--mindx-border-hover);
   }
 
   :where(
@@ -103,7 +111,7 @@
     ) {
     outline: none;
     border-color: var(--mindx-blue);
-    box-shadow: 0 0 0 3px rgba(59, 98, 214, 0.14);
+    box-shadow: 0 0 0 3px rgba(47, 84, 198, 0.16);
   }
 
   :where(a, button):focus-visible {

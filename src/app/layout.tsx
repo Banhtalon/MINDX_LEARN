@@ -4,6 +4,7 @@ import './globals.css';
 import { StoreProvider } from '@/lib/store';
 import { Navbar } from '@/components/navbar';
 import { AppFooter } from '@/components/footer';
+import { AppShell } from '@/components/app-shell';
 import { QAController } from '@/components/qa-controller';
 import { DemoDataState } from '@/components/demo-data-state';
 import { assertRuntimeEnvironmentGuard } from '@/lib/server/crypto';
@@ -32,13 +33,15 @@ export default function RootLayout({
   assertRuntimeEnvironmentGuard(process.env);
   return (
     <html lang="vi" className={beVietnamPro.variable}>
-      <body className={`${beVietnamPro.className} min-h-screen flex flex-col bg-[#FAFBFC] text-[#181C24] antialiased`}>
+      <body className={`${beVietnamPro.className} min-h-screen bg-[#EEF2F6] text-[#0F172A] antialiased`}>
         <StoreProvider>
-          <Navbar />
-          <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-            <DemoDataState>{children}</DemoDataState>
-          </main>
-          <AppFooter />
+          <AppShell>
+            <Navbar />
+            <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+              <DemoDataState>{children}</DemoDataState>
+            </main>
+            <AppFooter />
+          </AppShell>
           <QAController />
         </StoreProvider>
       </body>

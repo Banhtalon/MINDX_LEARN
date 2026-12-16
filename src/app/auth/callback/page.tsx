@@ -115,35 +115,35 @@ export default function AuthCallbackPage() {
 
   return (
     <div className="min-h-[calc(100vh-180px)] flex flex-col justify-center items-center py-8 px-4 mindx-enter">
-      <div className="w-full max-w-[440px] p-7 sm:p-9 bg-white rounded-3xl shadow-[0_12px_36px_rgba(24,28,36,0.06)] border border-[#E5E7EB] text-center">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EEF3FE] border border-[#CBD9FA] text-[#3B62D6] mb-4">
+      <div className="w-full max-w-[440px] p-7 sm:p-9 bg-white rounded-3xl shadow-[0_12px_36px_rgba(24,28,36,0.06)] border border-[#CBD5E1] text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#E8F0FE] border border-[#BBD0FA] text-[#2F54C6] mb-4">
           <IconShield className="w-6 h-6" />
         </div>
 
-        <h1 className="text-lg font-extrabold text-[#181C24] tracking-tight mb-2">
+        <h1 className="text-lg font-extrabold text-[#0F172A] tracking-tight mb-2">
           Xác thực Tài khoản Giáo viên / Admin
         </h1>
 
         {status === 'processing' && (
           <div className="py-6 space-y-3">
-            <IconRefreshCw className="w-6 h-6 animate-spin text-[#3B62D6] mx-auto" />
-            <p className="text-sm text-[#525866] font-medium">{message}</p>
+            <IconRefreshCw className="w-6 h-6 animate-spin text-[#2F54C6] mx-auto" />
+            <p className="text-sm text-[#334155] font-medium">{message}</p>
           </div>
         )}
 
         {status === 'success' && (
           <div className="py-6 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#ECFDF3] border border-[#BFEAD2] text-[#0F6B43] flex items-center justify-center mx-auto">
+            <div className="w-11 h-11 rounded-2xl bg-[#E8FAEF] border border-[#9EE0BC] text-[#0C5E3A] flex items-center justify-center mx-auto">
               <IconCheckCircle className="w-6 h-6" />
             </div>
-            <p className="text-sm text-[#0F6B43] font-semibold leading-relaxed">{message}</p>
+            <p className="text-sm text-[#0C5E3A] font-semibold leading-relaxed">{message}</p>
           </div>
         )}
 
         {status === 'error' && (
           <div className="py-5 space-y-4">
-            <div className="p-3.5 bg-[#FEF2F2] border border-[#F8C9C5] text-[#B42318] rounded-xl text-sm leading-relaxed flex items-start gap-2.5 text-left">
-              <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B42318]" />
+            <div className="p-3.5 bg-[#FEECEB] border border-[#F5B7B1] text-[#A51D14] rounded-xl text-sm leading-relaxed flex items-start gap-2.5 text-left">
+              <IconAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#A51D14]" />
               <span>{message}</span>
             </div>
             <Link

@@ -3,45 +3,45 @@ name: MINDX LEARN 2026 Design System
 version: '2026.1'
 sourceOfTruth: DESIGN.md
 colors:
-  canvas: '#FAFBFC'
+  canvas: '#EEF2F6'
   surface: '#FFFFFF'
-  surface-panel: '#F6F7F9'
+  surface-panel: '#F1F5F9'
   surface-media: '#F3F4F6'
-  ink-primary: '#181C24'
-  ink-secondary: '#525866'
-  ink-muted: '#6B7280'
-  border-hairline: '#E5E7EB'
-  border-hover: '#D1D5DB'
-  divider-subtle: '#ECEEF2'
+  ink-primary: '#0F172A'
+  ink-secondary: '#334155'
+  ink-muted: '#475569'
+  border-hairline: '#CBD5E1'
+  border-hover: '#94A3B8'
+  divider-subtle: '#D5DDE8'
   brand-red: '#B83227'
   brand-red-hover: '#9E2A21'
-  brand-red-soft: '#FDF2F1'
-  brand-red-border: '#F5CFCB'
-  teaching-blue: '#3B62D6'
-  teaching-blue-hover: '#2F50B5'
-  teaching-blue-soft: '#EEF3FE'
-  teaching-blue-border: '#CBD9FA'
+  brand-red-soft: '#FEECEB'
+  brand-red-border: '#F5C2BE'
+  teaching-blue: '#2F54C6'
+  teaching-blue-hover: '#2443A3'
+  teaching-blue-soft: '#E8F0FE'
+  teaching-blue-border: '#BBD0FA'
   system-charcoal: '#1F2430'
   system-charcoal-hover: '#11151C'
   system-charcoal-soft: '#F3F4F6'
-  roadmap-basic-bg: '#EBF3FD'
-  roadmap-basic-text: '#2E5A88'
-  roadmap-basic-border: '#D6E6FB'
-  roadmap-advanced-bg: '#FDF3D7'
-  roadmap-advanced-text: '#8A5E14'
-  roadmap-advanced-border: '#F6E3AD'
-  roadmap-intensive-bg: '#EFEAFD'
-  roadmap-intensive-text: '#5B38B5'
-  roadmap-intensive-border: '#DDD3FA'
-  status-success-bg: '#ECFDF3'
-  status-success-text: '#0F6B43'
-  status-success-border: '#BFEAD2'
-  status-warning-bg: '#FEF7E6'
-  status-warning-text: '#8F5B0A'
-  status-warning-border: '#F6DF9F'
-  status-error-bg: '#FEF2F2'
-  status-error-text: '#B42318'
-  status-error-border: '#F8C9C5'
+  roadmap-basic-bg: '#E3EFFD'
+  roadmap-basic-text: '#1E4E8C'
+  roadmap-basic-border: '#9EC5F8'
+  roadmap-advanced-bg: '#FCEFC7'
+  roadmap-advanced-text: '#7A4F0B'
+  roadmap-advanced-border: '#E4BE57'
+  roadmap-intensive-bg: '#EAE2FD'
+  roadmap-intensive-text: '#512DA8'
+  roadmap-intensive-border: '#BCA3F7'
+  status-success-bg: '#E8FAEF'
+  status-success-text: '#0C5E3A'
+  status-success-border: '#9EE0BC'
+  status-warning-bg: '#FEF3D6'
+  status-warning-text: '#7D4E07'
+  status-warning-border: '#EFD07E'
+  status-error-bg: '#FEECEB'
+  status-error-text: '#A51D14'
+  status-error-border: '#F5B7B1'
   ide-bg: '#0d1117'
   ide-header: '#161b24'
   ide-border: '#262f3d'
@@ -144,35 +144,35 @@ spacing:
 
 ## Brand & Atmosphere
 
-**MINDX LEARN 2026** establishes a calm, modern editorial Tech & AI Learning Space designed for structured 14-session coding and robotics education (`Basic -> Advanced -> Intensive`). Surfaces favor soft alabaster warmth (`#FAFBFC`), crisp pure white cards (`#FFFFFF`), understated `1px solid #E5E7EB` hairlines, and generous whitespace—eliminating loud gradients, decorative `blur-3xl` glow orbs, and rigid dark-navy brutalist framing.
+**MINDX LEARN 2026** establishes a calm, modern editorial Tech & AI Learning Space designed for structured 14-session coding and robotics education (`Basic -> Advanced -> Intensive`). Surfaces favor soft alabaster warmth (`#EEF2F6`), crisp pure white cards (`#FFFFFF`), understated `1px solid #CBD5E1` hairlines, and generous whitespace—eliminating loud gradients, decorative `blur-3xl` glow orbs, and rigid dark-navy brutalist framing.
 
-- **Wordmark:** `mindX` (`#B83227`, `font-extrabold`) + `LEARN` (`#181C24`, `font-extrabold`), subtitle `Tech & AI Learning Space` (`11px`, `#6B7280`, `font-medium`), rendered directly without an icon box.
+- **Wordmark:** `mindX` (`#B83227`, `font-extrabold`) + `LEARN` (`#0F172A`, `font-extrabold`), subtitle `Tech & AI Learning Space` (`11px`, `#475569`, `font-medium`), rendered directly without an icon box.
 - **Unified Alignment Rail:** `Navbar`, `<main>`, and `AppFooter` share `max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8` so all vertical edges align cleanly from header to footer.
 
 ## Color Roles
 
 ### Neutrals & Surfaces
-- **Canvas (`#FAFBFC`)**: Global `body` backdrop and light table hover fill.
+- **Canvas (`#EEF2F6`)**: Global `body` backdrop and light table hover fill.
 - **Pure White (`#FFFFFF`)**: Primary card faces, dialogs, navigation bars, footer, and input fields.
-- **Soft Panel (`#F6F7F9`)**: Role Gateway wrapper, filter bars, table headers (`thead`), and nested sub-panels.
+- **Soft Panel (`#F1F5F9`)**: Role Gateway wrapper, filter bars, table headers (`thead`), and nested sub-panels.
 - **Media Frame (`#F3F4F6`)**: Hero 3D illustration studio backdrop and segmented control tracks.
-- **Inks & Borders**: Primary Ink `#181C24`, Secondary Ink `#525866`, Muted Ink `#6B7280`, Hairline `#E5E7EB`, Hover Border `#D1D5DB`, Subtle Row Divider `#ECEEF2`.
+- **Inks & Borders**: Primary Ink `#0F172A`, Secondary Ink `#334155`, Muted Ink `#475569`, Hairline `#CBD5E1`, Hover Border `#94A3B8`, Subtle Row Divider `#D5DDE8`.
 
 ### Role-Based Accents
-- **Student & Brand (`#B83227` / hover `#9E2A21`)**: MindX Terracotta Red for brand identity, Hero CTA, Student active nav, progress bars, selected quiz choices, and destructive confirmation buttons. Soft pill: `#FDF2F1` bg / `#B83227` text / `#F5CFCB` border.
-- **Teacher & Curriculum (`#3B62D6` / hover `#2F50B5`)**: Calm Cobalt Blue for Teaching primary CTAs, Teacher active nav, curriculum save/publish actions, Staff Preview banners, and keyboard focus outlines. Soft pill: `#EEF3FE` bg / `#3B62D6` text / `#CBD9FA` border.
-- **Admin, Auth & System (`#1F2430` / hover `#11151C`)**: Modern Charcoal for header `Đăng nhập` CTA, Staff login submit, Admin/system actions, and neutral modal confirmations. Soft pill: `#F3F4F6` bg / `#1F2430` text / `#E5E7EB` border.
+- **Student & Brand (`#B83227` / hover `#9E2A21`)**: MindX Terracotta Red for brand identity, Hero CTA, Student active nav, progress bars, selected quiz choices, and destructive confirmation buttons. Soft pill: `#FEECEB` bg / `#B83227` text / `#F5C2BE` border.
+- **Teacher & Curriculum (`#2F54C6` / hover `#2443A3`)**: Calm Cobalt Blue for Teaching primary CTAs, Teacher active nav, curriculum save/publish actions, Staff Preview banners, and keyboard focus outlines. Soft pill: `#E8F0FE` bg / `#2F54C6` text / `#BBD0FA` border.
+- **Admin, Auth & System (`#1F2430` / hover `#11151C`)**: Modern Charcoal for header `Đăng nhập` CTA, Staff login submit, Admin/system actions, and neutral modal confirmations. Soft pill: `#F3F4F6` bg / `#1F2430` text / `#CBD5E1` border.
 
 ### Roadmap Pastels (`Basic -> Advanced -> Intensive`, 14 Sessions Each)
-- **Basic (`Khởi đầu`)**: bg `#EBF3FD`, accent/text `#2E5A88`, border `#D6E6FB`.
-- **Advanced (`Nâng cao`)**: bg `#FDF3D7`, accent/text `#8A5E14`, border `#F6E3AD`.
-- **Intensive (`Chuyên sâu`)**: bg `#EFEAFD`, accent/text `#5B38B5`, border `#DDD3FA`.
+- **Basic (`Khởi đầu`)**: bg `#E3EFFD`, accent/text `#1E4E8C`, border `#9EC5F8`.
+- **Advanced (`Nâng cao`)**: bg `#FCEFC7`, accent/text `#7A4F0B`, border `#E4BE57`.
+- **Intensive (`Chuyên sâu`)**: bg `#EAE2FD`, accent/text `#512DA8`, border `#BCA3F7`.
 
 ### Semantic Status Badges (WCAG AA `>= 4.5:1`)
-- **Success**: `#ECFDF3` bg / `#0F6B43` text / `#BFEAD2` border (`Đạt`, `Hoàn thành`, `Đã xuất bản`).
-- **Warning**: `#FEF7E6` bg / `#8F5B0A` text / `#F6DF9F` border (`Chờ chấm`, `Đang học`, `Bản nháp`, Offline Demo, `>= 700 MB`).
-- **Error**: `#FEF2F2` bg / `#B42318` text / `#F8C9C5` border (`Cần làm lại`, `Chưa đạt`, `Lỗi`, `>= 800 MB`).
-- **Locked / Neutral**: `#F3F4F6` bg / `#6B7280` text / `#E5E7EB` border.
+- **Success**: `#E8FAEF` bg / `#0C5E3A` text / `#9EE0BC` border (`Đạt`, `Hoàn thành`, `Đã xuất bản`).
+- **Warning**: `#FEF3D6` bg / `#7D4E07` text / `#EFD07E` border (`Chờ chấm`, `Đang học`, `Bản nháp`, Offline Demo, `>= 700 MB`).
+- **Error**: `#FEECEB` bg / `#A51D14` text / `#F5B7B1` border (`Cần làm lại`, `Chưa đạt`, `Lỗi`, `>= 800 MB`).
+- **Locked / Neutral**: `#F3F4F6` bg / `#475569` text / `#CBD5E1` border.
 
 ### Dark IDE Code Block Exception (`.agy-code-*` & `.agy-tok-*`)
 - Preserved verbatim (`#0d1117` editor surface, `#161b24` header, `#262f3d` border, `#0b0f16` gutter, Antigravity syntax colors) for lesson code snippets.
@@ -184,9 +184,9 @@ spacing:
 
 ## Elevation, Shapes & Motion
 
-1. **Level 0 (Ground)**: `#FAFBFC` canvas.
-2. **Level 1 (Card Surface)**: `#FFFFFF` with `1px solid #E5E7EB` and subtle `0 1px 2px rgba(24, 28, 36, 0.04)`.
-3. **Level 2 (Interactive Hover)**: `-translate-y-0.5` lift with `0 10px 28px rgba(24, 28, 36, 0.06)` and `#D1D5DB` (or role soft) border.
-4. **Level 3 (Modal / Drawer / ConfirmDialog)**: `#FFFFFF` surface with `rounded-2xl`, `1px solid #E5E7EB`, and `0 20px 50px rgba(24, 28, 36, 0.12)` over `bg-[#181C24]/45 backdrop-blur-[2px]`.
+1. **Level 0 (Ground)**: `#EEF2F6` canvas.
+2. **Level 1 (Card Surface)**: `#FFFFFF` with `1px solid #CBD5E1` and subtle `0 1px 2px rgba(24, 28, 36, 0.04)`.
+3. **Level 2 (Interactive Hover)**: `-translate-y-0.5` lift with `0 10px 28px rgba(24, 28, 36, 0.06)` and `#94A3B8` (or role soft) border.
+4. **Level 3 (Modal / Drawer / ConfirmDialog)**: `#FFFFFF` surface with `rounded-2xl`, `1px solid #CBD5E1`, and `0 20px 50px rgba(24, 28, 36, 0.12)` over `bg-[#0F172A]/45 backdrop-blur-[2px]`.
 5. **Shapes**: Buttons & inputs `rounded-xl` (`12px`), standard cards & dialogs `rounded-2xl` (`16px`), hero frames & feature containers `rounded-3xl` (`24px`), pills `rounded-full`.
 6. **Motion**: Subtle `.mindx-enter` fade-up and `150ms–200ms` transitions, strictly respecting `prefers-reduced-motion: reduce`.
