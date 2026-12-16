@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useStore } from '@/lib/store';
-import { IconCheckCircle, IconFileText } from '@/components/icons';
+import { IconFileText } from '@/components/icons';
 import {
   IconGraduationCap,
   IconPresentationBoard,
@@ -53,14 +53,7 @@ export default function HomePage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Left Copy & CTA */}
         <div className="lg:col-span-6 flex flex-col justify-center">
-          <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEECEB] border border-[#F5C2BE] text-[#B83227] text-xs font-bold uppercase tracking-[0.06em]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#B83227]" />
-              <span>Không gian học tập công nghệ MindX</span>
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-[34px] sm:text-[42px] lg:text-[46px] font-extrabold tracking-[-0.025em] leading-[1.15]">
+          <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.025em] leading-[1.15]">
             <span className="block text-[#0F172A]">Học hôm nay.</span>
             <span className="block text-[#B83227]">Sáng tạo ngày mai.</span>
           </h1>
@@ -111,25 +104,9 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Crisp Learning Value Strip */}
-          <div className="mt-6 pt-5 border-t border-[#D5DDE8] flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-[#334155]">
-            <span className="inline-flex items-center gap-1.5">
-              <IconCheckCircle className="w-4 h-4 text-[#0C5E3A] shrink-0" />
-              <span>14 buổi cố định / khóa</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <IconCheckCircle className="w-4 h-4 text-[#2F54C6] shrink-0" />
-              <span>Trắc nghiệm chấm điểm ngay</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <IconCheckCircle className="w-4 h-4 text-[#B83227] shrink-0" />
-              <span>Nộp bài thực hành trực tuyến</span>
-            </span>
-          </div>
-
           {/* Compact Demo Role Switcher Strip (Offline Demo Mode only) */}
           {!isLiveMode && (
-            <div className="mt-5 p-3.5 rounded-2xl bg-[#F1F5F9] border border-[#CBD5E1] max-w-md">
+            <div className="mt-6 p-3.5 rounded-2xl bg-[#F1F5F9] border border-[#CBD5E1] max-w-md">
               <div className="text-[11px] font-bold text-[#334155] uppercase tracking-wider mb-2">
                 Chuyển nhanh vai trò thử nghiệm
               </div>
@@ -187,14 +164,9 @@ export default function HomePage() {
       {/* Role Gateway Panel (shown when unauthenticated or in offline demo mode) */}
       {(!isLiveMode || !currentUser) && (
         <section className="rounded-3xl bg-[#F1F5F9] border border-[#CBD5E1] p-6 sm:p-9">
-          <div className="text-center mb-7">
-            <h2 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
-              Bắt đầu hành trình của bạn
-            </h2>
-            <p className="text-sm text-[#475569] mt-1.5">
-              Chọn đúng vai trò để đăng nhập vào lớp học hoặc không gian quản lý giảng dạy.
-            </p>
-          </div>
+          <h2 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] text-center tracking-tight mb-6">
+            Bắt đầu hành trình của bạn
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Học sinh Card */}
@@ -250,20 +222,9 @@ export default function HomePage() {
 
       {/* High-Clarity Learning Track Overview: Basic -> Advanced -> Intensive */}
       <section id="lo-trinh" className="scroll-mt-24">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-          <div>
-            <h2 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
-              Lộ trình học tập
-            </h2>
-            <p className="text-sm text-[#475569] mt-1">
-              Chuẩn 3 cấp độ tăng dần áp dụng thống nhất cho các khóa Robotics và Lập trình tại
-              MindX.
-            </p>
-          </div>
-          <span className="inline-flex items-center self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-[#F1F5F9] border border-[#CBD5E1] text-[#0F172A] text-xs font-bold whitespace-nowrap">
-            Basic → Advanced → Intensive
-          </span>
-        </div>
+        <h2 className="text-[22px] sm:text-2xl font-extrabold text-[#0F172A] tracking-tight mb-5">
+          Lộ trình học tập
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Basic */}
@@ -282,11 +243,8 @@ export default function HomePage() {
                 Làm quen tư duy lập trình, công cụ nền tảng và hoàn thành sản phẩm đầu tay.
               </p>
             </div>
-            <div className="mt-5 pt-3.5 border-t border-[#9EC5F8]/80 flex items-center justify-between gap-2">
+            <div className="mt-5 pt-3.5 border-t border-[#9EC5F8]/80">
               <span className="text-sm font-extrabold text-[#1E4E8C]">14 buổi học</span>
-              <span className="text-xs font-bold text-[#1E4E8C]/90 font-mono">
-                ROBB · JSB · CSB
-              </span>
             </div>
           </div>
 
@@ -306,11 +264,8 @@ export default function HomePage() {
                 Mở rộng thuật toán, tương tác giao diện hoặc cảm biến và tối ưu cấu trúc dự án.
               </p>
             </div>
-            <div className="mt-5 pt-3.5 border-t border-[#E4BE57]/80 flex items-center justify-between gap-2">
+            <div className="mt-5 pt-3.5 border-t border-[#E4BE57]/80">
               <span className="text-sm font-extrabold text-[#7A4F0B]">14 buổi học</span>
-              <span className="text-xs font-bold text-[#7A4F0B]/90 font-mono">
-                ROBA · JSA · PTA
-              </span>
             </div>
           </div>
 
@@ -330,11 +285,8 @@ export default function HomePage() {
                 Phát triển dự án tổng hợp hoàn chỉnh và tự tin thuyết trình bảo vệ cuối khóa.
               </p>
             </div>
-            <div className="mt-5 pt-3.5 border-t border-[#BCA3F7]/80 flex items-center justify-between gap-2">
+            <div className="mt-5 pt-3.5 border-t border-[#BCA3F7]/80">
               <span className="text-sm font-extrabold text-[#512DA8]">14 buổi học</span>
-              <span className="text-xs font-bold text-[#512DA8]/90 font-mono">
-                ROBI · JSI · PTI
-              </span>
             </div>
           </div>
         </div>
